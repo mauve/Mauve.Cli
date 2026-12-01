@@ -78,7 +78,7 @@ internal sealed partial class CopyCommand(BufferOptions buffer)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        using FileStream source = Program.OpenRead(Source, Buffer.BufferSize);
+        using FileStream source = Program.OpenRead(Source, Buffer.BufferSize.Value);
         if (DryRun)
         {
             if (!Overwrite && (File.Exists(Destination) || Directory.Exists(Destination)))
@@ -92,7 +92,7 @@ internal sealed partial class CopyCommand(BufferOptions buffer)
 
         Program.RejectSameFile(Source, Destination);
         await Program.CopyToDestinationAsync(
-            source, Destination, Buffer.BufferSize, Overwrite, cancellationToken).ConfigureAwait(false);
+            source, Destination, Buffer.BufferSize.Value, Overwrite, cancellationToken).ConfigureAwait(false);
 
         await Console.Out.WriteLineAsync($"Copied: {Source} -> {Destination}".AsMemory(), cancellationToken).ConfigureAwait(false);
         return 0;
@@ -140,10 +140,10 @@ internal sealed partial class CompareCommand(BufferOptions buffer)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        using FileStream left = Program.OpenRead(Left, Buffer.BufferSize);
-        using FileStream right = Program.OpenRead(Right, Buffer.BufferSize);
-        byte[] leftBuffer = new byte[Buffer.BufferSize];
-        byte[] rightBuffer = new byte[Buffer.BufferSize];
+        using FileStream left = Program.OpenRead(Left, Buffer.BufferSize.Value);
+        using FileStream right = Program.OpenRead(Right, Buffer.BufferSize.Value);
+        byte[] leftBuffer = new byte[Buffer.BufferSize.Value];
+        byte[] rightBuffer = new byte[Buffer.BufferSize.Value];
 
         while (true)
         {
@@ -173,11 +173,9 @@ internal sealed partial class SettingsCommand(BufferOptions buffer)
     public BufferOptions Buffer { get; } = buffer;
 
     [CliHandler]
-    internal int Run(CommandInvocationContext context)
+    internal int Run()
     {
-        ParsedValue parsedValue = context.ParseResult.Values.Single(static value =>
-            value.Option is OptionDefinition option && option.Name == "--buffer-size");
-        Console.WriteLine($"--buffer-size: {parsedValue.Origin}");
+        Console.WriteLine($"--buffer-size: {Buffer.BufferSize.Origin}");
         return 0;
     }
 }
@@ -193,7 +191,7 @@ internal sealed partial class BufferOptions
         EnvironmentVariableBinding = EnvironmentVariableBinding.Enabled,
         EnvironmentVariableName = "FILEUTILS_BUFFER_SIZE")]
     [CliConverter<ByteSizeConverter>(CompletionSafe = true)]
-    public int BufferSize { get; init; } = 64 * 1024;
+    public CliValue<int> BufferSize { get; init; } = new(64 * 1024);
 }
 
 internal readonly struct ByteSizeConverter : ICliValueConverter<int>

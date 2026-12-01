@@ -16,6 +16,46 @@ namespace Mauve.Cli.Tests.Parsing;
 public sealed class CliParserTests
 {
     [TestMethod]
+    [TestProperty(Metadata.Feature, "FEAT-07")]
+    [TestProperty(Metadata.Requirement, "FEAT-07-001")]
+    public void Parse_ProjectsTypedValueAndAvailabilityWithoutLosingProvenance()
+    {
+        OptionDefinition count = new("count", typeof(int), OptionArity.RequiredScalar,
+            defaultValuePolicy: DefaultValuePolicy.Constant, defaultValue: 0);
+        OptionDefinition text = new("text", typeof(string), OptionArity.OptionalScalar,
+            allowsNull: true, bareValuePolicy: BareValuePolicy.Null);
+        CommandModel model = CommandModel.Create(new CommandBuilder("tool").AddOption(count).AddOption(text));
+        CliParser parser = new();
+        ParseResult absent = parser.Parse(model, []);
+        ParseResult supplied = parser.Parse(model, ["--count", "0", "--text"]);
+        CliValue<int> defaultValue = absent.GetOptionValue<int>(count);
+        CliValue<int> explicitValue = supplied.GetOptionValue<int>(count);
+        CliValue<string?> missing = absent.GetOptionValue<string?>(text);
+        CliValue<string?> bare = supplied.GetOptionValue<string?>(text);
+        CliValue<int> empty = default;
+
+        Assert.IsTrue(defaultValue.IsAvailable);
+        Assert.AreEqual(ValueOrigin.Default, defaultValue.Origin);
+        Assert.AreEqual(0, defaultValue.Value);
+        Assert.IsTrue(explicitValue.IsAvailable);
+        Assert.AreEqual(ValueOrigin.Explicit, explicitValue.Origin);
+        Assert.AreEqual(defaultValue.Value, explicitValue.Value);
+        Assert.AreSequenceEqual([0, 1], explicitValue.TokenIndices);
+        Assert.ThrowsExactly<NotSupportedException>(() => ((IList<int>)explicitValue.TokenIndices)[0] = 9);
+        Assert.IsFalse(missing.IsAvailable);
+        Assert.AreEqual(ValueOrigin.Absent, missing.Origin);
+        Assert.IsTrue(bare.IsAvailable);
+        Assert.IsNull(bare.Value);
+        Assert.AreEqual(ValuePresence.Bare, bare.Presence);
+        Assert.IsFalse(empty.IsAvailable);
+        Assert.AreEqual(ValueOrigin.Absent, empty.Origin);
+        Assert.IsEmpty(empty.TokenIndices);
+        Assert.ThrowsExactly<InvalidOperationException>(() => supplied.GetOptionValue<string>(count));
+        Assert.ThrowsExactly<ArgumentException>(() => supplied.GetOptionValue<int>(
+            new OptionDefinition("other", typeof(int), OptionArity.RequiredScalar)));
+    }
+
+    [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-06")]
     [TestProperty(Metadata.Requirement, "FEAT-06-005")]
     [TestProperty(Metadata.Requirement, "FEAT-06-006")]

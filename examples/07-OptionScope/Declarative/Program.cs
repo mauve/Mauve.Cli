@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Mauve.Cli.Declarations;
 using Mauve.Cli.Definitions;
 using Mauve.Cli.Invocation;
+using Mauve.Cli.Parsing;
 
 namespace OptionScope.Declarative;
 
@@ -25,7 +26,7 @@ internal sealed partial class GlobalOptions
         IsRequired = true,
         Scope = Mauve.Cli.Definitions.OptionScope.Inherited,
         Description = "Deployment environment.")]
-    public required string Environment { get; init; }
+    public required CliValue<string> Environment { get; init; }
 }
 
 [CliCommand("show", Description = "Show the selected environment.")]
@@ -39,12 +40,13 @@ internal sealed partial class ShowCommand
     {
         OptionDefinition environmentOption = context.ParseResult.SelectedPath[0].Options
             .Single(static option => option.Name == "--environment");
-        if (!context.TryGetOptionValue(environmentOption, out string? environment))
+        CliValue<string> environment = context.GetOptionValue<string>(environmentOption);
+        if (!environment.IsAvailable)
         {
             return 2;
         }
 
-        Console.WriteLine($"Environment: {environment}; brief={Brief}");
+        Console.WriteLine($"Environment: {environment.Value}; brief={Brief}");
         return 0;
     }
 }

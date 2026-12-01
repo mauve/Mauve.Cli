@@ -95,14 +95,23 @@ public sealed class ParseResult
     /// <param name="option">The selected command's local or inherited option definition.</param>
     /// <param name="value">The value when available.</param>
     /// <returns>True when the value is available.</returns>
-    public bool TryGetOptionValue<T>(OptionDefinition option, out T? value)
+    public bool TryGetOptionValue<T>(OptionDefinition option, out T? value) =>
+        GetOptionEntry(option).TryGetValue(out value);
+
+    /// <summary>Gets a typed option value with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <param name="option">The selected command's local or inherited option definition.</param>
+    /// <returns>The value and its metadata, including when unavailable.</returns>
+    public CliValue<T> GetOptionValue<T>(OptionDefinition option) => GetOptionEntry(option).ToCliValue<T>();
+
+    private ParsedValue GetOptionEntry(OptionDefinition option)
     {
         ArgumentNullException.ThrowIfNull(option);
         EnsureValidated();
         ParsedValue? entry = _values.FirstOrDefault(parsed => ReferenceEquals(parsed.Option, option));
         return entry is null
             ? throw new ArgumentException("The option handle is not part of this selected model path.", nameof(option))
-            : entry.TryGetValue(out value);
+            : entry;
     }
 
     /// <summary>Attempts to get a parsed positional value by its owning command and definition.</summary>
@@ -111,7 +120,18 @@ public sealed class ParseResult
     /// <param name="positional">The positional definition.</param>
     /// <param name="value">The value when available.</param>
     /// <returns>True when the value is available.</returns>
-    public bool TryGetPositionalValue<T>(CommandDefinition owner, PositionalDefinition positional, out T? value)
+    public bool TryGetPositionalValue<T>(CommandDefinition owner, PositionalDefinition positional, out T? value) =>
+        GetPositionalEntry(owner, positional).TryGetValue(out value);
+
+    /// <summary>Gets a typed positional value with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <param name="owner">The owning command.</param>
+    /// <param name="positional">The positional definition.</param>
+    /// <returns>The value and its metadata, including when unavailable.</returns>
+    public CliValue<T> GetPositionalValue<T>(CommandDefinition owner, PositionalDefinition positional) =>
+        GetPositionalEntry(owner, positional).ToCliValue<T>();
+
+    private ParsedValue GetPositionalEntry(CommandDefinition owner, PositionalDefinition positional)
     {
         ArgumentNullException.ThrowIfNull(owner);
         ArgumentNullException.ThrowIfNull(positional);
@@ -122,7 +142,7 @@ public sealed class ParseResult
         }
 
         ParsedValue entry = _values.Single(parsed => ReferenceEquals(parsed.Owner, owner) && ReferenceEquals(parsed.Positional, positional));
-        return entry.TryGetValue(out value);
+        return entry;
     }
 
     private void EnsureValidated()

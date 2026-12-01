@@ -84,6 +84,16 @@ public sealed class ParsedValue
         throw new InvalidOperationException("The requested value type does not match the definition.");
     }
 
+    /// <summary>Projects this entry into a typed value with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <returns>The typed value and its metadata.</returns>
+    /// <exception cref="InvalidOperationException">The available value is incompatible with the requested type.</exception>
+    public CliValue<T> ToCliValue<T>()
+    {
+        bool available = TryGetValue(out T? value);
+        return new CliValue<T>(value!, available, Presence, Origin, _tokenIndices);
+    }
+
     internal IReadOnlyList<ValueCoordinate> ValueCoordinates { get; }
 }
 

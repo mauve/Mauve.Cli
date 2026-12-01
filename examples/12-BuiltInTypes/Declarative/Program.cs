@@ -6,6 +6,7 @@ using System.Net;
 using Mauve.Cli.Declarations;
 using Mauve.Cli.Definitions;
 using Mauve.Cli.Invocation;
+using Mauve.Cli.Parsing;
 
 namespace BuiltInTypes.Declarative;
 
@@ -159,7 +160,7 @@ internal sealed partial class ShapesCommand
         Arity = OptionArity.OptionalScalar,
         AllowsNull = true,
         BareValuePolicy = BareValuePolicy.Null)]
-    public DateOnly? MaybeDate { get; init; }
+    public CliValue<DateOnly?> MaybeDate { get; init; }
 
     [CliOption("sample", Arity = OptionArity.RepeatedSingleCollection, IsRequired = true)]
     public required IReadOnlyList<Half> Samples { get; init; }
@@ -171,10 +172,10 @@ internal sealed partial class ShapesCommand
     public required IReadOnlyList<PortOrName> Routes { get; init; }
 
     [CliHandler]
-    internal int Run(CommandInvocationContext context)
+    internal int Run()
     {
-        string date = context.TryGetOptionValue(context.Command.Options[0], out DateOnly? value)
-            ? value?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "(null)"
+        string date = MaybeDate.IsAvailable
+            ? MaybeDate.Value?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "(null)"
             : "(absent)";
         Output.Print("maybe-date", date);
         foreach (Half sample in Samples)

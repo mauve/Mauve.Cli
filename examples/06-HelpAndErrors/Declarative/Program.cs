@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Mauve.Cli.Declarations;
 using Mauve.Cli.Definitions;
 using Mauve.Cli.Invocation;
+using Mauve.Cli.Parsing;
 
 namespace HelpAndErrors.Declarative;
 
@@ -33,7 +34,7 @@ internal sealed partial class InspectCommand(InspectionOptions inspection)
     public IReadOnlyList<string>? Tags { get; init; }
 
     [CliOption("verbose", Scope = OptionScope.Inherited, Description = "Show detailed output.")]
-    public bool Verbose { get; init; }
+    public CliValue<bool> Verbose { get; init; }
 
     [CliHandler]
     internal int Run()
@@ -48,7 +49,7 @@ internal sealed partial class InspectCommand(InspectionOptions inspection)
             throw new FileNotFoundException("Internal lookup details, not safe for public output.");
         }
 
-        Console.WriteLine($"Item: {Count}; mode: {inspection.Mode}; tags: {string.Join(", ", Tags ?? [])}; verbose: {Verbose}");
+        Console.WriteLine($"Item: {Count}; mode: {inspection.Mode}; tags: {string.Join(", ", Tags ?? [])}; verbose: {Verbose.Value}");
         return 0;
     }
 }
@@ -93,12 +94,13 @@ internal static class ChildOutput
     {
         OptionDefinition verbose = context.ParseResult.SelectedPath[0].Options
             .Single(static option => option.Name == "--verbose");
-        if (!context.TryGetOptionValue(verbose, out bool value))
+        CliValue<bool> value = context.GetOptionValue<bool>(verbose);
+        if (!value.IsAvailable)
         {
             throw new InvalidOperationException("Validated input has no verbosity setting.");
         }
 
-        Console.WriteLine($"{label}; verbose: {value}");
+        Console.WriteLine($"{label}; verbose: {value.Value}");
         return 0;
     }
 }

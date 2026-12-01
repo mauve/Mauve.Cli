@@ -16,6 +16,7 @@ once in the selected command. A root-local option supplied before descent is
 reported as out of scope instead of being rebound on the child.
 
 In the declarative tree, `GlobalOptions` is a constructor dependency of the
-root, which owns its inherited option. The child reads the inherited
-definition through its invocation context; adding the pack to the child
-constructor would instead declare a separate child-owned inclusion.
+root, which owns its inherited option. The child reads a `CliValue<string>`
+for the inherited definition through its invocation context's
+`GetOptionValue<string>`; adding the pack to the child constructor would
+instead declare a separate child-owned inclusion.

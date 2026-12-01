@@ -316,9 +316,11 @@ for mode in managed native; do
     dotnet tool run governance -- test-results --trx "${reports[0]}" \
         --output "$evidence/$test_name-$mode-evidence.json"
     jq -e '
-        (.Tests | length == 6)
+        (.Tests | length == 7)
         and (.Tests | all(.Status == "Passed" and .Passed == 1))
         and (.Features | any(.Id == "FEAT-09" and .Status == "Passed" and .Passed == 1))
+        and (.Features | any(.Id == "FEAT-11" and .Status == "Passed" and .Passed == 1))
+        and (.Requirements | any(.Id == "FEAT-11-009" and .Status == "Passed" and .Passed == 1))
         and ([.Requirements[]
             | select(.Id == "FEAT-09-006" or .Id == "FEAT-09-007" or .Id == "FEAT-09-008")
             | select(.Status == "Passed" and .Passed == 1)] | length == 3)

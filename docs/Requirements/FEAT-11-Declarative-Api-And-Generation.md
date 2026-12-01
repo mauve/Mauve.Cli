@@ -18,6 +18,8 @@ Depends on [FEAT-01](FEAT-01-Command-Model.md),
 are recorded in [ADR-010](../Architecture/ADR-010-Declarative-Generation.md).
 Converter/enum/union generation extends that decision under
 [ADR-015](../Architecture/ADR-015-Converter-Ownership-And-Unions.md).
+Metadata-bearing value bindings are described in
+[ADR-019](../Architecture/ADR-019-Declarative-Value-Provenance.md).
 
 ## Requirements
 ### FEAT-11-001 - Declarative registration
@@ -59,6 +61,11 @@ Infer option requiredness and positional minimum cardinality from the C# `requir
 Generate shared model validators for range, length, allowed values, nonempty, static custom providers and static cross-value methods on command and OptionPack declarations.
 **Acceptance:** A generated range or item constraint and a cross-value validator produce the same diagnostics and locations as equivalent explicit definitions.
 **Security:** Reject malformed or mismatched declarations with `MCLI002`; use direct static references without runtime reflection or command-object construction during validation.
+
+### FEAT-11-009 - Declarative value provenance
+Command options, OptionPack options and positional arguments may opt into a typed value with availability and provenance metadata without changing ordinary value bindings.
+**Acceptance:** A handler can distinguish an unavailable value from an available default, environment value or explicit input, and inspect its presence and supplying token indices; equivalent direct-value declarations retain their behavior.
+**Security:** Metadata uses the validated invocation's existing parse result and never logs or exposes values automatically.
 
 ## Design
 `CliRange`, `CliMinValue`, `CliMaxValue`, `CliLength`, `CliMinLength`,
@@ -125,6 +132,15 @@ Unavailable optional properties receive their type default; initializer-backed
 defaults are already present in the parse result. No application object is
 created for parse-only, help or completion operations. Handlers needing
 presence or origin can inspect the supplied `CommandInvocationContext`.
+Alternatively, an option or positional property can use `CliValue<T>` to
+receive the value and the same availability, presence, origin and token
+indices directly. Inference, conversion and property validation use `T`.
+Wrapped nonnullable scalars can represent unavailability; inspect `IsAvailable`
+before using their type-default `Value`. Wrapped constant defaults use
+`new(<constant>)` and obey the same restrictions as direct defaults.
+Cross-validator parameters match the declared property type and retain the
+existing rule that unavailable parameters skip that validator. Directives do
+not support wrapped values.
 
 The generator recognizes the exact DataAnnotations `RequiredAttribute` and
 the C# `required` modifier on options and positionals. A named option

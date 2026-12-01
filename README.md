@@ -142,6 +142,21 @@ Requiredness comes from `[Required]` or the C# `required` modifier unless
 explicitly overridden. Supported constant initializers supply parser defaults
 and default text in help; sensitive and required defaults are not shown.
 
+Use `CliValue<T>` from `Mauve.Cli.Parsing` on an option, OptionPack option,
+or positional property to receive provenance directly:
+
+```csharp
+[CliOption]
+public CliValue<int> Retries { get; init; } = new(3);
+
+// In a handler: Retries.Value, Retries.IsAvailable, Retries.Origin,
+// Retries.Presence and Retries.TokenIndices.
+```
+
+An unavailable wrapper contains `default(T)`; check `IsAvailable` to
+distinguish it from an available null or default value. No implicit conversion
+to `T` is provided.
+
 ## Environment option values
 
 Environment binding is opt-in on the host. A missing prefix is derived from

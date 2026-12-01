@@ -56,6 +56,167 @@ public sealed class CliModelGeneratorTests
 
     [TestMethod]
     [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-009")]
+    public async Task Generate_BindsValuesWithProvenance()
+    {
+        const string declaration = """
+            using System.Collections.Generic;
+            using Mauve.Cli.Declarations;
+            using Mauve.Cli.Definitions;
+            using Mauve.Cli.Parsing;
+            using Mauve.Cli.Validation;
+
+            namespace WrappedFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root(Pack pack)
+            {
+                [CliOption] [CliRange(1, 10)] public CliValue<int> Count { get; init; } = new(3);
+                [CliOption] public CliValue<int> Missing { get; init; }
+                [CliOption(Arity = OptionArity.OptionalScalar, BareValuePolicy = BareValuePolicy.Null)]
+                public CliValue<string?> Bare { get; init; }
+                [CliOption(Arity = OptionArity.RepeatedSingleCollection)]
+                public CliValue<IReadOnlyList<string>> Tags { get; init; }
+                [CliArgument] public CliValue<string> File { get; init; }
+                [CliArgument(MinimumValues = 0)] public CliValue<IReadOnlyList<string>> Rest { get; init; }
+                [CliCrossValidator]
+                private static ValueValidationOutcome Check(CliValue<int> count)
+                    => count.Origin == ValueOrigin.Explicit && count.Value == 9
+                        ? ValueValidationOutcome.FailureForParameter("explicit.nine", 0)
+                        : ValueValidationOutcome.Success;
+                [CliHandler]
+                private int Run()
+                {
+                    if (!Count.IsAvailable || Missing.IsAvailable || Missing.Origin != ValueOrigin.Absent
+                        || File.Origin != ValueOrigin.Explicit || !File.IsAvailable
+                        || pack.Name.Origin != ValueOrigin.Environment || pack.Name.Value != "env"
+                        || !Rest.IsAvailable || Rest.Value.Count != 1
+                        || !Tags.IsAvailable || Tags.Value.Count != 2
+                        || !Bare.IsAvailable || Bare.Value is not null || Bare.Presence != ValuePresence.Bare)
+                        return -1;
+                    return Count.Origin == ValueOrigin.Default && Count.Value == 3 && Count.TokenIndices.Count == 0 ? 1
+                        : Count.Origin == ValueOrigin.Explicit && Count.Value == 4 && Count.TokenIndices.Count > 0 ? 2 : -2;
+                }
+            }
+            [CliOptionPack]
+            public partial class Pack
+            {
+                [CliOption(EnvironmentVariableName = "WRAPPED_NAME")]
+                public CliValue<string> Name { get; init; } = new("fallback");
+            }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Type root = EmitAndLoad(generated.OutputCompilation).GetType("WrappedFixture.Root", throwOnError: true)!;
+        CommandModel model = (CommandModel)root.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        CliHostOptions options = new(enableEnvironmentVariables: true,
+            environmentVariableLookup: static name => name == "WRAPPED_NAME" ? "env" : null);
+        string[] input = ["--bare", "--tags=a", "--tags=b", "file", "other"];
+        InvocationResult defaults = await new CliInvoker().InvokeAsync(model, input, options, TestContext.CancellationToken).ConfigureAwait(false);
+        InvocationResult supplied = await new CliInvoker().InvokeAsync(model, ["--count=4", .. input], options, TestContext.CancellationToken).ConfigureAwait(false);
+        InvocationResult invalid = await new CliInvoker().InvokeAsync(model, ["--count=11", .. input], options, TestContext.CancellationToken).ConfigureAwait(false);
+        InvocationResult cross = await new CliInvoker().InvokeAsync(model, ["--count=9", .. input], options, TestContext.CancellationToken).ConfigureAwait(false);
+
+        Assert.AreEqual(InvocationOutcome.Completed, defaults.Outcome, string.Join(" | ", defaults.ParseResult!.FormatDiagnostics()));
+        Assert.AreEqual(1, defaults.ExitCode);
+        Assert.AreEqual(InvocationOutcome.Completed, supplied.Outcome);
+        Assert.AreEqual(2, supplied.ExitCode);
+        Assert.AreEqual("range.invalid", invalid.ParseResult!.Diagnostics[0].FailureCode);
+        Assert.AreEqual("explicit.nine", cross.ParseResult!.Diagnostics[0].FailureCode);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-009")]
+    public async Task Generate_UsesUnderlyingTypesForWrappedDefaultsAndConverters()
+    {
+        const string declaration = """
+            using System.Globalization;
+            using Mauve.Cli.Conversion;
+            using Mauve.Cli.Declarations;
+            using Mauve.Cli.Parsing;
+            namespace WrappedDefaultsFixture;
+            public sealed class Hex : ICliValueConverter<int>
+            {
+                public static ValueConversion<int> Convert(string value, ConversionContext context)
+                    => int.TryParse(value, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out int result)
+                        ? ValueConversion.FromValue(result) : ValueConversion.Failure<int>("invalid.hex");
+            }
+            [CliCommand(IsRoot = true)]
+            public partial class Root
+            {
+                [CliOption] [CliConverter<Hex>] public CliValue<int> Number { get; init; }
+                [CliOption] public CliValue<bool> Flag { get; init; }
+                [CliOption] public CliValue<string?> Text { get; init; } = new(null);
+                [CliArgument(MinimumValues = 0)] public CliValue<int> Position { get; init; } = new(7);
+                [CliHandler]
+                private int Run()
+                    => !Number.IsAvailable && Flag.Origin == ValueOrigin.Default
+                        && Text.IsAvailable && Text.Value is null && Text.Origin == ValueOrigin.Default
+                        && Position.Origin == ValueOrigin.Default && Position.Value == 7 ? 1
+                    : Number.IsAvailable && Number.Value == 16 && Flag.Value
+                        && Flag.Origin == ValueOrigin.Explicit && Position.Value == 8
+                        && Position.Origin == ValueOrigin.Explicit ? 2 : -1;
+            }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Type root = EmitAndLoad(generated.OutputCompilation).GetType("WrappedDefaultsFixture.Root", throwOnError: true)!;
+        CommandModel model = (CommandModel)root.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        InvocationResult defaults = await new CliInvoker().InvokeAsync(model, [], TestContext.CancellationToken).ConfigureAwait(false);
+        InvocationResult explicitValues = await new CliInvoker().InvokeAsync(model, ["--number=10", "--flag", "8"], TestContext.CancellationToken).ConfigureAwait(false);
+
+        Assert.AreEqual(InvocationOutcome.Completed, defaults.Outcome, string.Join(" | ", defaults.ParseResult!.FormatDiagnostics()));
+        Assert.AreEqual(1, defaults.ExitCode);
+        Assert.AreEqual(InvocationOutcome.Completed, explicitValues.Outcome);
+        Assert.AreEqual(2, explicitValues.ExitCode);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-009")]
+    public void Generate_RejectsInvalidValueWrappers()
+    {
+        string[] declarations =
+        [
+            "[CliOption] public CliValue<CliValue<int>> Value { get; init; }",
+            "[CliOption] public CliValue<System.Collections.Generic.IReadOnlyList<CliValue<int>>> Value { get; init; }",
+            "[CliOption] public CliValue<int>? Value { get; init; }",
+            "[CliOption] public CliValue<int> Value { get; init; } = new(System.DateTime.Now.Year);",
+            "[CliOption] public CliValue<bool> Value { get; init; } = new(true);",
+            "[CliOption] [CliLength(1, 2)] public CliValue<int> Value { get; init; }"
+        ];
+        foreach (string declaration in declarations)
+        {
+            GeneratorResult generated = Generate("""
+                using Mauve.Cli.Declarations;
+                using Mauve.Cli.Parsing;
+                [CliCommand(IsRoot = true)] public partial class Root {
+                """ + declaration + "}");
+            Assert.IsTrue(generated.GeneratorDiagnostics.Any(static diagnostic => diagnostic.Id == "MCLI002"));
+            Assert.DoesNotContain(static source => source.HintName.Contains("Root", StringComparison.Ordinal),
+                generated.RunResult.Results.SelectMany(static result => result.GeneratedSources));
+        }
+
+        GeneratorResult converter = Generate("""
+            using Mauve.Cli.Conversion;
+            using Mauve.Cli.Declarations;
+            using Mauve.Cli.Parsing;
+            public sealed class TextConverter : ICliValueConverter<string>
+            {
+                public static ValueConversion<string> Convert(string value, ConversionContext context)
+                    => ValueConversion.FromValue(value);
+            }
+            [CliCommand(IsRoot = true)] public partial class Root {
+                [CliOption] [CliConverter<TextConverter>] public CliValue<int> Value { get; init; }
+            }
+            """);
+        Assert.IsTrue(converter.GeneratorDiagnostics.Any(static diagnostic => diagnostic.Id == "MCLI002"));
+        Assert.DoesNotContain(static source => source.HintName.Contains("Root", StringComparison.Ordinal),
+            converter.RunResult.Results.SelectMany(static result => result.GeneratedSources));
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
     [TestProperty(MSTestMetadata.Requirement, "FEAT-11-008")]
     public async Task Generate_RegistersValidationRulesAndCrossValueTargets()
     {

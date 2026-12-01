@@ -5,9 +5,27 @@ using System.IO;
 using Mauve.Cli.Declarations;
 using Mauve.Cli.Definitions;
 using Mauve.Cli.Invocation;
+using Mauve.Cli.Parsing;
 using Mauve.Cli.Validation;
 
 namespace Mauve.Cli.Aot.Tests;
+
+[CliCommand("value-aot", IsRoot = true)]
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes",
+    Justification = "The generated binding constructs this command.")]
+internal sealed partial class AotValueCommand
+{
+    [CliOption]
+    public CliValue<int> Count { get; init; } = new(3);
+
+    [CliArgument]
+    public CliValue<string> Name { get; init; }
+
+    [CliHandler]
+    internal int Run() => Count.Origin == ValueOrigin.Explicit && Name.Origin == ValueOrigin.Explicit
+        && Count.TokenIndices.Count == 1 && Name.TokenIndices.Count == 1
+        ? Count.Value + Name.Value.Length : -1;
+}
 
 [CliCommand("multicall-aot", IsRoot = true, Aliases = ["suite-aot"])]
 [CliChild<AotMulticallCopyCommand>]

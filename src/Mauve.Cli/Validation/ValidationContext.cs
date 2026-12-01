@@ -57,6 +57,16 @@ public sealed class ValidationContext
         return GetValue(_options, option).TryGetValue(out value);
     }
 
+    /// <summary>Gets an option value with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <param name="option">The selected command's option definition.</param>
+    /// <returns>The value and its metadata.</returns>
+    public CliValue<T> GetOptionValue<T>(OptionDefinition option)
+    {
+        ArgumentNullException.ThrowIfNull(option);
+        return GetValue(_options, option).ToCliValue<T>();
+    }
+
     /// <summary>Gets whether a positional argument was explicitly supplied.</summary>
     /// <param name="positional">The selected command's positional definition.</param>
     /// <returns>True when the positional had one or more tokens.</returns>
@@ -76,6 +86,16 @@ public sealed class ValidationContext
     {
         ArgumentNullException.ThrowIfNull(positional);
         return GetValue(_positionals, positional).TryGetValue(out value);
+    }
+
+    /// <summary>Gets a positional value with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <param name="positional">The selected command's positional definition.</param>
+    /// <returns>The value and its metadata.</returns>
+    public CliValue<T> GetPositionalValue<T>(PositionalDefinition positional)
+    {
+        ArgumentNullException.ThrowIfNull(positional);
+        return GetValue(_positionals, positional).ToCliValue<T>();
     }
 
     private static ParsedValue GetValue<TDefinition>(

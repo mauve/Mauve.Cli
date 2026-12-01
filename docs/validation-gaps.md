@@ -8,6 +8,14 @@ and the installed [policy](../governance.md).
 
 ## Current baseline
 
+FEAT-11-009 adds metadata-bearing declarative value bindings. The full
+`bash scripts/verify.sh` gate passed with 291 tests, formatting, Governance
+checks, fuzz-corpus replay and Linux x64 trimmed/NativeAOT execution. The
+managed and native AOT runs each passed seven tests; evidence is under
+`artifacts/aot-verification/linux-x64/20261128T165801Z/`. An earlier gate run
+completed those seven tests but stopped because its evidence check still
+expected six; the updated check and full rerun passed.
+
 The audit remediation added focused tests and corrected unsupported metadata.
 Fresh Release TRX from 229 runtime and 51 generator tests passed with no skips;
 the selected runtime report and combined imported evidence are under
@@ -299,6 +307,8 @@ is claimed.
 | FEAT-06-005 | portable automated | `CliParserTests.Parse_BuiltInRulesAndCustomItemRejectionsUseValueCoordinates`; `CliParserTests.Parse_ExplainsCollectionAndCrossFailuresAndBoundsPublicMessages` | Mauve.Cli maintainers | .NET 11 | Passed: two tests; TRX and imported evidence under `artifacts/test-results/validation-reasons/`. |
 | FEAT-06-006 | portable automated | `CliParserTests.Parse_BuiltInRulesAndCustomItemRejectionsUseValueCoordinates`; `CliParserTests.Parse_CrossValidationTargetsAndContractFaultsAreDistinguished`; `CliParserTests.Parse_ExplainsCollectionAndCrossFailuresAndBoundsPublicMessages`; `CliInvokerTests.InvokeAsync_ValidationRejectionsDoNotInventEnvironmentOrDefaultCoordinates` | Mauve.Cli maintainers | .NET 11 | Passed: four tests; TRX and imported evidence under `artifacts/test-results/validation-reasons/`. |
 | FEAT-11-008 | portable automated | `CliModelGeneratorTests.Generate_RegistersValidationRulesAndCrossValueTargets`; `CliModelGeneratorTests.Generate_RejectsInvalidValidationDeclarations` | Mauve.Cli maintainers | .NET 11; Roslyn | Passed: two tests; TRX and imported evidence under `artifacts/test-results/validation-reasons/`. |
+| FEAT-11-009 | portable automated | `CliModelGeneratorTests.Generate_BindsValuesWithProvenance`; `CliModelGeneratorTests.Generate_UsesUnderlyingTypesForWrappedDefaultsAndConverters`; `CliModelGeneratorTests.Generate_RejectsInvalidValueWrappers` | Mauve.Cli maintainers | .NET 11; Roslyn | Passed: three methods; TRX and imported evidence under `artifacts/test-results/cli-value-provenance/`. |
+| FEAT-11-009 | environment-gated automated | `AotAcceptanceTests.VerifyGeneratedValueProvenance` | Mauve.Cli maintainers | Linux x64; .NET 11; NativeAOT compiler and linker | Passed in both managed and native runs under `artifacts/aot-verification/linux-x64/20261128T165801Z/`. |
 | FEAT-04-001 | portable automated | `BuiltInConversionTests.Parse_ConvertsNewScalarTypes`; `BuiltInConversionTests.Parse_PathsAreLexicalAndNeedNotExist`; `BuiltInConversionTests.Parse_CreatesTypedCollectionsAndNullableValues` | Mauve.Cli maintainers | .NET 11 | Passed in the 121-test Release runtime run; metadata-bearing TRX imported under `artifacts/test-results/conversion-unions/`. |
 | FEAT-04-002 | portable automated | `BuiltInConversionTests.Parse_HalfUsesSelectedNumericCultureOnly` | Mauve.Cli maintainers | .NET 11 | Passed in the 121-test Release runtime run; metadata-bearing TRX imported under `artifacts/test-results/conversion-unions/`. |
 | FEAT-04-003 | portable automated | `ConverterRegistrationTests.Parse_UsesDefinitionModelAndHostConvertersWithoutMutatingSnapshots`; `ConverterRegistrationTests.Run_UsesHostConfigurationAndRejectsConflictingRegistriesBeforeCallbacks`; `ConverterRegistrationTests.Create_RejectsMismatchedConvertersAndChildRegistrations`; `ConverterRegistrationTests.Parse_UnionCasesUseFirstSuccessAndSupportNestedNullableCollections`; `ConverterRegistrationTests.Parse_UnionFaultsPropagateAndInvalidDependenciesAreRejected` | Mauve.Cli maintainers | .NET 11 | Passed in the 121-test Release runtime run; metadata-bearing TRX imported under `artifacts/test-results/conversion-unions/`. |

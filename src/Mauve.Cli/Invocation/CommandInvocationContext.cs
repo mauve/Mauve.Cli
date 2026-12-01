@@ -41,6 +41,12 @@ public sealed class CommandInvocationContext
         return ParseResult.TryGetOptionValue(option, out value);
     }
 
+    /// <summary>Gets a typed option value with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <param name="option">The option definition.</param>
+    /// <returns>The value and its metadata.</returns>
+    public CliValue<T> GetOptionValue<T>(OptionDefinition option) => ParseResult.GetOptionValue<T>(option);
+
     /// <summary>Attempts to get a typed positional value for the selected command.</summary>
     /// <typeparam name="T">The expected value type.</typeparam>
     /// <param name="positional">The positional definition.</param>
@@ -51,6 +57,13 @@ public sealed class CommandInvocationContext
         ArgumentNullException.ThrowIfNull(positional);
         return ParseResult.TryGetPositionalValue(Command, positional, out value);
     }
+
+    /// <summary>Gets a typed positional value with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <param name="positional">The positional definition.</param>
+    /// <returns>The value and its metadata.</returns>
+    public CliValue<T> GetPositionalValue<T>(PositionalDefinition positional) =>
+        ParseResult.GetPositionalValue<T>(Command, positional);
 
     /// <summary>Gets an option-pack view included by the selected command.</summary>
     /// <param name="key">The top-level pack inclusion key.</param>

@@ -19,6 +19,18 @@ public sealed class AotAcceptanceTests
 {
     public TestContext TestContext { get; set; } = null!;
 
+    /// <summary>Exercises generated metadata-bearing values after native publication.</summary>
+    [TestMethod]
+    [TestProperty(Metadata.Feature, "FEAT-11")]
+    [TestProperty(Metadata.Requirement, "FEAT-11-009")]
+    public async Task VerifyGeneratedValueProvenance()
+    {
+        InvocationResult result = await new CliInvoker().InvokeAsync(
+            AotValueCommand.CreateModel(), ["--count=2", "Ada"], TestContext.CancellationToken).ConfigureAwait(false);
+        Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
+        Assert.AreEqual(5, result.ExitCode);
+    }
+
     [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-17")]
     [TestProperty(Metadata.Requirement, "FEAT-17-004")]

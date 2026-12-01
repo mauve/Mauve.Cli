@@ -10,26 +10,20 @@ namespace OptionSources.Declarative;
 internal sealed partial class SourcesCommand
 {
     [CliOption(EnvironmentVariableBinding = EnvironmentVariableBinding.Disabled)]
-    public string Mode { get; init; } = "local";
+    public CliValue<string> Mode { get; init; } = new("local");
 
     [CliOption(EnvironmentVariableName = "SOURCE_REGION")]
-    public string? Region { get; init; }
+    public CliValue<string?> Region { get; init; }
 
     [CliOption(IsRequired = true, EnvironmentVariableBinding = EnvironmentVariableBinding.Disabled)]
-    public required string Profile { get; init; }
+    public required CliValue<string> Profile { get; init; }
 
     [CliHandler]
-    internal int Run(CommandInvocationContext context)
+    internal int Run()
     {
-        foreach (ParsedValue parsedValue in context.ParseResult.Values)
-        {
-            if (parsedValue.Option is OptionDefinition option
-                && option.Name is not ("--help" or "--help-tree"))
-            {
-                Console.WriteLine($"{option.Name}: {parsedValue.Origin}");
-            }
-        }
-
+        Console.WriteLine($"--mode: {Mode.Origin}");
+        Console.WriteLine($"--region: {Region.Origin}");
+        Console.WriteLine($"--profile: {Profile.Origin}");
         return 0;
     }
 }

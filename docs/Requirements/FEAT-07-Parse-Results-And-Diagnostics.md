@@ -64,6 +64,9 @@ Validated permits unavailable optional entries without defaults, but never
 invalid entries. Presence-aware Try access reports unavailable; a direct
 getter for an unavailable entry throws a fixed InvalidOperationException
 without raw input. HelpRequested and HelpTreeRequested have no typed value entries.
+The typed provenance projection used by declarative bindings preserves
+availability, presence, origin and read-only supplying token indices from
+the corresponding value entry.
 
 Collections exposed as successful results have read-only containers and
 parse-local storage. The library does not deep-freeze arbitrary custom

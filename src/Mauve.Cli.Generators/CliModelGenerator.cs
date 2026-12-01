@@ -832,6 +832,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
     {
         defaultInfo = null;
         bool isOption = IsAttribute(attribute, _optionAttributeName);
+        bool isWrapped = TryGetCliValueType(property.Type, out ITypeSymbol? wrappedType);
+        ITypeSymbol valueType = wrappedType ?? property.Type;
         string? declaredOptionName = isOption ? GetOptionLongName(attribute, property.Name) : null;
         string declaredName = isOption ? declaredOptionName ?? string.Empty
             : GetConstructorString(attribute, 0) ?? DeriveMemberName(property.Name);
@@ -894,6 +896,15 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             return false;
         }
 
+        if ((isWrapped && (isDirective || TryGetCliValueType(GetScalarType(valueType), out _)))
+            || (property.Type is INamedTypeSymbol nullableWrapper
+                && nullableWrapper.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T
+                && TryGetCliValueType(nullableWrapper.TypeArguments[0], out _)))
+        {
+            Report(context, _invalidMember, GetLocation(attribute, property), "CLI value wrappers cannot be nested, nullable, or used for directive values.");
+            return false;
+        }
+
         if (!isDirective && !TryReadDefault(context, property, compilation, out defaultInfo))
         {
             return false;
@@ -911,13 +922,13 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             return false;
         }
 
-        if (property.Type.IsReferenceType && property.Type.NullableAnnotation == NullableAnnotation.None)
+        if (valueType.IsReferenceType && valueType.NullableAnnotation == NullableAnnotation.None)
         {
             Report(context, _invalidMember, GetLocation(attribute, property), "Bound reference properties require an explicit nullable or nonnullable annotation.");
             return false;
         }
 
-        if (GetNamedBoolean(attribute, "AllowsNull") && !IsNullable(GetScalarType(property.Type)))
+        if (GetNamedBoolean(attribute, "AllowsNull") && !IsNullable(GetScalarType(valueType)))
         {
             Report(context, _invalidMember, GetLocation(attribute, property), "A member that allows null values must use a nullable property type.");
             return false;
@@ -925,15 +936,15 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
         if (isOption)
         {
-            int arity = GetOptionArity(attribute, property.Type);
+            int arity = GetOptionArity(attribute, valueType);
             int bareValuePolicy = GetNamedInt(attribute, "BareValuePolicy");
             bool collection = arity is 3 or 4;
             bool counting = arity == 5;
-            if ((collection && !TryGetCollectionElementType(property.Type, out _))
-                || (!collection && arity is 0 or 1 && TryGetCollectionElementType(property.Type, out _))
-                || (arity == 2 && property.Type.SpecialType != SpecialType.System_Boolean)
-                || (counting && property.Type.SpecialType != SpecialType.System_Int32
-                    && !(property.Type is INamedTypeSymbol nullableType
+            if ((collection && !TryGetCollectionElementType(valueType, out _))
+                || (!collection && arity is 0 or 1 && TryGetCollectionElementType(valueType, out _))
+                || (arity == 2 && valueType.SpecialType != SpecialType.System_Boolean)
+                || (counting && valueType.SpecialType != SpecialType.System_Int32
+                    && !(valueType is INamedTypeSymbol nullableType
                         && nullableType.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T
                         && nullableType.TypeArguments[0].SpecialType == SpecialType.System_Int32)))
             {
@@ -945,9 +956,9 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 || GetNamedInt(attribute, "Scope") is < 0 or > 1
                 || (arity == 1 && bareValuePolicy != 1)
                 || (arity != 1 && bareValuePolicy != 0)
-                || (bareValuePolicy == 1 && !IsNullable(property.Type))
+                || (bareValuePolicy == 1 && !IsNullable(valueType))
                 || (arity is 0 or 1 && !(isDirective ? GetNamedBoolean(attribute, "IsRequired") : IsRequiredOption(attribute, property))
-                    && !IsNullable(property.Type) && defaultInfo?.Value is null))
+                    && !isWrapped && !IsNullable(valueType) && defaultInfo?.Value is null))
             {
                 Report(context, _invalidMember, GetLocation(attribute, property), "Optional-valued options must use the supported null bare-value policy, and possibly absent scalar options require nullable properties.");
                 return false;
@@ -959,15 +970,15 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             bool isRest = maximum == -1;
             bool isScalar = maximum == 1;
             bool typeMismatch = isRest
-                ? !TryGetCollectionElementType(property.Type, out _)
-                : isScalar && TryGetCollectionElementType(property.Type, out _);
+                ? !TryGetCollectionElementType(valueType, out _)
+                : isScalar && TryGetCollectionElementType(valueType, out _);
             if (minimum is < 0 or > 1 || (!isRest && !isScalar) || typeMismatch)
             {
                 Report(context, _invalidMember, GetLocation(attribute, property), "Single-value arguments require a scalar property; multi-value arguments require an IReadOnlyList<T> property.");
                 return false;
             }
 
-            if (minimum == 0 && !IsNullable(property.Type) && isScalar && defaultInfo?.Value is null)
+            if (minimum == 0 && !isWrapped && !IsNullable(valueType) && isScalar && defaultInfo?.Value is null)
             {
                 Report(context, _invalidMember, GetLocation(attribute, property), "An optional single-value argument requires a nullable property type.");
                 return false;
@@ -975,7 +986,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         }
 
         if (defaultInfo is not null
-            && ((isOption && GetOptionArity(attribute, property.Type) is 2 or 3 or 4 or 5)
+            && ((isOption && GetOptionArity(attribute, valueType) is 2 or 3 or 4 or 5)
                 || (!isOption && GetArgumentBounds(attribute, property).Maximum == -1)))
         {
             Report(context, _invalidMember, GetLocation(attribute, property), "Initializers are not supported for flags, counting options, collections, or rest arguments.");
@@ -1009,17 +1020,37 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             return true;
         }
 
+        ITypeSymbol valueType = GetValueType(property.Type);
+        if (TryGetCliValueType(property.Type, out _))
+        {
+            ArgumentListSyntax? arguments = expression switch
+            {
+                ObjectCreationExpressionSyntax creation => creation.ArgumentList,
+                ImplicitObjectCreationExpressionSyntax creation => creation.ArgumentList,
+                _ => null
+            };
+            if (arguments?.Arguments.Count != 1
+                || arguments.Arguments[0].NameColon is not null
+                || !arguments.Arguments[0].RefKindKeyword.IsKind(SyntaxKind.None))
+            {
+                Report(context, _invalidMember, expression.GetLocation(), "A CLI value initializer must construct the wrapper with one compatible compile-time constant.");
+                return false;
+            }
+
+            expression = arguments.Arguments[0].Expression;
+        }
+
         SemanticModel model = compilation.GetSemanticModel(expression.SyntaxTree);
         Optional<object?> constant = model.GetConstantValue(expression, context.CancellationToken);
-        ITypeSymbol type = UnwrapNullable(property.Type);
+        ITypeSymbol type = UnwrapNullable(valueType);
         bool supportedType = constant.Value is null
             || type.TypeKind == TypeKind.Enum
             || type.SpecialType is >= SpecialType.System_Boolean and <= SpecialType.System_Double
             || type.SpecialType == SpecialType.System_String;
         if (!constant.HasValue
             || !supportedType
-            || !model.ClassifyConversion(expression, property.Type).IsImplicit
-            || (constant.Value is null && !IsNullable(property.Type)))
+            || !model.ClassifyConversion(expression, valueType).IsImplicit
+            || (constant.Value is null && !IsNullable(valueType)))
         {
             Report(context, _invalidMember, expression.GetLocation(), "A bound initializer must be a compatible compile-time primitive, enum, string, or nullable null constant.");
             return false;
@@ -1028,7 +1059,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         object? value = ConvertDefaultConstant(constant.Value, type);
         string valueExpression = value is null
             ? "null"
-            : string.Concat("(", FormatType(property.Type), ")(", FormatConstant(value), ")");
+            : string.Concat("(", FormatType(valueType), ")(", FormatConstant(value), ")");
         string display = FormatDefaultDisplay(value, type);
         defaultInfo = new DefaultInfo(value, valueExpression, display);
         return true;
@@ -2043,7 +2074,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
     }
 
     private static string GenerateOption(OptionInfo option)
-        => GenerateOption(option.Attribute, option.Property.Type, option.Property.Name, option.Description,
+        => GenerateOption(option.Attribute, GetValueType(option.Property.Type), option.Property.Name, option.Description,
             GeneratePropertyConverter(option.Property), IsRequiredOption(option.Attribute, option.Property), option.Default,
             GenerateValidators(option.Property));
 
@@ -2129,9 +2160,10 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             ?? DeriveMemberName(argument.Property.Name);
         (int minimum, int maximum) = GetArgumentBounds(argument.Attribute, argument.Property);
         string maximumText = maximum < 0 ? "null" : maximum.ToString(CultureInfo.InvariantCulture);
-        string typeForTypeof = FormatTypeForTypeof(argument.Property.Type);
+        ITypeSymbol valueType = GetValueType(argument.Property.Type);
+        string typeForTypeof = FormatTypeForTypeof(valueType);
         string element = maximum != 1
-            ? string.Concat(", elementType: typeof(", GetCollectionElementType(argument.Property.Type), ")")
+            ? string.Concat(", elementType: typeof(", GetCollectionElementType(valueType), ")")
             : string.Empty;
         return string.Concat(
             "new global::Mauve.Cli.Definitions.PositionalDefinition(",
@@ -2144,7 +2176,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             maximumText,
             element,
             ", allowsNull: ",
-            GetNamedBoolean(argument.Attribute, "AllowsNull") || IsNullable(GetScalarType(argument.Property.Type)) ? "true" : "false",
+            GetNamedBoolean(argument.Attribute, "AllowsNull") || IsNullable(GetScalarType(valueType)) ? "true" : "false",
             ", description: ",
             Literal(argument.Description),
             ", isHidden: ",
@@ -2168,7 +2200,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         SourceProductionContext context, IPropertySymbol property, Compilation compilation)
     {
         bool valid = true;
-        bool collection = TryGetCollectionElementType(property.Type, out ITypeSymbol? element);
+        ITypeSymbol valueType = GetValueType(property.Type);
+        bool collection = TryGetCollectionElementType(valueType, out ITypeSymbol? element);
         int allowedCount = 0;
         decimal?[] lowerValues = new decimal?[2];
         decimal?[] upperValues = new decimal?[2];
@@ -2177,7 +2210,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         foreach (AttributeData attribute in property.GetAttributes().Where(IsValidationAttribute))
         {
             int target = GetNamedInt(attribute, "Target");
-            ITypeSymbol type = target == 1 && element is not null ? element : property.Type;
+            ITypeSymbol type = target == 1 && element is not null ? element : valueType;
             ITypeSymbol scalar = UnwrapNullable(type);
             bool isString = scalar.SpecialType == SpecialType.System_String;
             bool isCollection = TryGetCollectionElementType(type, out _);
@@ -2410,7 +2443,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         foreach (AttributeData attribute in property.GetAttributes().Where(IsValidationAttribute))
         {
             bool items = GetNamedInt(attribute, "Target") == 1;
-            ITypeSymbol type = items ? GetScalarType(property.Type) : property.Type;
+            ITypeSymbol valueType = GetValueType(property.Type);
+            ITypeSymbol type = items ? GetScalarType(valueType) : valueType;
             ITypeSymbol unwrapped = UnwrapNullable(type);
             string typeName = FormatType(unwrapped);
             string prefix = "global::Mauve.Cli.Validation.CliValidators.";
@@ -2570,6 +2604,17 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         for (int index = 0; index < validator.Parameters.Count; index++)
         {
             CrossParameterInfo parameter = validator.Parameters[index];
+            if (TryGetCliValueType(parameter.Property.Type, out ITypeSymbol? wrappedType))
+            {
+                _ = builder.Append("            var value").Append(index.ToString(CultureInfo.InvariantCulture))
+                    .Append(" = context.Get").Append(parameter.IsOption ? "Option" : "Positional")
+                    .Append("Value<").Append(FormatType(wrappedType!)).Append(">(")
+                    .Append(parameter.Field).AppendLine(");");
+                _ = builder.Append("            if (!value").Append(index.ToString(CultureInfo.InvariantCulture))
+                    .AppendLine(".IsAvailable) return global::Mauve.Cli.Validation.ValueValidationOutcome.Success;");
+                continue;
+            }
+
             _ = builder.Append("            if (!context.TryGet").Append(parameter.IsOption ? "Option" : "Positional")
                 .Append("Value<").Append(FormatType(parameter.Property.Type)).Append(">(")
                 .Append(parameter.Field).Append(", out var value").Append(index.ToString(CultureInfo.InvariantCulture))
@@ -2604,7 +2649,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             return string.Empty;
         }
 
-        ITypeSymbol target = GetScalarType(property.Type);
+        ITypeSymbol target = GetScalarType(GetValueType(property.Type));
         return string.Concat(
             ", converter: global::Mauve.Cli.Conversion.ValueConverterRegistration.Create<",
             FormatType(target), ", ", FormatType(providerAttribute.TypeArguments[0]),
@@ -2613,6 +2658,22 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
     private static ITypeSymbol GetScalarType(ITypeSymbol type)
         => TryGetCollectionElementType(type, out ITypeSymbol? element) && element is not null ? element : type;
+
+    private static bool TryGetCliValueType(ITypeSymbol type, out ITypeSymbol? valueType)
+    {
+        if (type is INamedTypeSymbol named && named.OriginalDefinition.MetadataName == "CliValue`1"
+            && named.ContainingNamespace.ToDisplayString() == "Mauve.Cli.Parsing")
+        {
+            valueType = named.TypeArguments[0];
+            return true;
+        }
+
+        valueType = null;
+        return false;
+    }
+
+    private static ITypeSymbol GetValueType(ITypeSymbol type)
+        => TryGetCliValueType(type, out ITypeSymbol? valueType) ? valueType! : type;
 
     private static ITypeSymbol UnwrapNullable(ITypeSymbol type)
         => type is INamedTypeSymbol named && named.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T
@@ -2628,7 +2689,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         bool valid = true;
         foreach (IPropertySymbol property in properties)
         {
-            ITypeSymbol target = GetScalarType(property.Type);
+            ITypeSymbol target = GetScalarType(GetValueType(property.Type));
             AttributeData? local = FindAttribute(property, _converterAttributeName);
             if (property.GetAttributes().Count(static attribute => IsAttribute(attribute, _converterAttributeName)) > 1)
             {
@@ -2640,7 +2701,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             {
                 valid &= ValidateConverterProvider(context, local, target, root.Symbol, compilation);
                 AttributeData? option = FindAttribute(property, _optionAttributeName);
-                if (option is not null && GetOptionArity(option, property.Type) == 2
+                if (option is not null && GetOptionArity(option, GetValueType(property.Type)) == 2
                     && FindAttribute(property.ContainingType, _directiveAttributeName) is null)
                 {
                     Report(context, _invalidMember, GetLocation(local, property), "Boolean flags use intrinsic literal parsing; use scalar arity for a converter.");
@@ -2870,6 +2931,14 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         int index)
     {
         string variable = string.Concat("__mauve", kind, index.ToString(CultureInfo.InvariantCulture));
+        if (TryGetCliValueType(property.Type, out ITypeSymbol? valueType))
+        {
+            _ = builder.Append("            ").Append(EscapeIdentifier(property.Name)).Append(" = context.Get")
+                .Append(kind).Append("Value<").Append(FormatType(valueType!)).Append(">(")
+                .Append(definitionField).AppendLine("),");
+            return;
+        }
+
         _ = builder.Append("            ").Append(EscapeIdentifier(property.Name)).Append(" = context.TryGet")
             .Append(kind).Append("Value<").Append(FormatType(property.Type)).Append(">(")
             .Append(definitionField).Append(", out var ").Append(variable)
@@ -3189,7 +3258,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         AttributeData attribute,
         IPropertySymbol property)
     {
-        bool collection = TryGetCollectionElementType(property.Type, out _);
+        bool collection = TryGetCollectionElementType(GetValueType(property.Type), out _);
         return (
             GetNamedInt(attribute, "MinimumValues", 1),
             GetNamedInt(attribute, "MaximumValues", collection ? -1 : 1));

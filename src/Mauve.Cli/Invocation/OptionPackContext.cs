@@ -56,4 +56,16 @@ public sealed class OptionPackContext
             ? throw new ArgumentException("The option handle is not part of this pack inclusion.", nameof(option))
             : _parseResult.TryGetOptionValue(_owner, option, out value);
     }
+
+    /// <summary>Gets a typed value declared by this pack or a nested pack with its provenance.</summary>
+    /// <typeparam name="T">The expected value type.</typeparam>
+    /// <param name="option">The option definition handle.</param>
+    /// <returns>The value and its metadata.</returns>
+    public CliValue<T> GetOptionValue<T>(OptionDefinition option)
+    {
+        ArgumentNullException.ThrowIfNull(option);
+        return !_pack.ContainsOption(option)
+            ? throw new ArgumentException("The option handle is not part of this pack inclusion.", nameof(option))
+            : _parseResult.GetOptionValue<T>(option);
+    }
 }
