@@ -11,6 +11,8 @@ dotnet tool run governance -- generate --root . --output artifacts/traceability.
 dotnet restore Mauve.Cli.slnx --locked-mode
 dotnet build Mauve.Cli.slnx -c Release --no-restore
 bash scripts/replay-fuzz-corpus.sh all
+# dotnet format loads the generator from its default Debug configuration.
+dotnet build src/Mauve.Cli.Generators/Mauve.Cli.Generators.csproj --no-restore
 dotnet format Mauve.Cli.slnx --verify-no-changes --no-restore
 bash tests/verify-requirement-evidence.sh
 if [[ -n "${RELEASE_TEST_RESULTS:-}" ]]; then
