@@ -29,8 +29,8 @@ IDs must have active owners when tests implement them. Preserve assembly
 parallelization and isolate invocation state. Do not add trivial placeholders
 merely to replace the honest empty baseline.
 
-Run `bash scripts/bootstrap-governance.sh /path/to/Mauve.Governance` first
-when the local feed is missing, then `bash scripts/verify.sh`.
+Restore the pinned Tool from NuGet.org with `dotnet tool restore`, then run
+`bash scripts/verify.sh`.
 Use locked restore normally; update central package versions/locks
 intentionally. No global tool installation,
 blanket analyzer suppressions or managed-file edits.

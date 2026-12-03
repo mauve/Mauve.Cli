@@ -73,4 +73,7 @@ if (result.Outcome == ParseOutcome.Validated
   workflow.
 
 Mauve.Cli is not yet published as a NuGet package. The examples can be run
-directly from this repository checkout.
+directly from this repository checkout. Once published, install
+`Mauve.Cli` for the explicit API, or `Mauve.Cli.Generators` for the
+declarative API; the generator package includes a dependency on the matching
+runtime version.

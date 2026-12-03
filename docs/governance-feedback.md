@@ -8,17 +8,51 @@ and bundle: **0.14.0**, built from the sibling checkout at commit
 `20587c77c110d0e954d01f74d3eff19dfe9bd4cc` **with pre-existing local changes**.
 That commit is not the complete source snapshot identity.
 
-The bootstrap records exact local source status in
+The original bootstrap recorded exact local source status in
 `artifacts/governance-source.txt` and package hashes in
 `artifacts/governance-packages.sha256`. Generated run evidence is ignored,
 not shipped as parser acceptance coverage. No sibling authored changes were
-required. Findings below distinguish executed observations from inspection
-and unverified environments.
+required. The current consumer uses published 0.15.0 packages from NuGet.org.
+Findings below distinguish historical observations from current evidence.
+
+## GF-008: Clean checkouts do not reproduce the locked packages
+
+**State:** mitigated for this consumer by published Governance 0.15.0 packages;
+hosted consumer verification remains pending.
+
+Two clean checkouts of commit `91b0e473bfd80324c39e66dd4c9dc801a22a8425`
+were built with SDK 10.0.404, `CI=true`, locked restore and
+`-p:DeterministicTimestamp=2000-01-01T00:00:00Z`. Their
+`Mauve.Governance.Testing.0.14.0.nupkg` SHA-256 values were respectively
+`82282d3c11d71e361f1cf3a36bd4677573c3887d82296a5e9c304b81e6fb6431` and
+`4b9c00f3fb664f3abaece4230351cdd18c7c1ca69369979f41bf0d08002f79e2`;
+the DLL contents differed despite fixed ZIP timestamps. Rebuilding with
+checkout paths mapped to the same value still produced different packages.
+Both differed from the package used by the committed locks.
+
+In a separate fresh Mauve.Cli checkout, bootstrapping from that Governance
+commit and running `dotnet restore Mauve.Cli.slnx --locked-mode` failed with
+`NU1403` for `Mauve.Governance.Logging.Analyzers.0.14.0`. A bootstrap against
+the existing local cache also correctly rejected the different bytes.
+The locally retained feed matches all 52 Governance lock entries checked.
+The former source bootstrap checked locally established SHA-256 values.
+
+For 0.15.0, all 12 published NuGet package payloads matched the hosted release
+bundle and their NuGet repository signatures verified. Two independent
+checkout paths with separate caches produced matching package and symbol
+hashes on one machine; the hosted workflow does not yet test independent
+checkouts. This is not a passing Mauve.Cli hosted run.
 
 ## GF-007: Source traceability parser predates C# 15 union declarations
 
-**State:** observed Tool 0.14.0 compatibility gap. Owner/proposal: Governance
-source parser language-version and conditional-compilation support.
+**State:** fixed in published Governance 0.15.0; local consumer validation
+passes without the former compatibility guards.
+
+**Remediation (Governance 0.15.0):** the Tool now
+reads statically resolvable project language versions, target frameworks and
+preprocessor constants, and accepts explicit parser overrides. The focused
+traceability suite passes, including C# 15 union syntax and framework/project
+symbols.
 
 **Observed:** `governance validate --root . --strict-planned` reports
 `TRACE001: C# source syntax error: Identifier expected` on a C# 15 `union`
@@ -26,24 +60,22 @@ declaration, while the pinned .NET 11 compiler compiles it and the behavioral
 tests execute it. The Tool's `generate`/`validate` commands expose no parser
 version or preprocessor-symbol configuration.
 
-**Consumer compatibility:** guard only the non-test nominal union declarations
+**Former consumer compatibility:** guard only the non-test nominal union declarations
 with the SDK's `NET11_0_OR_GREATER` symbol. All product/test/example projects
 target `net11.0`, so their compiler always includes the real unions. Test
 methods, feature/requirement attributes, handlers and assertions are never
 guarded or hidden from the source index. The older syntax scanner can then
 index every behavioral method without attempting unsupported declaration
-syntax. This is not evidence that the Tool understands union semantics.
+syntax. Those guards have been removed.
 
-**Proposal:** update Governance's source Roslyn dependency and support explicit
-consumer parse options, including language version and preprocessor symbols.
-Keep actual managed/native test evidence independent of syntax-only scanning.
-No sibling Governance source, managed asset, analyzer severity, or test
-requirement was modified to apply this compatibility guard.
+**Evidence boundary:** source parsing remains declaration indexing, not
+compiler validation or test-run evidence. No hosted consumer validation has
+been run against the updated Tool.
 
 ## GF-001: Repacking changes package hashes without changing contents
 
-**State:** confirmed local packaging/reproducibility issue; consumer workaround
-implemented. Owner/proposal: Governance packaging/bootstrap documentation.
+**State:** original local 0.14.0 packaging issue; published 0.15.0 packages
+and reviewed locks replace the consumer workaround.
 
 **Expected:** rebuilding an unchanged pinned package should not invalidate
 the consumer's package-content locks merely because the build ran later.
@@ -68,7 +100,7 @@ consumer can then fail its checked-in NuGet locks.
 (`-p:DeterministicTimestamp=2000-01-01T00:00:00Z`), in addition to deterministic
 compilation. `DeterministicTimestamp=true` was also tried: it assigns the
 current time to all entries, so it still changes bytes between packs.
-The consumer script applies this to all nine Governance packages and compares
+The former consumer script applied this to all nine Governance packages and compared
 new bytes to the private cache before allowing use. Existing initial
 timestamp-bearing bootstrap artifacts/locks were regenerated deliberately.
 Add this flag and a repeated-pack/fresh-cache hash check to Governance's
@@ -98,8 +130,8 @@ Governance logger.
 The packaged analyzer rejected a separate test missing Feature metadata with
 MGTEST001. No Governance source modification or framework downgrade was needed.
 
-**Reproduction:** after `bash scripts/bootstrap-governance.sh <checkout>`,
-run `bash scripts/verify-tooling.sh`; inspect its fresh TRX, imported JSON and
+**Reproduction:** after restoring the pinned Tool, run
+`bash scripts/verify-tooling.sh`; inspect its fresh TRX, imported JSON and
 `metadata-negative.log` under `artifacts/obj/governance-probe/`.
 
 **Impact/proposal:** document this precise tested SDK/runner combination or add
@@ -134,8 +166,8 @@ override every managed setting. Do not prescribe editing the managed root.
 
 ## GF-004: Hosted workflow SDK selection is not consumer-SDK-neutral
 
-**State:** source/configuration inspection; no hosted run performed.
-Owner/proposal: Governance managed workflow design.
+**State:** the SDK selection fix is published in 0.15.0 and installed here;
+an enabled Mauve.Cli hosted run remains unverified.
 
 **Expected:** an enabled consumer workflow can provision the consumer's pinned
 SDK as well as the Governance runtime.
@@ -150,9 +182,12 @@ explicit hosted prerequisite.
 `global.json` and `NuGet.Config`; this is inspection, not an observed hosted
 failure.
 
-**Impact/workaround:** leave managed hosted/update opt-ins disabled. Propose
-an explicit consumer SDK/feed provisioning hook or a clear multi-SDK consumer
-recipe. Do not treat the disabled job as a passing check.
+**Remediation:** the authored and installed `governance-policy.yml` now
+installs the .NET 10 baseline and then the consumer SDK pinned by `global.json`.
+Governance self-validation and local consumer checks pass against the updated
+source. Keep hosted/update opt-ins disabled until an actual hosted run confirms
+the setup and the required package feeds are available; local checks are not
+hosted evidence.
 
 ## GF-005: Synthetic tooling sources need deliberate traceability isolation
 
@@ -180,7 +215,7 @@ exclusions.
 
 ## GF-006: `doctor` can stop before reporting adoption capabilities
 
-**State:** observed during SDK-template bootstrap; usability feedback.
+**State:** observed in Governance 0.14.0 and fixed in published 0.15.0.
 Owner/proposal: Governance doctor command.
 
 **Expected:** a diagnostic command should explain installed capabilities even
@@ -194,6 +229,7 @@ invalid declarations but hid the adoption overview until cleanup.
 **Reproduction:** in a disposable enrolled directory, generate an unannotated
 MSTest template and run `governance doctor --root <directory>`.
 
-**Impact/proposal:** retain the failing validation result, but also report
-capability limits, or document that doctor requires a valid source inventory.
-No relaxation of metadata enforcement is requested.
+**Remediation:** `doctor` now prints its capabilities before running
+repository validation and still returns the validation failure. The CLI
+process suite passes, including the invalid-repository case; metadata
+enforcement remains unchanged.

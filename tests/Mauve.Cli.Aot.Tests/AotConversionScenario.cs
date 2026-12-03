@@ -13,9 +13,7 @@ using Mauve.Cli.Parsing;
 
 namespace Mauve.Cli.Aot.Tests;
 
-#if NET11_0_OR_GREATER
 internal readonly union AotChoice(int, BuildCode);
-#endif
 
 internal readonly record struct AotHexConverter : ICliValueConverter<int>
 {

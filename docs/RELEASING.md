@@ -1,0 +1,117 @@
+# Releasing Mauve.Cli
+
+The planned first public release is `1.0.0`. No release has been published
+by this process yet.
+
+## Prerequisites
+
+- Both packages use the MIT license expression and include `LICENSE`.
+- Release checks use the pinned, published Governance 0.15.0 Tool from
+  NuGet.org. The hosted runner also needs .NET 10, .NET 11 and a native
+  toolchain.
+- Product and release workflows are opt-in via repository variables
+  `PRODUCT_HOSTED_ENABLED` and `RELEASE_HOSTED_ENABLED` respectively. Enable
+  them only after the hosted controls below are configured and verified.
+- On nuget.org, confirm that `mauvezero` can create or owns both `Mauve.Cli`
+  and `Mauve.Cli.Generators`, and that the promoting maintainer has 2FA
+  enabled.
+- Configure a NuGet Trusted Publishing policy owned by `mauvezero`, scoped to
+  this repository, workflow filename `release.yml`, environment
+  `nuget-staging`, and both package IDs. Limit it to staging only, including
+  permission to stage new package IDs if needed. No long-lived NuGet API key
+  is needed. Verify the policy cannot publish directly.
+- Verify that the GitHub Actions environment `nuget-staging` requires
+  maintainer review, restricts deployment to release tags, and that tag
+  creation is protected.
+  Ensure Actions can create artifact attestations and draft releases.
+  Environment setup, approval and NuGet permissions are external controls;
+  the workflow does not provision them.
+
+The repository currently has a `nuget-staging` environment with `mauve` as
+the required reviewer and a `v*` tag deployment policy. Self-review is
+allowed because there is one configured reviewer; this is not an independent
+second-person approval. An active ruleset restricts creation, updates and
+deletion of `v*` tags, with repository administrators able to bypass it.
+Recheck these settings before release.
+
+## Prepare
+
+1. Review the release, dependencies, compatibility and the supported-platform
+   limits. Run `bash scripts/verify.sh` on the intended commit. A static
+   Governance index is not evidence that tests ran.
+2. Move the relevant entries from `Unreleased` in `CHANGELOG.md` to a heading
+   `## [1.0.0] - YYYY-MM-DD`, using the actual release date. Keep a new
+   `Unreleased` section and update comparison links. Merge the reviewed
+   release preparation into `main`.
+3. Check that the release version is unused on nuget.org and that the correct
+   commit is on `main`. Create and push an annotated tag:
+
+   ```sh
+   git tag -a v1.0.0 -m "Release v1.0.0"
+   git push origin v1.0.0
+   ```
+
+The workflow accepts SemVer tags with an optional prerelease suffix but no
+build metadata, requires a matching nonempty dated changelog section, verifies
+the tag is annotated and points to a commit on `main`, and derives both
+package versions from the tag. Use an expendable prerelease, not `1.0.0`,
+for an end-to-end rehearsal; publish it only if intended to be public.
+
+## Review and stage
+
+The workflow builds and runs the repository gate, packs each project once,
+tests the resulting packages through an isolated local feed, and uploads a
+bundle with dependency inventory, vulnerability findings, license metadata,
+SPDX SBOM, product TRX reports, merged test evidence, a per-ledger-requirement
+observation report, checksums and build-provenance attestations. Requirements
+without observed results are `NotObserved`; the ledger can also contain
+fixture entries and is not itself test-run evidence. The report merges the
+solution and managed/NativeAOT TRX runs; the separate AOT archive retains
+environment and process-check logs. No package is staged
+if the build or evidence generation fails. A missing license in dependency
+metadata is not proof of an acceptable license.
+
+Before approving the protected GitHub environment, download the run's
+`release-bundle`. Review its package IDs, exact versions, dependency and
+license inventory, vulnerability report, SBOM, checksums and attestations.
+Resolve all findings. Record the reviewer, date, decisions and bundle hashes
+in a review document, and attach it to the draft release before publication.
+The inventory is data for human review, not an automatic license approval.
+SBOM dependency links cover release-package dependencies whose declared
+versions exactly match an inventoried package, not the entire dependency graph.
+An empty vulnerability report is not a license approval; review all
+dependencies and advisories separately.
+
+The approved job requests a short-lived, staging-only NuGet credential and
+stages both packages and their symbols into `mauve-cli-VERSION`. Staging is
+private but **not** a restore feed. Use the already-tested local artifacts for
+pre-publication testing. Check NuGet.org for both IDs, versions, symbols and
+successful validation; an accepted upload does not mean validation succeeded.
+Staged packages expire.
+
+If staging is partial or fails, stop and inspect the staging group and
+workflow logs. Do not retry blindly or switch to direct publishing. Resolve
+or remove the affected staged content according to NuGet.org's current
+controls, and use a new version if the original version is no longer
+available. A failed stage or an incomplete release is not a successful release.
+
+## Promote and announce
+
+An authorized maintainer promotes the validated group on the NuGet.org
+website. Group promotion is **not atomic**: wait for both versions to become
+public and restorable before announcing. In a clean project, verify:
+
+```sh
+dotnet add package Mauve.Cli --version 1.0.0
+dotnet add package Mauve.Cli.Generators --version 1.0.0
+```
+
+Verify a runtime-only consumer and a generated consumer, then attach the
+signed-off review record to the draft GitHub Release and publish that draft.
+Update user-facing text that still says packages are unpublished when the
+first release is actually available. If public publication is incorrect,
+unlist the affected version and publish a corrected version; do not assume
+unlisting prevents exact-version restore or permits reusing a version.
+
+References: [NuGet staged publishing](https://devblogs.microsoft.com/dotnet/nuget-staged-publishing/)
+and [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing).

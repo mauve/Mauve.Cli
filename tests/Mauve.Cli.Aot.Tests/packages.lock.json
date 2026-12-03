@@ -4,24 +4,24 @@
     "net11.0": {
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.14.0, )",
-        "resolved": "0.14.0",
-        "contentHash": "GH8mZ42pj8FTSBh2xAPFe5yvPlDfWKO+fiCbScvHC8RAagIvKGAYop2sJ7FhVmEAB2/WpL1iPkmY3VbcOp6lrg=="
+        "requested": "[0.15.0, )",
+        "resolved": "0.15.0",
+        "contentHash": "Ot8g7SFm+0yj0ZXSuDOPIMmcP901EFHk9c2zn/0BsSq7WnJBsQZ0CxfdAw10r87C4vK2E5WywYpT3cV6u/QiRw=="
       },
       "Mauve.Governance.Testing.Analyzers": {
         "type": "Direct",
-        "requested": "[0.14.0, )",
-        "resolved": "0.14.0",
-        "contentHash": "2m7PtilV2UgmQ6EwyeXtAVkTxCA3VL967XsIrolIY51JIzxQqdJJYicm7BBoWLCrg8o0G7BiLHMRgo0Dl8056Q=="
+        "requested": "[0.15.0, )",
+        "resolved": "0.15.0",
+        "contentHash": "fglCr6HIw8/dqCTWQpaxfh/ad60r0XLBqHM9sduR8vyf0u8/ilvrH9nBpJrmRdNinGo7RJWR7NDubT85+kHKOA=="
       },
       "Mauve.Governance.Testing.MSTest": {
         "type": "Direct",
-        "requested": "[0.14.0, )",
-        "resolved": "0.14.0",
-        "contentHash": "VADnrJ5E+B6T0WQqcP+xmE3QQRGXP1BcKOKg/HQq/QkVfDbpr3bBpFtOWRKw94NenHmnAyVBRE51WVUdTVXoCQ==",
+        "requested": "[0.15.0, )",
+        "resolved": "0.15.0",
+        "contentHash": "I327Jzu7NZy04vJ68RlopUHZbZLyCvL7xgu36LfDNm1Kpj+Yyqpxr3jG0reF/ZsFPrBZMUS5Cc3Tf9igAbAhdQ==",
         "dependencies": {
           "MSTest.TestFramework": "4.5.1",
-          "Mauve.Governance.Testing": "0.14.0"
+          "Mauve.Governance.Testing": "0.15.0"
         }
       },
       "Microsoft.CodeCoverage.MSBuild": {
@@ -111,8 +111,8 @@
       },
       "Mauve.Governance.Testing": {
         "type": "Transitive",
-        "resolved": "0.14.0",
-        "contentHash": "hEde5FcWwuKyCE5RQ9CmzqrZnPBepb3nk2aNRo03IQ8juEoCUaUyX3b/Pot8Dn1IOUV/DXoIU+kgcHcBsUW7Dw=="
+        "resolved": "0.15.0",
+        "contentHash": "KcVItAF5sn9EFnNrJWYwa8KLkdsYegper+nLcjfWYUmeHSL2Kv52e1Ik4e8yHRfPZo5wEuCln24Y/AZU7tWTqQ=="
       },
       "Microsoft.ApplicationInsights": {
         "type": "Transitive",

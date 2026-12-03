@@ -347,4 +347,17 @@ bash scripts/verify-conversion-examples.sh "$evidence" "$compiler"
 bash scripts/verify-multicall-examples.sh "$evidence" "$compiler"
 bash scripts/verify-fileutils-examples.sh "$evidence" "$compiler"
 
+if [[ -n "${RELEASE_TEST_RESULTS:-}" ]]; then
+    mapfile -t managed_trx < <(find "$managed_results" -maxdepth 1 -type f -name '*.trx')
+    mapfile -t native_trx < <(find "$native_results" -maxdepth 1 -type f -name '*.trx')
+    cp "${managed_trx[0]}" "$RELEASE_TEST_RESULTS/Aot.Managed.trx"
+    cp "${native_trx[0]}" "$RELEASE_TEST_RESULTS/Aot.Native.trx"
+    (
+        cd "$evidence"
+        find . -type f \( -name '*.log' -o -name '*.json' -o -name '*.trx' -o -name '*.txt' \) -print0 |
+            LC_ALL=C sort -z |
+            tar --null -T - -czf "$RELEASE_TEST_RESULTS/aot-evidence.tar.gz"
+    )
+fi
+
 echo "Trimmed examples and managed/NativeAOT test evidence: $evidence"
