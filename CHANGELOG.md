@@ -6,6 +6,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Add a .NET 10 runtime asset while retaining .NET 11 support. The generator
+  remains a build-time-only `netstandard2.0` analyzer.
+
 ## [1.0.0] - 2026-12-04
 
 Initial release of Mauve.Cli for .NET 11 and C# 15.
