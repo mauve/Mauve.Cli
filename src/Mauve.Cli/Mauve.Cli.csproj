@@ -3,6 +3,23 @@
     <TargetFramework>net11.0</TargetFramework>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <IsPackable>false</IsPackable>
+    <PackageId>Mauve.Cli</PackageId>
+    <Description>A typed, NativeAOT-compatible command-line parsing library.</Description>
+    <Authors>mauve</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/mauve/Mauve.Cli</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mauve/Mauve.Cli</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>cli;command-line;parser;aot</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/mauve/Mauve.Cli/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>

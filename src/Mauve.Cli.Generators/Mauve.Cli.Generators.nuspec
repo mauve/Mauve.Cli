@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package>
+  <metadata>
+    <id>Mauve.Cli.Generators</id>
+    <version>$version$</version>
+    <authors>mauve</authors>
+    <description>Build-time source generator for Mauve.Cli command-line applications.</description>
+    <license type="expression">MIT</license>
+    <projectUrl>https://github.com/mauve/Mauve.Cli</projectUrl>
+    <repository type="git" url="https://github.com/mauve/Mauve.Cli" commit="$repositorycommit$" />
+    <readme>README.md</readme>
+    <tags>cli command-line source-generator</tags>
+    <releaseNotes>https://github.com/mauve/Mauve.Cli/blob/main/CHANGELOG.md</releaseNotes>
+    <dependencies>
+      <dependency id="Mauve.Cli" version="[$version$]" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="bin/$configuration$/netstandard2.0/Mauve.Cli.Generators.dll" target="analyzers/dotnet/cs" />
+    <file src="bin/$configuration$/netstandard2.0/Mauve.Cli.Generators.pdb" target="analyzers/dotnet/cs" />
+    <file src="../../README.md" target="/" />
+    <file src="../../LICENSE" target="LICENSE" />
+  </files>
+</package>

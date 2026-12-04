@@ -32,9 +32,9 @@ NativeAOT and deterministic validation.
   acceptance. The examples independently exercise their normal generated and
   explicit models after trimmed and native publication. Verified support is
   limited to Linux x64; see [ADR-013](ADR-013-NativeAot-Support-Matrix.md).
-- Product assemblies are not publishable packages yet (`IsPackable=false`).
-  Distribution/package layout is future work, not an accidental empty NuGet
-  package contract.
+- `Mauve.Cli` is the runtime package. `Mauve.Cli.Generators` ships its
+  generator as a compiler analyzer and depends on the matching runtime
+  package version. The generator is never a runtime assembly dependency.
 
 ## Consequences
 

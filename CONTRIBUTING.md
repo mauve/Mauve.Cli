@@ -33,11 +33,11 @@ Mauve.Governance checkout.
 
 ## Build and test
 
-Use .NET SDK 11.0.100. If the local Governance feed is missing, build it from
-a trusted checkout, then run the repository gate:
+Use .NET SDK 11.0.100 and restore the pinned Governance Tool from NuGet.org,
+then run the repository gate:
 
 ```sh
-bash scripts/bootstrap-governance.sh ../Mauve.Governance
+dotnet tool restore --configfile NuGet.Config
 bash scripts/verify.sh
 ```
 
@@ -65,3 +65,6 @@ ARM64 and other RIDs are unverified. A cross-publish without executing the
 target binary is not a passing result. Keep package lock changes intentional,
 run locked restore after dependency changes, and use one commit per feature
 or logical unit.
+
+Record user-visible changes under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
+The [release runbook](docs/RELEASING.md) describes packaging and publication.

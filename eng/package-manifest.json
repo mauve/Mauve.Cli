@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "id": "Mauve.Cli",
+      "requireSymbols": true,
+      "requireLicenseFile": true,
+      "licenseExpression": "MIT",
+      "requireRepositoryCommit": true,
+      "repositoryUrl": "https://github.com/mauve/Mauve.Cli",
+      "requiredFiles": ["lib/net11.0/Mauve.Cli.dll"]
+    },
+    {
+      "id": "Mauve.Cli.Generators",
+      "requireSymbols": true,
+      "requireLicenseFile": true,
+      "licenseExpression": "MIT",
+      "requireRepositoryCommit": true,
+      "repositoryUrl": "https://github.com/mauve/Mauve.Cli",
+      "requiredFiles": ["analyzers/dotnet/cs/Mauve.Cli.Generators.dll"],
+      "forbiddenFiles": ["lib/**", "ref/**"],
+      "dependencies": [{ "id": "Mauve.Cli", "version": "[$VERSION]" }]
+    }
+  ]
+}

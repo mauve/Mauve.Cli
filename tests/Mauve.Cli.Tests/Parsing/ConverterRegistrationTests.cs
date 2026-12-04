@@ -320,11 +320,9 @@ public sealed class ConverterRegistrationTests
                 ? ValueConversion.FromValue(new Code(code)) : ValueConversion.Failure<Code>("code.invalid");
     }
 
-#if NET11_0_OR_GREATER
     private readonly union NumberOrText(int, string);
 
     private readonly union NestedChoice(NumberOrText, Guid);
 
     private readonly union CodeOrDate(Code, DateOnly);
-#endif
 }

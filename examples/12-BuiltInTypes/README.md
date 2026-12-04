@@ -103,11 +103,6 @@ project supplies `RegisterUnion` constructors and an explicit
 `RegisterEnum` name/value map through `AddConverters`, without reflection
 or an analyzer reference.
 
-The union declaration alone has a `NET11_0_OR_GREATER` target-feature guard
-for compatibility with the older Governance source-only parser. These projects
-always target .NET 11, so normal builds compile the modern union and all
-handlers and properties unconditionally.
-
 ## Rejected values
 
 These complete commands fail with exit code 2 and do not run the handler:

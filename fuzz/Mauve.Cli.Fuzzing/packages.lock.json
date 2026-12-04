@@ -4,9 +4,9 @@
     "net11.0": {
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.14.0, )",
-        "resolved": "0.14.0",
-        "contentHash": "GH8mZ42pj8FTSBh2xAPFe5yvPlDfWKO+fiCbScvHC8RAagIvKGAYop2sJ7FhVmEAB2/WpL1iPkmY3VbcOp6lrg=="
+        "requested": "[0.15.0, )",
+        "resolved": "0.15.0",
+        "contentHash": "Ot8g7SFm+0yj0ZXSuDOPIMmcP901EFHk9c2zn/0BsSq7WnJBsQZ0CxfdAw10r87C4vK2E5WywYpT3cV6u/QiRw=="
       },
       "SharpFuzz": {
         "type": "Direct",

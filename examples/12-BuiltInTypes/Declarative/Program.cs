@@ -199,9 +199,7 @@ internal enum DisplayMode
     Detailed
 }
 
-#if NET11_0_OR_GREATER
 internal readonly union PortOrName(int, string);
-#endif
 
 internal static class Output
 {
