@@ -45,8 +45,10 @@ Publish the tested target/runtime matrix and limitations, including application-
 ## Design
 #### Compatibility boundary
 
-The runtime targets `net11.0`; its generator is a build-time Roslyn analyzer
-component, not a runtime dependency. The explicit model path must work without
+The runtime targets `net10.0` and `net11.0`; its generator is a build-time
+Roslyn analyzer component, not a runtime dependency. On .NET 10 the runtime
+package supplies the compiler-recognized `IUnion` and `UnionAttribute`
+contracts that are part of .NET 11. The explicit model path must work without
 adding/loading the generator at all. Generated registration references known
 types, constructors and callbacks directly. Runtime code must not discover
 commands/packs/providers through assembly scans, private-field reflection,
@@ -79,6 +81,7 @@ without an owner and narrow tested rationale.
 | Explicit `02-Commands/Manual` without a generator reference, Linux x64 | Managed trimmed and NativeAOT publishes ran the explicit Commands model with warnings treated as errors. | Run `bash scripts/verify-aot.sh` when changing the runtime or example model. |
 | Generated and explicit `12-BuiltInTypes`, Linux x64 | Both variants passed distinct managed trimmed and NativeAOT publications, exercising every built-in scalar and representative nullable/collection/union values plus invalid input. | Run `bash scripts/verify-aot.sh` when changing conversions or example models. |
 | Generated and explicit `13-CustomConverters`, Linux x64 | Both variants passed distinct managed trimmed and NativeAOT publications, exercising type/provider registration, property overrides, positional/directive conversion and invalid input without handler dispatch. | Run `bash scripts/verify-aot.sh` when changing converters, generation, directives or example models. |
+| Runtime and declarative package consumers, .NET 10 and .NET 11 | Unverified until the next Mauve.Cli package is released and the package verifier succeeds for both targets. | Run `bash scripts/verify-packages.sh` and retain package/consumer results for each TFM. |
 | Linux ARM64 and all other RIDs | Unverified. No support claim is made. | Add a native or cross-publish-plus-execution environment and retain its independent evidence before claiming support. |
 
 The host reports Ubuntu 26.04, `linux-x64`, .NET SDK 11.0.100, and Clang

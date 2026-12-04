@@ -1,13 +1,13 @@
 <Project Sdk="MSTest.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Mauve.Cli/Mauve.Cli.csproj" />
     <ProjectReference Include="../../src/Mauve.Cli.Generators/Mauve.Cli.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../Fixtures/InvocationArgvFixture/InvocationArgvFixture.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
-  <Target Name="CopyInvocationArgvFixture" AfterTargets="Build">
+  <Target Name="CopyInvocationArgvFixture" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
     <MSBuild Projects="../Fixtures/InvocationArgvFixture/InvocationArgvFixture.csproj"
              Targets="GetTargetPath" Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework)">
       <Output TaskParameter="TargetOutputs" ItemName="_InvocationArgvFixture" />

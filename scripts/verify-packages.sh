@@ -34,38 +34,40 @@ dotnet tool run governance -- verify-packages --directory "$output" \
 
 cat >"$work/NuGet.Config" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
-<configuration><packageSources><clear /><add key="local" value="$output" /></packageSources></configuration>
+<configuration><packageSources><clear /><add key="local" value="$output" /><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources></configuration>
 EOF
 printf '<Project />\n' >"$work/Directory.Build.props"
 printf '<Project />\n' >"$work/Directory.Packages.props"
-for kind in runtime declarative; do
-    mkdir "$work/$kind"
-    package="Mauve.Cli"
-    if [[ "$kind" == declarative ]]; then
-        package="Mauve.Cli.Generators"
-        cp examples/01-Hello/Declarative/Program.cs "$work/$kind/Program.cs"
-    else
-        cat >"$work/$kind/Program.cs" <<'EOF'
+for framework in net10.0 net11.0; do
+    for kind in runtime declarative; do
+        mkdir "$work/$kind-$framework"
+        package="Mauve.Cli"
+        if [[ "$kind" == declarative ]]; then
+            package="Mauve.Cli.Generators"
+            cp examples/01-Hello/Declarative/Program.cs "$work/$kind-$framework/Program.cs"
+        else
+            cat >"$work/$kind-$framework/Program.cs" <<'EOF'
 using Mauve.Cli.Definitions;
 CommandModel.Create(new CommandBuilder("hello"));
 System.Console.WriteLine("Runtime OK");
 EOF
-    fi
-    cat >"$work/$kind/Consumer.csproj" <<EOF
+        fi
+        cat >"$work/$kind-$framework/Consumer.csproj" <<EOF
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework></PropertyGroup>
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>$framework</TargetFramework></PropertyGroup>
   <ItemGroup><PackageReference Include="$package" Version="[$version]" /></ItemGroup>
 </Project>
 EOF
-    dotnet restore "$work/$kind/Consumer.csproj" --configfile "$work/NuGet.Config" \
-        --packages "$work/packages"
-    dotnet build "$work/$kind/Consumer.csproj" -c Release --no-restore
-    result="$(dotnet run --project "$work/$kind/Consumer.csproj" -c Release --no-build --no-restore)"
-    expected="Runtime OK"
-    if [[ "$kind" == declarative ]]; then expected="Hello, world!"; fi
-    if [[ "$result" != "$expected" ]]; then
-        echo "$kind consumer returned unexpected output: $result" >&2
-        exit 1
-    fi
+        dotnet restore "$work/$kind-$framework/Consumer.csproj" --configfile "$work/NuGet.Config" \
+            --packages "$work/packages"
+        dotnet build "$work/$kind-$framework/Consumer.csproj" -c Release --no-restore
+        result="$(dotnet run --project "$work/$kind-$framework/Consumer.csproj" -c Release --no-build --no-restore)"
+        expected="Runtime OK"
+        if [[ "$kind" == declarative ]]; then expected="Hello, world!"; fi
+        if [[ "$result" != "$expected" ]]; then
+            echo "$kind consumer for $framework returned unexpected output: $result" >&2
+            exit 1
+        fi
+    done
 done
 echo "Package layout and both consumer paths verified for $version."

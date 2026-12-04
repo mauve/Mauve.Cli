@@ -309,7 +309,7 @@ public sealed class ShellCompletionDirectiveTests
             else
             {
                 Assert.HasCount(1, records, $"{shell}: {line}");
-                Assert.IsTrue(records[0].StartsWith('x', StringComparison.Ordinal), $"{shell}: {line}");
+                Assert.IsTrue(records[0].Length > 0 && records[0][0] == 'x', $"{shell}: {line}");
                 string decoded = new UTF8Encoding(false, true).GetString(
                     Convert.FromBase64String(records[0][1..]));
                 Assert.AreEqual(expectedCandidate, decoded, $"{shell}: {line}");
@@ -406,7 +406,7 @@ public sealed class ShellCompletionDirectiveTests
             Assert.HasCount(candidates.Length, records, shell);
             for (int index = 0; index < records.Length; index++)
             {
-                Assert.IsTrue(records[index].StartsWith('x', StringComparison.Ordinal), shell);
+                Assert.IsTrue(records[index].Length > 0 && records[index][0] == 'x', shell);
                 string decoded = new UTF8Encoding(false, true).GetString(
                     Convert.FromBase64String(records[index][1..]));
                 string expected = shell == "bash" ? candidates[index] : "--value=" + candidates[index];

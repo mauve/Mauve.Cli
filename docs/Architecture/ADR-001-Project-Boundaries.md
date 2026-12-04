@@ -14,18 +14,21 @@ NativeAOT and deterministic validation.
 
 ## Decision
 
-- `Mauve.Cli` targets .NET 11 and owns the explicit command model, parsing,
+- `Mauve.Cli` targets .NET 10 and .NET 11 and owns the explicit command model, parsing,
   diagnostics, invocation and shell-independent completion contracts.
+- The .NET 10 runtime asset supplies compiler-recognized `IUnion` and
+  `UnionAttribute` compatibility types because those contracts first ship in
+  .NET 11. The .NET 11 asset uses the framework definitions.
 - `Mauve.Cli.Generators` is a Roslyn incremental generator targeting
   `netstandard2.0` for compiler-host compatibility. It is an analyzer
   project reference, never a runtime application dependency.
 - The primary user experience is declarative, generated registration and
   binding. The explicit model remains supported with equivalent semantics;
   neither path may discover application assemblies by runtime scanning.
-- MSTest tests execute on .NET 11 through Microsoft Testing Platform (MTP).
+- MSTest tests and NativeAOT acceptance execute on .NET 11 through Microsoft Testing Platform (MTP).
   Generator tests may use Roslyn compilations; neither generator host
-  targeting nor the .NET 10 Governance tooling changes the product's .NET 11
-  requirement.
+  targeting nor the .NET 10 runtime asset changes the .NET 11 development,
+  analyzer-host or NativeAOT verification baseline.
 - OptionPacks own reusable typed composition. Inherited/global visibility
   is separate. Pack values must be isolated between parses/invocations.
 - A focused test executable owns comprehensive managed and NativeAOT parser

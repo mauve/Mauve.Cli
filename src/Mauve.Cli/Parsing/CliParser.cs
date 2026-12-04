@@ -94,7 +94,7 @@ public sealed class CliParser(
                 continue;
             }
 
-            if (!endOfOptions && directiveSelectionOpen && token.StartsWith('[', StringComparison.Ordinal))
+            if (!endOfOptions && directiveSelectionOpen && token.Length > 0 && token[0] == '[')
             {
                 directiveInputValid &= ParseDirectiveSpan(
                     tokens,
