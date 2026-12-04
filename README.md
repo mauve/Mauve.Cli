@@ -72,8 +72,20 @@ if (result.Outcome == ParseOutcome.Validated
 - [Contributor guide](CONTRIBUTING.md) — repository setup and development
   workflow.
 
-Mauve.Cli is not yet published as a NuGet package. The examples can be run
-directly from this repository checkout. Once published, install
-`Mauve.Cli` for the explicit API, or `Mauve.Cli.Generators` for the
-declarative API; the generator package includes a dependency on the matching
-runtime version.
+## Install
+
+Version 1.0.0 is available on NuGet.org for .NET 11. Install `Mauve.Cli`
+for the explicit API:
+
+```sh
+dotnet add package Mauve.Cli --version 1.0.0
+```
+
+For the declarative API, install the generator package instead; it depends
+on the matching runtime version:
+
+```sh
+dotnet add package Mauve.Cli.Generators --version 1.0.0
+```
+
+The examples can also be run directly from this repository checkout.

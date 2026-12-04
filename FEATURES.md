@@ -3,7 +3,8 @@
 This guide describes the choices available when building a typed command-line
 application with Mauve.Cli. The commands run from the repository root with the
 .NET 11 SDK. Each example links to the project and source that demonstrate it.
-Mauve.Cli is not yet published as a NuGet package.
+Mauve.Cli 1.0.0 is available on NuGet.org; see the
+[installation instructions](README.md#install).
 
 ## Define a command
 
