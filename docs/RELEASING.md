@@ -1,7 +1,18 @@
 # Releasing Mauve.Cli
 
-The planned first public release is `1.0.0`. No release has been published
-by this process yet.
+Version `1.0.0` was staged through Trusted Publishing and promoted on
+2026-12-04. Both public packages restored into an isolated cache, their
+NuGet repository signatures verified, and runtime-only and generated
+consumers built and ran successfully. Their uncompressed payloads match
+the hosted bundle except for NuGet's added repository signatures.
+
+The [release run](https://github.com/mauve/Mauve.Cli/actions/runs/47331076820)
+retains the checksummed, attested bundle. It contains five TRX reports and
+observations for 85 ledger requirements, with no failed or mixed requirement
+outcomes; `FEAT-13-004` remains `NotObserved`. Other platforms are not
+validated by the Linux x64 runs. The first two staging attempts were
+rejected with HTTP 403; correcting the NuGet policy allowed the third
+attempt to stage the original bundle without rebuilding or moving the tag.
 
 ## Prerequisites
 
