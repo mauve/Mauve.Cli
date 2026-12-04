@@ -6,11 +6,59 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
+Initial release of Mauve.Cli for .NET 11 and C# 15.
+
 ### Added
 
-- Typed command parsing, invocation and an explicit command model.
-- A declarative API with a build-time source generator.
-- Trimming and NativeAOT support verified on Linux x64; other targets remain
-  unverified.
+- Equivalent declarative and explicit command models, with nested commands,
+  aliases, visibility settings, and deterministic command-path selection.
+- A build-time incremental source generator for typed command declarations,
+  handler binding, inferred names, requiredness, defaults, and compile-time
+  declaration diagnostics; no runtime assembly scanning.
+- Long and short options, aliases, configurable option prefixes, attached
+  values, negative numeric values, and the `--` end-of-options marker.
+- Scalar and optional values, boolean flags, counting options, short clusters,
+  repeated and greedy collections, and ordered scalar and rest positionals.
+- Strict typed conversion for numeric, enum, nullable, date/time, identifier,
+  network, and path values, with configurable numeric culture, custom
+  converters, per-definition overrides, and explicitly registered union
+  conversions.
+- Declared defaults and factories, required-value checks, scalar and collection
+  constraints, custom typed validators, and cross-value validation.
+- Structured parse results and diagnostics, value state and provenance,
+  supplying token indices, unmatched-input reporting, bounded spelling
+  suggestions, sensitive-value handling, and configurable input/model limits.
+- Standard and command-tree help, customizable renderers and writers, option
+  groups, XML-derived descriptions, and inert invocation examples.
+- Validated synchronous and asynchronous handler dispatch, cancellation,
+  configurable host settings and exit codes, safe exception mappings, and
+  replaceable exception rendering.
+- Contextual command, option, positional, and value completion, asynchronous
+  providers, allowed-value suggestions, and bounded raw-input decoding.
+- Opt-in completion registration and request adapters for Bash, Zsh, Fish,
+  and PowerShell, with documented shell grammar and replacement limitations.
+- Explicit inherited/global option scope, with consistent descendant visibility
+  and access to the owning command's values.
+- Reusable typed OptionPacks, nested composition, help-group metadata, and
+  per-invocation value isolation in both APIs.
+- Opt-in bracket directives, typed input validation, ordered execution,
+  continue/stop results, generated and explicit bindings, and debugger wait.
+- Opt-in environment option binding, configurable variable names and CSV
+  collection parsing, default/environment/command-line precedence, and value
+  provenance without exposing environment values in help.
+- Multicall dispatch by executable or symlink name, root aliases, and explicit
+  child-command routes.
+- Trimming and NativeAOT publication and execution verified for generated and
+  explicit applications on Linux x64; other platforms remain unverified.
+- Paired declarative and manual examples, including a complete file-utilities
+  application, plus a feature guide and contributor documentation.
+- MIT-licensed runtime and generator package definitions, and a release process
+  using NuGet staging and Trusted Publishing with dependency and license
+  inventories, SPDX SBOMs, checksums, attestations, and observed
+  per-requirement test evidence. Missing observations remain `NotObserved`;
+  package publication is a separate release step.
 
-[Unreleased]: https://github.com/mauve/Mauve.Cli/commits/main
+[Unreleased]: https://github.com/mauve/Mauve.Cli/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.0.0
