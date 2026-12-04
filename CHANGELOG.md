@@ -9,7 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Add a .NET 10 runtime asset while retaining .NET 11 support. The generator
-  remains a build-time-only `netstandard2.0` analyzer.
+  remains a build-time-only `netstandard2.0` analyzer. Union conversion remains
+  supported only on .NET 11 and later.
 
 ## [1.0.0] - 2026-12-04
 

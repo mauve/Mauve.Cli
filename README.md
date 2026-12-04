@@ -88,7 +88,13 @@ on the matching runtime version:
 dotnet add package Mauve.Cli.Generators --version 1.0.0
 ```
 
-The .NET 10 asset includes the C# 15 union contracts absent from that
-framework; .NET 11 uses its built-in definitions.
+The runtime package supports .NET 10 and .NET 11. Union declarations and
+`RegisterUnion` require .NET 11 or later; union support is unavailable when
+targeting .NET 10.
+
+The generator depends on Roslyn 5.12 and requires the .NET 11 SDK. A .NET 10
+consumer using the generator should build with that SDK and target `net10.0`.
+C# 15 union syntax is not the default language version for a `net10.0` project;
+this package does not support unions when targeting .NET 10.
 
 The examples can also be run directly from this repository checkout.

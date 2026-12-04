@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Mauve.Cli.Conversion;
@@ -53,17 +52,18 @@ public sealed class CommandBuilder
         return this;
     }
 
+#if NET11_0_OR_GREATER
     /// <summary>Registers explicit ordered union case constructors on the model root.</summary>
     /// <typeparam name="TUnion">The union type.</typeparam>
     /// <param name="configure">Declares the ordered cases.</param>
     /// <returns>This builder.</returns>
     public CommandBuilder RegisterUnion<TUnion>(Action<UnionConverterBuilder<TUnion>> configure)
-        where TUnion : IUnion
     {
         _ = _converters.RegisterUnion(configure);
         HasConverters = true;
         return this;
     }
+#endif
 
     /// <summary>Creates a command builder.</summary>
     /// <param name="name">The canonical name or root display label.</param>

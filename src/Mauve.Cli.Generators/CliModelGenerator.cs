@@ -2884,6 +2884,9 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             }
             else
             {
+                _ = builder.AppendLine("#if NET10_0");
+                _ = builder.AppendLine("#error Union conversion requires targeting .NET 11 or later.");
+                _ = builder.AppendLine("#else");
                 _ = builder.Append("        _ = converters.RegisterUnion<").Append(typeName).AppendLine(">(union => union");
                 foreach (ITypeSymbol unionCase in type.UnionCaseTypes)
                 {
@@ -2892,6 +2895,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 }
 
                 _ = builder.AppendLine("        );");
+                _ = builder.AppendLine("#endif");
             }
         }
 

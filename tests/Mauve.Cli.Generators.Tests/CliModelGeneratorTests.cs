@@ -596,6 +596,42 @@ public sealed class CliModelGeneratorTests
 
     [TestMethod]
     [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    public void Generate_RejectsUnionConversionWhenTargetingNet10()
+    {
+        const string source = """
+            using Mauve.Cli.Declarations;
+            namespace UnionFixture;
+            public union Choice(int, string);
+            [CliCommand(IsRoot = true)]
+            public partial class Root
+            {
+                [CliOption(IsRequired = true)] public Choice Value { get; init; }
+            }
+            """;
+        CSharpParseOptions parseOptions = new(
+            LanguageVersion.Preview,
+            DocumentationMode.Parse,
+            preprocessorSymbols: ["NET10_0"]);
+        SyntaxTree syntaxTree = CSharpSyntaxTree.ParseText(
+            source, parseOptions, cancellationToken: TestContext.CancellationToken);
+        CSharpCompilation compilation = CreateCompilation(syntaxTree);
+        GeneratorDriver driver = CreateDriver(parseOptions);
+        driver = driver.RunGeneratorsAndUpdateCompilation(
+            compilation,
+            out Compilation output,
+            out _,
+            TestContext.CancellationToken);
+
+        Assert.Contains(
+            static diagnostic => diagnostic.Id == "CS1029"
+                && diagnostic.GetMessage(CultureInfo.InvariantCulture)
+                    .Contains("Union conversion requires targeting .NET 11 or later.", StringComparison.Ordinal),
+            GetCompilerErrors(output));
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
     [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
     public void Generate_ReportsBothDeclarationsOfTheSameEdge()
     {

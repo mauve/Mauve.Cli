@@ -110,6 +110,8 @@ allows invariant negative-numeric value routing. Catch-all string cases should
 come last. Recursive or unsupported case dependencies fail before callbacks.
 Generated roots discover only compiler union declarations in source; other
 union representations need explicit case registration or one custom converter.
+Union declarations and `RegisterUnion` are supported only when targeting
+.NET 11 or later; the .NET 10 runtime asset excludes union support.
 BooleanFlag's intrinsic literal parser
 is FEAT-02/05 syntax, not an overridable registry conversion; this resolution
 algorithm applies to actual supplied scalar/element values.

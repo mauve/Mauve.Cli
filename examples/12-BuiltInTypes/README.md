@@ -101,7 +101,8 @@ falls through to string. Catch-all string cases should come last. The
 declarative generator emits the case constructors and enum map; the manual
 project supplies `RegisterUnion` constructors and an explicit
 `RegisterEnum` name/value map through `AddConverters`, without reflection
-or an analyzer reference.
+or an analyzer reference. This example targets .NET 11 because the .NET 10
+runtime asset does not include union support.
 
 ## Rejected values
 

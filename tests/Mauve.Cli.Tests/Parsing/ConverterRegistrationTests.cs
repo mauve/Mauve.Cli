@@ -163,6 +163,7 @@ public sealed class ConverterRegistrationTests
                 converter: ValueConverterRegistration.Create(static (_, _) => ValueConversion.FromValue(true))))));
     }
 
+#if NET11_0_OR_GREATER
     [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-04")]
     [TestProperty(Metadata.Requirement, "FEAT-04-003")]
@@ -194,6 +195,17 @@ public sealed class ConverterRegistrationTests
         Assert.AreEqual("union.no-match", invalid.Diagnostics[0].FailureCode);
         Assert.IsEmpty(invalid.Values);
         Assert.IsFalse(invalid.Diagnostics[0].Message.Contains("secret-invalid-value", StringComparison.Ordinal));
+
+        CommandModel shimless = CommandModel.Create(new CommandBuilder("tool")
+            .RegisterUnion<object>(union => union
+                .Case<int>(static value => value)
+                .Case<string>(static value => value))
+            .AddOption(new OptionDefinition("--value", typeof(object), OptionArity.RequiredScalar)));
+        ParseResult shimlessResult = new CliParser().Parse(shimless, ["--value=12"]);
+        Assert.AreEqual(ParseOutcome.Validated, shimlessResult.Outcome);
+        Assert.IsTrue(shimlessResult.TryGetOptionValue(
+            shimless.Root, shimless.Root.Options[0], out object? shimlessValue));
+        Assert.AreEqual(12, shimlessValue);
     }
 
     [TestMethod]
@@ -220,6 +232,7 @@ public sealed class ConverterRegistrationTests
             .AddOption(new OptionDefinition("--value", typeof(CodeOrDate), OptionArity.RequiredScalar)));
         Assert.AreEqual(ParseDiagnosticCode.InvalidModel, new CliParser().Parse(missing, ["--value=12"]).Diagnostics[0].Code);
     }
+#endif
 
     [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-15")]
@@ -320,9 +333,11 @@ public sealed class ConverterRegistrationTests
                 ? ValueConversion.FromValue(new Code(code)) : ValueConversion.Failure<Code>("code.invalid");
     }
 
+#if NET11_0_OR_GREATER
     private readonly union NumberOrText(int, string);
 
     private readonly union NestedChoice(NumberOrText, Guid);
 
     private readonly union CodeOrDate(Code, DateOnly);
+#endif
 }
