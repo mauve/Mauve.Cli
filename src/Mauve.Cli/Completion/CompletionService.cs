@@ -73,7 +73,7 @@ public sealed class CompletionService(
             : GetSegment(input.ActiveToken, request.CursorCharacterOffset);
         string prefix = input.ActiveToken[segment.Start..request.CursorCharacterOffset];
 
-        bool activeDirective = input.ActiveToken.StartsWith('[', StringComparison.Ordinal)
+        bool activeDirective = (input.ActiveToken.Length > 0 && input.ActiveToken[0] == '[')
             || scan.PendingDirective is not null;
         if (scan.DirectivePhaseOpen
             && !scan.EndOfOptions
@@ -791,7 +791,8 @@ public sealed class CompletionService(
 
             if (!scan.EndOfOptions
                 && scan.DirectivePhaseOpen
-                && token.StartsWith('[', StringComparison.Ordinal))
+                && token.Length > 0
+                && token[0] == '[')
             {
                 if (!ScanDirectiveSpan(model, tokens, ref index, scan))
                 {
@@ -989,7 +990,8 @@ public sealed class CompletionService(
         int valueIndex = scan.PendingDirectiveValueIndex;
         int colonIndex = activeToken.IndexOf(':', StringComparison.Ordinal);
         if (activeDirective is null
-            && activeToken.StartsWith('[', StringComparison.Ordinal)
+            && activeToken.Length > 0
+            && activeToken[0] == '['
             && colonIndex >= 0
             && cursor > colonIndex)
         {
@@ -1047,7 +1049,7 @@ public sealed class CompletionService(
             return limited;
         }
 
-        string directivePrefix = activeToken.StartsWith('[', StringComparison.Ordinal)
+        string directivePrefix = activeToken.Length > 0 && activeToken[0] == '['
             ? activeToken[1..Math.Clamp(cursor, 1, activeToken.Length)]
             : prefix;
         int nameEnd = directivePrefix.IndexOfAny([':', ']']);

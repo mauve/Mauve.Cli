@@ -33,8 +33,8 @@ bash scripts/verify-tooling.sh
 bash scripts/verify-aot.sh
 if [[ -n "${RELEASE_TEST_RESULTS:-}" ]]; then
     mapfile -t trx_files < <(find "$RELEASE_TEST_RESULTS" -maxdepth 1 -type f -name '*.trx' | LC_ALL=C sort)
-    if (( ${#trx_files[@]} != 5 )); then
-        echo "Expected three product and two AOT TRX reports; found ${#trx_files[@]}." >&2
+    if (( ${#trx_files[@]} != 6 )); then
+        echo "Expected four product and two AOT TRX reports; found ${#trx_files[@]}." >&2
         exit 1
     fi
     trx_args=()

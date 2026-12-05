@@ -163,6 +163,7 @@ public sealed class ConverterRegistrationTests
                 converter: ValueConverterRegistration.Create(static (_, _) => ValueConversion.FromValue(true))))));
     }
 
+#if NET11_0_OR_GREATER
     [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-04")]
     [TestProperty(Metadata.Requirement, "FEAT-04-003")]
@@ -220,6 +221,7 @@ public sealed class ConverterRegistrationTests
             .AddOption(new OptionDefinition("--value", typeof(CodeOrDate), OptionArity.RequiredScalar)));
         Assert.AreEqual(ParseDiagnosticCode.InvalidModel, new CliParser().Parse(missing, ["--value=12"]).Diagnostics[0].Code);
     }
+#endif
 
     [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-15")]
@@ -320,9 +322,11 @@ public sealed class ConverterRegistrationTests
                 ? ValueConversion.FromValue(new Code(code)) : ValueConversion.Failure<Code>("code.invalid");
     }
 
+#if NET11_0_OR_GREATER
     private readonly union NumberOrText(int, string);
 
     private readonly union NestedChoice(NumberOrText, Guid);
 
     private readonly union CodeOrDate(Code, DateOnly);
+#endif
 }

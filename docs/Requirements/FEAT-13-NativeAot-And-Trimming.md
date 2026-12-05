@@ -45,10 +45,12 @@ Publish the tested target/runtime matrix and limitations, including application-
 ## Design
 #### Compatibility boundary
 
-The runtime targets `net11.0`; its generator is a build-time Roslyn analyzer
-component, not a runtime dependency. The explicit model path must work without
-adding/loading the generator at all. Generated registration references known
-types, constructors and callbacks directly. Runtime code must not discover
+The runtime targets `net10.0` and `net11.0`; its generator is a build-time
+Roslyn analyzer component, not a runtime dependency. Union declarations and
+`RegisterUnion` are supported only on .NET 11 and later; the .NET 10 asset
+excludes union support. The explicit model path must work without adding/loading
+the generator at all. Generated registration references known types,
+constructors and callbacks directly. Runtime code must not discover
 commands/packs/providers through assembly scans, private-field reflection,
 Activator, Reflection.Emit or compiled expression trees.
 
@@ -74,11 +76,13 @@ without an owner and narrow tested rationale.
 
 | Consumer / environment | Current status | Future acceptance obligation |
 | --- | --- | --- |
-| Focused Mauve.Cli.Aot.Tests, Linux x64 | The comprehensive generated and explicit matrix, model-owned converters, ordered unions, nullable custom collections and directive scenarios run through managed MTP and as a NativeAOT MTP executable. The gate requires six passing tests and checks their behavioral requirement metadata in both reports. | Repeat with `bash scripts/verify-aot.sh` when changing parser, generator, conversion, help, completion, packs, directives or invocation behavior. |
-| Generated `02-Commands/Declarative`, Linux x64 | Managed trimmed and NativeAOT publishes ran the generated Commands model with warnings treated as errors. | Run `bash scripts/verify-aot.sh` when changing the generator or example model. |
-| Explicit `02-Commands/Manual` without a generator reference, Linux x64 | Managed trimmed and NativeAOT publishes ran the explicit Commands model with warnings treated as errors. | Run `bash scripts/verify-aot.sh` when changing the runtime or example model. |
-| Generated and explicit `12-BuiltInTypes`, Linux x64 | Both variants passed distinct managed trimmed and NativeAOT publications, exercising every built-in scalar and representative nullable/collection/union values plus invalid input. | Run `bash scripts/verify-aot.sh` when changing conversions or example models. |
-| Generated and explicit `13-CustomConverters`, Linux x64 | Both variants passed distinct managed trimmed and NativeAOT publications, exercising type/provider registration, property overrides, positional/directive conversion and invalid input without handler dispatch. | Run `bash scripts/verify-aot.sh` when changing converters, generation, directives or example models. |
+| Focused Mauve.Cli.Aot.Tests, .NET 11, Linux x64 | The comprehensive generated and explicit matrix, model-owned converters, ordered unions, nullable custom collections and directive scenarios run through managed MTP and as a NativeAOT MTP executable. The gate requires six passing tests and checks their behavioral requirement metadata in both reports. | Repeat with `bash scripts/verify-aot.sh` when changing parser, generator, conversion, help, completion, packs, directives or invocation behavior. |
+| Generated `02-Commands/Declarative`, .NET 11, Linux x64 | Managed trimmed and NativeAOT publishes ran the generated Commands model with warnings treated as errors. | Run `bash scripts/verify-aot.sh` when changing the generator or example model. |
+| Explicit `02-Commands/Manual` without a generator reference, .NET 11, Linux x64 | Managed trimmed and NativeAOT publishes ran the explicit Commands model with warnings treated as errors. | Run `bash scripts/verify-aot.sh` when changing the runtime or example model. |
+| Generated and explicit `12-BuiltInTypes`, .NET 11, Linux x64 | Both variants passed distinct managed trimmed and NativeAOT publications, exercising every built-in scalar and representative nullable/collection/union values plus invalid input. | Run `bash scripts/verify-aot.sh` when changing conversions or example models. |
+| Generated and explicit `13-CustomConverters`, .NET 11, Linux x64 | Both variants passed distinct managed trimmed and NativeAOT publications, exercising type/provider registration, property overrides, positional/directive conversion and invalid input without handler dispatch. | Run `bash scripts/verify-aot.sh` when changing converters, generation, directives or example models. |
+| Runtime and declarative package consumers, .NET 10 and .NET 11 | Local package/consumer verification passed for both TFMs; public NuGet consumption remains unverified until release. Union conversion is unsupported on .NET 10. | Run `bash scripts/verify-packages.sh` and retain published-package/consumer results for each TFM. |
+| .NET 10 trimmed and NativeAOT consumers, Linux x64 | Unverified; the current trim and NativeAOT artifacts target .NET 11 only. | Publish and execute separate .NET 10 trimmed and NativeAOT artifacts before claiming support for those paths. |
 | Linux ARM64 and all other RIDs | Unverified. No support claim is made. | Add a native or cross-publish-plus-execution environment and retain its independent evidence before claiming support. |
 
 The host reports Ubuntu 26.04, `linux-x64`, .NET SDK 11.0.100, and Clang

@@ -9,8 +9,10 @@ This consumer-owned extension annotates `MGOV-POL-002`, `MGOV-POL-003`,
 
 ## Rules and rationale
 
-- Pin SDK 11.0.100 and C# 15.0. Product/tests target `net11.0`; only the
-  build-time Roslyn component targets `netstandard2.0`.
+- Pin SDK 11.0.100 and C# 15.0. The runtime package and runtime test project
+  target `net10.0` and `net11.0`; generator/AOT tests and examples target
+  `net11.0`; union APIs are available only on `net11.0`; only the build-time
+  Roslyn component targets `netstandard2.0`.
 - Require nullable checking, deterministic builds, all SDK analysis rules,
   compiler/code-style/analyzer warnings as errors, and public XML docs.
   Centralize package versions and retain reviewed package lock files.

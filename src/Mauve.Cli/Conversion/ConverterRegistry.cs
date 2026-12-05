@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
+#if NET11_0_OR_GREATER
 using System.Runtime.CompilerServices;
+#endif
 
 namespace Mauve.Cli.Conversion;
 
@@ -22,6 +24,7 @@ public sealed class ConverterRegistryBuilder
         where TConverter : ICliValueConverter<T>
         => completionSafe ? RegisterCompletionSafe(TConverter.Convert) : Register(TConverter.Convert);
 
+#if NET11_0_OR_GREATER
     /// <summary>Registers an ordered union converter without inspecting runtime metadata.</summary>
     /// <typeparam name="TUnion">The union type.</typeparam>
     /// <param name="configure">Declares the ordered case constructors.</param>
@@ -35,6 +38,7 @@ public sealed class ConverterRegistryBuilder
         return _converters.TryAdd(typeof(TUnion), builder.Build())
             ? this : throw new InvalidOperationException("A converter for this union is already registered.");
     }
+#endif
 
     /// <summary>Registers a statically typed nullable adapter for an existing value converter.</summary>
     /// <typeparam name="T">The underlying value type.</typeparam>

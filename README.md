@@ -74,8 +74,8 @@ if (result.Outcome == ParseOutcome.Validated
 
 ## Install
 
-Version 1.0.0 is available on NuGet.org for .NET 11. Install `Mauve.Cli`
-for the explicit API:
+Version 1.0.0 is available on NuGet.org for .NET 11. The next release will
+also include a .NET 10 runtime asset. Install `Mauve.Cli` for the explicit API:
 
 ```sh
 dotnet add package Mauve.Cli --version 1.0.0
@@ -87,5 +87,14 @@ on the matching runtime version:
 ```sh
 dotnet add package Mauve.Cli.Generators --version 1.0.0
 ```
+
+The runtime package supports .NET 10 and .NET 11. Union declarations and
+`RegisterUnion` require .NET 11 or later; union support is unavailable when
+targeting .NET 10.
+
+The generator depends on Roslyn 5.12 and requires the .NET 11 SDK. A .NET 10
+consumer using the generator should build with that SDK and target `net10.0`.
+C# 15 union syntax is not the default language version for a `net10.0` project;
+this package does not support unions when targeting .NET 10.
 
 The examples can also be run directly from this repository checkout.

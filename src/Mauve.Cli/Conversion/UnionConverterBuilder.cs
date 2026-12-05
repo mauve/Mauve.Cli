@@ -1,3 +1,4 @@
+#if NET11_0_OR_GREATER
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -98,3 +99,4 @@ internal sealed class RegisteredUnionConverter<TUnion>(IUnionCase<TUnion>[] case
             .CreateReadOnlyCollection(values, useNullableElement);
     }
 }
+#endif

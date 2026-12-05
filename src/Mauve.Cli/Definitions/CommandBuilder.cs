@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+#if NET11_0_OR_GREATER
 using System.Runtime.CompilerServices;
+#endif
 using System.Threading;
 using System.Threading.Tasks;
 using Mauve.Cli.Conversion;
@@ -53,6 +55,7 @@ public sealed class CommandBuilder
         return this;
     }
 
+#if NET11_0_OR_GREATER
     /// <summary>Registers explicit ordered union case constructors on the model root.</summary>
     /// <typeparam name="TUnion">The union type.</typeparam>
     /// <param name="configure">Declares the ordered cases.</param>
@@ -64,6 +67,7 @@ public sealed class CommandBuilder
         HasConverters = true;
         return this;
     }
+#endif
 
     /// <summary>Creates a command builder.</summary>
     /// <param name="name">The canonical name or root display label.</param>

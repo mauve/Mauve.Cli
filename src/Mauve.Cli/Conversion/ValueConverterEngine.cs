@@ -444,8 +444,8 @@ internal static class ValueConverterEngine
     {
         uri = null;
         return HasScheme(value)
-            && !value.StartsWith('/', StringComparison.Ordinal)
-            && !value.StartsWith('\\', StringComparison.Ordinal)
+            && value[0] != '/'
+            && value[0] != '\\'
             && !(value.Length > 2 && value[1] == ':' && (value[2] is '/' or '\\'))
             && Uri.TryCreate(value, UriKind.Absolute, out uri)
             && Uri.IsWellFormedUriString(value, UriKind.Absolute);
@@ -553,7 +553,7 @@ internal static class ValueConverterEngine
             return false;
         }
 
-        int colon = raw.LastIndexOf(':', StringComparison.Ordinal);
+        int colon = raw.AsSpan().LastIndexOf(':');
         return (!raw.Contains('.', StringComparison.Ordinal) || IsIpv4Syntax(raw.AsSpan((colon + 1)..)))
             && (colon >= 0 || IsIpv4Syntax(raw.AsSpan()))
             && IPAddress.TryParse(raw, out address)
