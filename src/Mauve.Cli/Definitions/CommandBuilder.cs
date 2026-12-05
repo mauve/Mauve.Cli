@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+#if NET11_0_OR_GREATER
+using System.Runtime.CompilerServices;
+#endif
 using System.Threading;
 using System.Threading.Tasks;
 using Mauve.Cli.Conversion;
@@ -58,6 +61,7 @@ public sealed class CommandBuilder
     /// <param name="configure">Declares the ordered cases.</param>
     /// <returns>This builder.</returns>
     public CommandBuilder RegisterUnion<TUnion>(Action<UnionConverterBuilder<TUnion>> configure)
+        where TUnion : IUnion
     {
         _ = _converters.RegisterUnion(configure);
         HasConverters = true;

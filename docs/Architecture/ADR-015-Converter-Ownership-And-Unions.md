@@ -44,6 +44,8 @@ runtime constructor discovery would violate the established NativeAOT boundary.
 - Expose union declarations and `RegisterUnion` only on .NET 11 and later.
   The .NET 10 asset deliberately provides no compiler-contract shim because
   separately compiled shims can have incompatible assembly identities.
+  Registration requires the target framework's `IUnion` contract; custom
+  .NET 10 shimmed unions are not supported by the .NET 11 API.
 - Case order is user-visible. Catch-all cases such as `string` belong last.
   No-match failure is `union.no-match`, without raw input. Hand-written
   `[Union]` implementations and referenced unions without source declarations

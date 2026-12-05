@@ -195,17 +195,6 @@ public sealed class ConverterRegistrationTests
         Assert.AreEqual("union.no-match", invalid.Diagnostics[0].FailureCode);
         Assert.IsEmpty(invalid.Values);
         Assert.IsFalse(invalid.Diagnostics[0].Message.Contains("secret-invalid-value", StringComparison.Ordinal));
-
-        CommandModel shimless = CommandModel.Create(new CommandBuilder("tool")
-            .RegisterUnion<object>(union => union
-                .Case<int>(static value => value)
-                .Case<string>(static value => value))
-            .AddOption(new OptionDefinition("--value", typeof(object), OptionArity.RequiredScalar)));
-        ParseResult shimlessResult = new CliParser().Parse(shimless, ["--value=12"]);
-        Assert.AreEqual(ParseOutcome.Validated, shimlessResult.Outcome);
-        Assert.IsTrue(shimlessResult.TryGetOptionValue(
-            shimless.Root, shimless.Root.Options[0], out object? shimlessValue));
-        Assert.AreEqual(12, shimlessValue);
     }
 
     [TestMethod]

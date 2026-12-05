@@ -1,12 +1,14 @@
 #if NET11_0_OR_GREATER
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace Mauve.Cli.Conversion;
 
 /// <summary>Registers ordered, statically referenced case factories for a union.</summary>
 /// <typeparam name="TUnion">The union target type.</typeparam>
 public sealed class UnionConverterBuilder<TUnion>
+    where TUnion : IUnion
 {
     private readonly List<IUnionCase<TUnion>> _cases = [];
     private readonly HashSet<Type> _types = [];

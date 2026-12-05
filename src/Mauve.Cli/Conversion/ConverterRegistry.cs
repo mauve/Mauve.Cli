@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
+#if NET11_0_OR_GREATER
+using System.Runtime.CompilerServices;
+#endif
 
 namespace Mauve.Cli.Conversion;
 
@@ -27,6 +30,7 @@ public sealed class ConverterRegistryBuilder
     /// <param name="configure">Declares the ordered case constructors.</param>
     /// <returns>This builder.</returns>
     public ConverterRegistryBuilder RegisterUnion<TUnion>(Action<UnionConverterBuilder<TUnion>> configure)
+        where TUnion : IUnion
     {
         ArgumentNullException.ThrowIfNull(configure);
         UnionConverterBuilder<TUnion> builder = new();
