@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Mauve.Cli.Definitions;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Help;
 using Mauve.Cli.Invocation;
 using Mauve.Cli.Validation;
@@ -18,10 +20,66 @@ public sealed class HelpDocumentTests
 
     [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-08")]
+    [TestProperty(Metadata.Requirement, "FEAT-08-002")]
+    public void Create_SanitizesStructuredDocumentationAndSuppressesSensitiveEntries()
+    {
+        List<DocumentationNode> nodes =
+        [
+            new(DocumentationNodeKind.Text, text: "Visible\u001b\u202etext"),
+            new(DocumentationNodeKind.Link, link: "javascript:alert(1)", children:
+                [new DocumentationNode(DocumentationNodeKind.Text, text: "unsafe")]),
+            new(DocumentationNodeKind.Link, link: "https://example.com")
+        ];
+        CliDocumentation documentation = new([new DocumentationNode(DocumentationNodeKind.Summary, children: nodes)]);
+        nodes.Clear();
+        CommandBuilder root = new("tool") { Documentation = documentation };
+        OptionDefinition visible = new("visible", typeof(bool), OptionArity.BooleanFlag) { Documentation = documentation };
+        OptionDefinition sensitive = new("secret", typeof(string), OptionArity.RequiredScalar, isSensitive: true)
+        {
+            Documentation = documentation
+        };
+        _ = root.AddOption(visible).AddOption(sensitive);
+        HelpDocument help = HelpDocument.Create(CommandModel.Create(root));
+
+        IReadOnlyList<DocumentationNode> children = help.Documentation!.Sections[0].Children;
+        Assert.HasCount(3, children);
+        Assert.AreEqual("Visibletext", children[0].Text);
+        Assert.IsNull(children[1].Link);
+        Assert.AreEqual("https://example.com", children[2].Link);
+        Assert.IsNotNull(help.OptionGroups[0].Options.Single(static option => option.Syntax == "--visible").Documentation);
+        Assert.IsNull(help.OptionGroups[0].Options.Single(static option => option.Syntax.StartsWith("--secret", StringComparison.Ordinal)).Documentation);
+    }
+
+    [TestMethod]
+    [TestProperty(Metadata.Feature, "FEAT-08")]
+    [TestProperty(Metadata.Requirement, "FEAT-08-002")]
+    public void Create_RetainsOnlySafeStructuredLinkTargets()
+    {
+        string[] links =
+        [
+            "https://example.com/docs", "http://example.com", "mailto:docs@example.com", "../guide",
+            "javascript:alert(1)", "//example.com/path", "https://example.com/\\bad", "https://example.com/\u202e",
+            "https://example.com/\nheader", "ftp://example.com/file"
+        ];
+        CliDocumentation docs = new([
+            new DocumentationNode(DocumentationNodeKind.Summary, children:
+                links.Select(static link => new DocumentationNode(DocumentationNodeKind.Link, link: link)))
+        ]);
+        HelpDocument help = HelpDocument.Create(CommandModel.Create(new CommandBuilder("tool") { Documentation = docs }));
+        IReadOnlyList<DocumentationNode> projected = help.Documentation!.Sections[0].Children;
+
+        for (int index = 0; index < links.Length; index++)
+        {
+            Assert.AreEqual(index < 4 ? links[index] : null, projected[index].Link, links[index]);
+        }
+    }
+
+    [TestMethod]
+    [TestProperty(Metadata.Feature, "FEAT-08")]
     [TestProperty(Metadata.Requirement, "FEAT-08-003")]
     public void Render_SeparatesAndIndentsOptionsAndPlacesDirectivesLast()
     {
-        OptionDefinition tag = new("tag", typeof(System.Collections.Generic.IReadOnlyList<string>),
+        OptionDefinition tag = new("tag", typeof(IReadOnlyList<string>),
             OptionArity.RepeatedSingleCollection, elementType: typeof(string), description: "Tags.");
         OptionDefinition mode = new("mode", typeof(string), OptionArity.RequiredScalar, description: "Mode.");
         DirectiveBuilder notice = new("notice") { Description = "Notice." };

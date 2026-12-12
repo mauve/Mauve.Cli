@@ -281,6 +281,13 @@ visibility settings, XML documentation, and inert command examples. XML
 summaries and remarks provide default descriptions; explicit attribute
 values override them. Generated help can include shell code examples from
 XML documentation; other XML example text remains documentation. The
+generator also supports XML line breaks, lists, code blocks and links in
+descriptions, and exposes sanitized structured metadata to custom renderers.
+An option or positional's `<value>` supplies its description when `<summary>`
+is absent, `<inheritdoc>` can reuse compilation-provided documentation, and
+`<include>` can reuse enrolled project-local XML files.
+The [XML documentation guide](docs/xml-documentation.md) describes
+the supported syntax and its limitations. The
 explicit `CommandBuilder.AddExample` method adds a single-line help example.
 A standalone `$0` in a help example can be replaced with the executable
 display name. Examples are display text: they are never parsed or run. Hosts

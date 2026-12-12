@@ -6,6 +6,23 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Structured XML documentation metadata for generated and explicit command
+  models and sanitized custom help renderers, including lists, code, links,
+  member sections, and separate handler documentation.
+- Bounded `<inheritdoc>` and enrolled project-local `<include>` expansion for
+  generated documentation, with `MCLI002` diagnostics for invalid reuse.
+  Include handling has been verified on Linux; Windows and macOS remain
+  unverified.
+- An [XML documentation guide](docs/xml-documentation.md) and expanded
+  declarative and manual examples.
+
+### Changed
+
+- Render structured summaries and remarks with nested list and code layout;
+  preserve existing description APIs and explicit metadata overrides.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added

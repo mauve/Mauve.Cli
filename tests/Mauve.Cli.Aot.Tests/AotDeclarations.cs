@@ -10,6 +10,25 @@ using Mauve.Cli.Validation;
 
 namespace Mauve.Cli.Aot.Tests;
 
+/// <summary>Structured help.</summary>
+/// <remarks>Options:
+/// <list type="bullet"><item><description>First item</description></item></list>
+/// <code language="csharp">
+/// Run();
+/// </code>
+/// </remarks>
+[CliCommand("documentation-aot", IsRoot = true)]
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes",
+    Justification = "The generated declaration supplies a model factory.")]
+internal sealed partial class AotDocumentationCommand
+{
+    /// <returns>A successful result.</returns>
+    [CliHandler]
+    [SuppressMessage("Performance", "CA1822:Mark members as static",
+        Justification = "Generated command handlers are instance methods.")]
+    internal int Run() => 0;
+}
+
 [CliCommand("value-aot", IsRoot = true)]
 [SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes",
     Justification = "The generated binding constructs this command.")]

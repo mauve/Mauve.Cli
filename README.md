@@ -69,6 +69,8 @@ if (result.Outcome == ParseOutcome.Validated
   with runnable commands and links to the matching examples.
 - [Examples](examples/README.md) — all example applications, each with
   Declarative and Manual versions.
+- [XML documentation](docs/xml-documentation.md) — using XML comments for
+  generated help.
 - [Contributor guide](CONTRIBUTING.md) — repository setup and development
   workflow.
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Invocation;
 using Mauve.Cli.Validation;
 
@@ -36,6 +37,8 @@ public sealed class CommandDefinition
         Name = builder.Name;
         Description = builder.Description;
         LongDescription = builder.LongDescription;
+        Documentation = builder.Documentation;
+        HandlerDocumentation = builder.HandlerDocumentation;
         IsHidden = builder.IsHidden;
         _aliases = Array.AsReadOnly(aliases);
         _examples = Array.AsReadOnly(builder.CopyExamples());
@@ -88,6 +91,12 @@ public sealed class CommandDefinition
 
     /// <summary>Gets the long description.</summary>
     public string? LongDescription { get; }
+
+    /// <summary>Gets the structured documentation for this command.</summary>
+    public CliDocumentation? Documentation { get; }
+
+    /// <summary>Gets the structured documentation for the command handler.</summary>
+    public CliDocumentation? HandlerDocumentation { get; }
 
     /// <summary>Gets whether ordinary help and completion hide this command.</summary>
     public bool IsHidden { get; }

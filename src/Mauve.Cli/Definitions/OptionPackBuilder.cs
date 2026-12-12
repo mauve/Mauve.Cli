@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Mauve.Cli.Documentation;
 
 namespace Mauve.Cli.Definitions;
 
@@ -8,6 +9,9 @@ public sealed class OptionPackBuilder
 {
     private readonly List<OptionDefinition> _options = [];
     private readonly List<OptionPackInclusionBuilder> _packs = [];
+
+    /// <summary>Gets or sets the structured documentation for this pack.</summary>
+    public CliDocumentation? Documentation { get; set; }
 
     /// <summary>Adds an option owned by this pack.</summary>
     /// <param name="option">The immutable option definition.</param>
@@ -57,7 +61,8 @@ internal sealed class OptionPackSnapshot(
     OptionDefinition[] options,
     OptionPackSnapshot[] nestedPacks,
     string? title,
-    string? description)
+    string? description,
+    CliDocumentation? documentation)
 {
     public string Key { get; } = key;
 
@@ -68,6 +73,8 @@ internal sealed class OptionPackSnapshot(
     public string? Title { get; } = title;
 
     public string? Description { get; } = description;
+
+    public CliDocumentation? Documentation { get; } = documentation;
 
     public bool ContainsOption(OptionDefinition option)
     {
@@ -95,4 +102,7 @@ internal readonly record struct OptionPackGroupMetadata(
     string InclusionPathKey,
     string? GroupKey,
     string? Title,
-    string? Description);
+    string? Description)
+{
+    public CliDocumentation? Documentation { get; init; }
+}

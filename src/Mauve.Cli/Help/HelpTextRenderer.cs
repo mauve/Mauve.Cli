@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Mauve.Cli.Documentation;
 
 namespace Mauve.Cli.Help;
 
@@ -19,8 +20,8 @@ public static class HelpTextRenderer
 
         StringBuilder output = new();
         AppendWrappedLine(output, "Usage: ", document.Usage, width);
-        AppendDescription(output, document.Description, width);
-        AppendDescription(output, document.LongDescription, width);
+        AppendDescription(output, document.Description, document.Documentation, DocumentationNodeKind.Summary, width);
+        AppendDescription(output, document.LongDescription, document.Documentation, DocumentationNodeKind.Remarks, width);
 
         if (document.Examples.Count > 0)
         {
@@ -135,7 +136,8 @@ public static class HelpTextRenderer
         return description.Length == 0 ? suffix.TrimStart() : string.Concat(description, suffix);
     }
 
-    private static void AppendDescription(StringBuilder output, string description, int width)
+    private static void AppendDescription(
+        StringBuilder output, string description, CliDocumentation? documentation, DocumentationNodeKind kind, int width)
     {
         if (description.Length == 0)
         {
@@ -143,9 +145,45 @@ public static class HelpTextRenderer
         }
 
         AppendLine(output, string.Empty);
-        foreach (string line in Wrap(description, width - 2))
+        IReadOnlyList<DocumentationLine>? structured = documentation is null
+            ? null
+            : DocumentationText.GetLines(documentation, kind);
+        IEnumerable<string> lines = structured is not null
+            && string.Equals(description, string.Join("\n", structured.Select(static line => line.Text)), StringComparison.Ordinal)
+            ? WrapStructured(structured, width - 2)
+            : Wrap(description, width - 2);
+        foreach (string line in lines)
         {
             AppendLine(output, string.Concat("  ", line));
+        }
+    }
+
+    private static IEnumerable<string> WrapStructured(IReadOnlyList<DocumentationLine> lines, int width)
+    {
+        foreach (DocumentationLine line in lines)
+        {
+            int indentation = Math.Min(line.Text.TakeWhile(static character => character == ' ').Count(), width - 1);
+            string prefix = new(' ', indentation);
+            string content = line.Text[indentation..];
+            if (line.IsCode)
+            {
+                if (content.Length == 0)
+                {
+                    yield return prefix;
+                }
+
+                for (int offset = 0; offset < content.Length; offset += width - indentation)
+                {
+                    yield return string.Concat(prefix, content.AsSpan(offset, Math.Min(width - indentation, content.Length - offset)));
+                }
+            }
+            else
+            {
+                foreach (string wrapped in Wrap(content, width - indentation))
+                {
+                    yield return string.Concat(prefix, wrapped);
+                }
+            }
         }
     }
 

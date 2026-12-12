@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Mauve.Cli.Conversion;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Invocation;
 using Mauve.Cli.Validation;
 
@@ -85,6 +86,12 @@ public sealed class CommandBuilder
 
     /// <summary>Gets or sets the long description.</summary>
     public string? LongDescription { get; set; }
+
+    /// <summary>Gets or sets the structured documentation for this command.</summary>
+    public CliDocumentation? Documentation { get; set; }
+
+    /// <summary>Gets or sets the structured documentation for the command handler.</summary>
+    public CliDocumentation? HandlerDocumentation { get; set; }
 
     /// <summary>Gets or sets whether ordinary help and completion hide this command.</summary>
     public bool IsHidden { get; set; }

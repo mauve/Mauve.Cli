@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Mauve.Cli.Definitions;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Help;
 using Mauve.Cli.Invocation;
 using Mauve.Cli.Parsing;
@@ -134,6 +135,7 @@ public sealed class AotAcceptanceTests
     [TestProperty(Metadata.Requirement, "FEAT-13-003")]
     public async Task VerifyGeneratedAndExplicitScenarios()
     {
+        VerifyStructuredDocumentation();
         CommandModel generated = AotRootCommand.CreateModel(includeStandardHelp: true);
         HelpDocument help = HelpDocument.Create(generated, generated.Root.Children[0], "native-todo");
         Assert.AreEqual("Add an AOT scenario item.", help.Description);
@@ -148,6 +150,41 @@ public sealed class AotAcceptanceTests
         CommandModel explicitModel = AotScenario.CreateExplicitModel(out ScenarioHandles explicitHandles);
         await AotScenario.VerifyAsync(explicitModel, explicitHandles).ConfigureAwait(false);
         await AotConversionScenario.VerifyAsync().ConfigureAwait(false);
+    }
+
+    private static void VerifyStructuredDocumentation()
+    {
+        CliDocumentation documentation = new(
+        [
+            new DocumentationNode(DocumentationNodeKind.Summary, children:
+                [new DocumentationNode(DocumentationNodeKind.Text, text: "Structured help.")]),
+            new DocumentationNode(DocumentationNodeKind.Remarks, children:
+            [
+                new DocumentationNode(DocumentationNodeKind.Text, text: "Options:"),
+                new DocumentationNode(DocumentationNodeKind.List, listType: "bullet", children:
+                [
+                    new DocumentationNode(DocumentationNodeKind.Item, children:
+                    [
+                        new DocumentationNode(DocumentationNodeKind.Description, children:
+                            [new DocumentationNode(DocumentationNodeKind.Text, text: "First item")])
+                    ])
+                ]),
+                new DocumentationNode(DocumentationNodeKind.Code, language: "csharp", children:
+                    [new DocumentationNode(DocumentationNodeKind.Text, text: "Run();")])
+            ])
+        ]);
+        CommandBuilder builder = new("documentation-aot")
+        {
+            Description = documentation.GetText(DocumentationNodeKind.Summary),
+            LongDescription = documentation.GetText(DocumentationNodeKind.Remarks),
+            Documentation = documentation
+        };
+        HelpDocument generated = HelpDocument.Create(AotDocumentationCommand.CreateModel());
+        HelpDocument explicitHelp = HelpDocument.Create(CommandModel.Create(builder));
+        Assert.AreEqual(HelpTextRenderer.Render(explicitHelp), HelpTextRenderer.Render(generated));
+        Assert.Contains("  - First item", HelpTextRenderer.Render(generated), StringComparison.Ordinal);
+        Assert.Contains("      Run();", HelpTextRenderer.Render(generated), StringComparison.Ordinal);
+        Assert.AreEqual("A successful result.", generated.HandlerDocumentation!.GetText(DocumentationNodeKind.Returns));
     }
 
     [TestMethod]

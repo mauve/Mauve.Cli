@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using Mauve.Cli.Definitions;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Invocation;
 
 namespace Mauve.Cli.Help;
@@ -21,6 +22,8 @@ public sealed class HelpDocument
         string usage,
         string description,
         string longDescription,
+        CliDocumentation? documentation,
+        CliDocumentation? handlerDocumentation,
         HelpCommandItem[] children,
         HelpPositionalItem[] positionals,
         HelpOptionGroup[] optionGroups,
@@ -30,6 +33,8 @@ public sealed class HelpDocument
         Usage = usage;
         Description = description;
         LongDescription = longDescription;
+        Documentation = documentation;
+        HandlerDocumentation = handlerDocumentation;
         _children = Array.AsReadOnly(children);
         _positionals = Array.AsReadOnly(positionals);
         _optionGroups = Array.AsReadOnly(optionGroups);
@@ -45,6 +50,12 @@ public sealed class HelpDocument
 
     /// <summary>Gets the sanitized long description.</summary>
     public string LongDescription { get; }
+
+    /// <summary>Gets the sanitized structured documentation, if available.</summary>
+    public CliDocumentation? Documentation { get; }
+
+    /// <summary>Gets the sanitized structured handler documentation, if available.</summary>
+    public CliDocumentation? HandlerDocumentation { get; }
 
     /// <summary>Gets visible child command summaries in declaration order.</summary>
     public IReadOnlyList<HelpCommandItem> Children => _children;
@@ -114,7 +125,8 @@ public sealed class HelpDocument
             .Select(static child => new HelpCommandItem(
                 HelpTextSanitizer.SingleLine(child.Name),
                 [.. child.Aliases.Select(HelpTextSanitizer.SingleLine)],
-                HelpTextSanitizer.Description(child.Description)))];
+                HelpTextSanitizer.Description(child.Description),
+                HelpTextSanitizer.Documentation(child.Documentation)))];
 
         HelpPositionalItem[] positionals = [.. selected.Positionals
             .Where(static positional => !positional.IsHidden)
@@ -171,7 +183,8 @@ public sealed class HelpDocument
                     key,
                     HelpTextSanitizer.SingleLine(isStandardHelp ? "Help options" : displayGroup?.Title ?? packGroup.Title ?? "Options"),
                     HelpTextSanitizer.Description(displayGroup?.Description ?? packGroup.Description),
-                    hasPackGroup && (packGroup.GroupKey is not null || displayGroup is not null));
+                    hasPackGroup && (packGroup.GroupKey is not null || displayGroup is not null),
+                    displayGroup is null ? HelpTextSanitizer.Documentation(packGroup.Documentation) : null);
                 groupsByKey.Add(groupIdentity, group);
                 groups.Add(group);
             }
@@ -197,6 +210,8 @@ public sealed class HelpDocument
             usage,
             HelpTextSanitizer.Description(selected.Description),
             HelpTextSanitizer.Description(selected.LongDescription),
+            HelpTextSanitizer.Documentation(selected.Documentation),
+            HelpTextSanitizer.Documentation(selected.HandlerDocumentation),
             children,
             positionals,
             [.. groups.Select(static group => group.Build())],
@@ -235,7 +250,8 @@ public sealed class HelpDocument
         string? defaultDisplay = CanDisplayDefault(positional)
             ? HelpTextSanitizer.SingleLine(positional.DefaultDisplay!)
             : null;
-        return new HelpPositionalItem(syntax, description, positional.MinimumValues > 0, defaultDisplay);
+        return new HelpPositionalItem(syntax, description, positional.MinimumValues > 0, defaultDisplay,
+            positional.IsSensitive ? null : HelpTextSanitizer.Documentation(positional.Documentation));
     }
 
     private static HelpOptionItem CreateOptionItem(
@@ -285,7 +301,8 @@ public sealed class HelpDocument
             defaultDisplay,
             option.Arity == OptionArity.OptionalScalar,
             environmentVariableName,
-            option.Arity is OptionArity.RepeatedSingleCollection or OptionArity.GreedyCollection or OptionArity.Counting);
+            option.Arity is OptionArity.RepeatedSingleCollection or OptionArity.GreedyCollection or OptionArity.Counting,
+            option.IsSensitive ? null : HelpTextSanitizer.Documentation(option.Documentation));
     }
 
     private static string AppendAllowedValues(string description, bool sensitive, IReadOnlyList<string> values)
@@ -317,11 +334,12 @@ public sealed class HelpDocument
             && !positional.IsSensitive;
     }
 
-    private sealed class HelpOptionGroupBuilder(string[] ownerPath, string key, string title, string description, bool isPack)
+    private sealed class HelpOptionGroupBuilder(
+        string[] ownerPath, string key, string title, string description, bool isPack, CliDocumentation? documentation)
     {
         public List<HelpOptionItem> Options { get; } = [];
 
-        public HelpOptionGroup Build() => new(ownerPath, key, title, description, isPack, [.. Options]);
+        public HelpOptionGroup Build() => new(ownerPath, key, title, description, isPack, [.. Options], documentation);
     }
 }
 
@@ -346,11 +364,12 @@ public sealed class HelpCommandItem
 {
     private readonly ReadOnlyCollection<string> _aliases;
 
-    internal HelpCommandItem(string name, string[] aliases, string description)
+    internal HelpCommandItem(string name, string[] aliases, string description, CliDocumentation? documentation)
     {
         Name = name;
         _aliases = Array.AsReadOnly(aliases);
         Description = description;
+        Documentation = documentation;
     }
 
     /// <summary>Gets the canonical command name.</summary>
@@ -361,17 +380,21 @@ public sealed class HelpCommandItem
 
     /// <summary>Gets the sanitized description.</summary>
     public string Description { get; }
+
+    /// <summary>Gets the sanitized structured documentation, if available.</summary>
+    public CliDocumentation? Documentation { get; }
 }
 
 /// <summary>A visible positional summary in a help document.</summary>
 public sealed class HelpPositionalItem
 {
-    internal HelpPositionalItem(string syntax, string description, bool isRequired, string? defaultDisplay)
+    internal HelpPositionalItem(string syntax, string description, bool isRequired, string? defaultDisplay, CliDocumentation? documentation)
     {
         Syntax = syntax;
         Description = description;
         IsRequired = isRequired;
         DefaultDisplay = defaultDisplay;
+        Documentation = documentation;
     }
 
     /// <summary>Gets the usage placeholder.</summary>
@@ -379,6 +402,9 @@ public sealed class HelpPositionalItem
 
     /// <summary>Gets the sanitized description.</summary>
     public string Description { get; }
+
+    /// <summary>Gets the sanitized structured documentation, if available.</summary>
+    public CliDocumentation? Documentation { get; }
 
     /// <summary>Gets whether at least one value is required.</summary>
     public bool IsRequired { get; }
@@ -397,7 +423,8 @@ public sealed class HelpOptionItem
         string? defaultDisplay,
         bool requiresEqualsForOptionalValue,
         string? environmentVariableName,
-        bool isRepeatable)
+        bool isRepeatable,
+        CliDocumentation? documentation)
     {
         Syntax = syntax;
         Description = description;
@@ -406,6 +433,7 @@ public sealed class HelpOptionItem
         RequiresEqualsForOptionalValue = requiresEqualsForOptionalValue;
         EnvironmentVariableName = environmentVariableName;
         IsRepeatable = isRepeatable;
+        Documentation = documentation;
     }
 
     /// <summary>Gets the canonical option syntax and aliases.</summary>
@@ -413,6 +441,9 @@ public sealed class HelpOptionItem
 
     /// <summary>Gets the sanitized description.</summary>
     public string Description { get; }
+
+    /// <summary>Gets the sanitized structured documentation, if available.</summary>
+    public CliDocumentation? Documentation { get; }
 
     /// <summary>Gets whether an occurrence is required.</summary>
     public bool IsRequired { get; }
@@ -442,7 +473,8 @@ public sealed class HelpOptionGroup
         string title,
         string description,
         bool isPack,
-        HelpOptionItem[] options)
+        HelpOptionItem[] options,
+        CliDocumentation? documentation)
     {
         _ownerPath = Array.AsReadOnly(ownerPath);
         Key = key;
@@ -450,6 +482,7 @@ public sealed class HelpOptionGroup
         Description = description;
         IsPack = isPack;
         _options = Array.AsReadOnly(options);
+        Documentation = documentation;
     }
 
     /// <summary>Gets the stable group key, independent of its display title.</summary>
@@ -464,6 +497,9 @@ public sealed class HelpOptionGroup
     /// <summary>Gets the sanitized description.</summary>
     public string Description { get; }
 
+    /// <summary>Gets the sanitized structured documentation, if available.</summary>
+    public CliDocumentation? Documentation { get; }
+
     /// <summary>Gets whether this group represents a titled option pack.</summary>
     public bool IsPack { get; }
 
@@ -473,6 +509,31 @@ public sealed class HelpOptionGroup
 
 internal static class HelpTextSanitizer
 {
+    public static CliDocumentation? Documentation(CliDocumentation? documentation)
+        => documentation is null ? null : new CliDocumentation(documentation.Sections.Select(SanitizeNode));
+
+    private static DocumentationNode SanitizeNode(DocumentationNode node)
+        => new(
+            node.Kind,
+            node.Text is null ? null : Description(node.Text),
+            node.Name is null ? null : SingleLine(node.Name),
+            node.Reference is null ? null : SingleLine(node.Reference),
+            SafeLink(node.Link),
+            node.Language is null ? null : SingleLine(node.Language),
+            node.ListType is null ? null : SingleLine(node.ListType),
+            node.Children.Select(SanitizeNode));
+
+    private static string? SafeLink(string? link)
+    {
+        return link is null || !string.Equals(link, SingleLine(link), StringComparison.Ordinal)
+            || link.Contains('\\', StringComparison.Ordinal)
+            || link.StartsWith("//", StringComparison.Ordinal)
+            ? null
+            : Uri.TryCreate(link, UriKind.Absolute, out Uri? absolute)
+                ? absolute.Scheme is "http" or "https" or "mailto" ? link : null
+                : Uri.IsWellFormedUriString(link, UriKind.Relative) ? link : null;
+    }
+
     public static string SingleLine(string value)
     {
         StringBuilder builder = new(value.Length);

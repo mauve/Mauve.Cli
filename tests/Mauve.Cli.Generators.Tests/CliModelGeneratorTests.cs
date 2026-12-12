@@ -5,17 +5,22 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Mauve.Cli.Conversion;
 using Mauve.Cli.Definitions;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Help;
 using Mauve.Cli.Invocation;
 using Mauve.Cli.Parsing;
 using Mauve.Cli.Validation;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Emit;
+using Microsoft.CodeAnalysis.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MSTestMetadata = Mauve.Governance.Testing.MSTest.Metadata;
 
@@ -832,10 +837,186 @@ public sealed class CliModelGeneratorTests
         Assert.AreEqual("Optional string label.", add.Positionals[0].Description);
         Assert.AreEqual("Network", help.OptionGroups[1].Title);
         Assert.AreEqual("Network settings.", help.OptionGroups[1].Description);
+        Assert.AreEqual(DocumentationNodeKind.Summary, model.Root.Documentation!.Sections[0].Kind);
+        Assert.AreEqual(DocumentationNodeKind.Paragraph, add.Documentation!.Sections
+            .Single(static section => section.Kind == DocumentationNodeKind.Remarks)
+            .Children.Single(static node => node.Kind == DocumentationNodeKind.Paragraph).Kind);
+        Assert.AreEqual(DocumentationNodeKind.Summary, add.Options[0].Documentation!.Sections[0].Kind);
+        Assert.AreEqual(DocumentationNodeKind.Summary, help.OptionGroups[1].Documentation!.Sections[0].Kind);
+        Assert.AreEqual(DocumentationNodeKind.Summary, help.Positionals[0].Documentation!.Sections[0].Kind);
         Assert.AreSequenceEqual(["todo item add --text \"A  A\"", "runner item add --text AAA"], [.. help.Examples]);
         Assert.AreEqual(
             HelpTextRenderer.Render(HelpDocument.Create(explicitModel, explicitModel.Root.Children[0].Children[0], "runner")),
             HelpTextRenderer.Render(help));
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ExpandsVerifiedAdditionalTextAndTracksUpdates()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "mauve-include-fixture");
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+            /// <include file="docs.xml" path="/doc/member/*"/>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root { }
+            """;
+        const string firstContent = "<doc><member><summary>First.</summary><remarks>Tracked.</remarks></member></doc>";
+        const string secondContent = "<doc><member><summary>Second.</summary><remarks>Tracked.</remarks></member></doc>";
+        string original = Path.Combine(root, "docs.xml");
+        string snapshot = Path.Combine(root, "obj", "snapshot.xml");
+        MemoryAdditionalText first = new(snapshot, firstContent);
+        CSharpParseOptions parseOptions = new(LanguageVersion.Preview, DocumentationMode.Parse);
+        CSharpCompilation compilation = CreateCompilation(CSharpSyntaxTree.ParseText(
+            declaration, parseOptions, path: Path.Combine(root, "Command.cs"), cancellationToken: TestContext.CancellationToken));
+        GeneratorDriver driver = CSharpGeneratorDriver.Create(
+            [new CliModelGenerator().AsSourceGenerator()], [first], parseOptions,
+            new IncludeOptionsProvider(root, original, snapshot, HashContent(firstContent)));
+        driver = driver.RunGeneratorsAndUpdateCompilation(
+            compilation, out Compilation output, out ImmutableArray<Diagnostic> diagnostics, TestContext.CancellationToken);
+        AssertNoErrors(new GeneratorResult(driver.GetRunResult(), output, diagnostics));
+        CommandModel firstModel = (CommandModel)EmitAndLoad(output).GetType("Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        Assert.AreEqual("First.", firstModel.Root.Description);
+        Assert.AreEqual("Tracked.", firstModel.Root.LongDescription);
+
+        MemoryAdditionalText second = new(snapshot, secondContent);
+        driver = driver.ReplaceAdditionalText(first, second)
+            .WithUpdatedAnalyzerConfigOptions(new IncludeOptionsProvider(root, original, snapshot, HashContent(secondContent)));
+        driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out output, out diagnostics, TestContext.CancellationToken);
+        AssertNoErrors(new GeneratorResult(driver.GetRunResult(), output, diagnostics));
+        CommandModel secondModel = (CommandModel)EmitAndLoad(output).GetType("Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        Assert.AreEqual("Second.", secondModel.Root.Description);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ResolvesIncludesRelativeToEachPartialDeclaration()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "mauve-include-partials");
+        string first = "<doc><summary>First directory.</summary></doc>";
+        string second = "<doc><remarks>Second directory.</remarks></doc>";
+        string firstSnapshot = Path.Combine(root, "obj", "first.xml");
+        string secondSnapshot = Path.Combine(root, "obj", "second.xml");
+        CSharpParseOptions options = new(LanguageVersion.Preview, DocumentationMode.Parse);
+        CSharpCompilation compilation = CreateCompilation(
+            CSharpSyntaxTree.ParseText("""
+                using Mauve.Cli.Declarations;
+                /// <include file="docs.xml" path="/doc/summary"/>
+                [CliCommand("tool", IsRoot = true)]
+                public partial class Root { }
+                """, options, path: Path.Combine(root, "one", "Root.cs"), cancellationToken: TestContext.CancellationToken),
+            CSharpSyntaxTree.ParseText("""
+                /// <include file="docs.xml" path="/doc/remarks"/>
+                public partial class Root { }
+                """, options, path: Path.Combine(root, "two", "Root.cs"), cancellationToken: TestContext.CancellationToken));
+        AdditionalText[] files =
+        [
+            new MemoryAdditionalText(firstSnapshot, first),
+            new MemoryAdditionalText(secondSnapshot, second)
+        ];
+        GeneratorDriver driver = CSharpGeneratorDriver.Create(
+            [new CliModelGenerator().AsSourceGenerator()], files, options,
+            new IncludeOptionsProvider(root,
+                (Path.Combine(root, "one", "docs.xml"), firstSnapshot, HashContent(first)),
+                (Path.Combine(root, "two", "docs.xml"), secondSnapshot, HashContent(second))));
+        driver = driver.RunGeneratorsAndUpdateCompilation(
+            compilation, out Compilation output, out ImmutableArray<Diagnostic> diagnostics, TestContext.CancellationToken);
+        AssertNoErrors(new GeneratorResult(driver.GetRunResult(), output, diagnostics));
+        CommandModel model = (CommandModel)EmitAndLoad(output).GetType("Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        Assert.AreEqual("First directory.", model.Root.Description);
+        Assert.AreEqual("Second directory.", model.Root.LongDescription);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ExpandsNestedIncludesAndRejectsCycles()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "mauve-include-nested");
+        string first = """<doc><include file="nested/second.xml" path="/doc/*"/></doc>""";
+        string second = "<doc><summary>Nested documentation.</summary></doc>";
+        string cycle = """<doc><include file="../first.xml" path="/doc/*"/></doc>""";
+        string firstSnapshot = Path.Combine(root, "obj", "first.xml");
+        string secondSnapshot = Path.Combine(root, "obj", "second.xml");
+        CSharpParseOptions options = new(LanguageVersion.Preview, DocumentationMode.Parse);
+        CSharpCompilation compilation = CreateCompilation(CSharpSyntaxTree.ParseText("""
+            using Mauve.Cli.Declarations;
+            /// <include file="first.xml" path="/doc/*"/>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root { }
+            """, options, path: Path.Combine(root, "Root.cs"), cancellationToken: TestContext.CancellationToken));
+
+        foreach (string content in new[] { second, cycle })
+        {
+            AdditionalText[] files =
+            [
+                new MemoryAdditionalText(firstSnapshot, first),
+                new MemoryAdditionalText(secondSnapshot, content)
+            ];
+            GeneratorDriver driver = CSharpGeneratorDriver.Create(
+                [new CliModelGenerator().AsSourceGenerator()], files, options,
+                new IncludeOptionsProvider(root,
+                    (Path.Combine(root, "first.xml"), firstSnapshot, HashContent(first)),
+                    (Path.Combine(root, "nested", "second.xml"), secondSnapshot, HashContent(content))));
+            driver = driver.RunGeneratorsAndUpdateCompilation(
+                compilation, out Compilation output, out ImmutableArray<Diagnostic> diagnostics, TestContext.CancellationToken);
+            if (content == cycle)
+            {
+                Assert.Contains(static diagnostic => diagnostic.Id == "MCLI002", diagnostics);
+                Assert.IsEmpty(driver.GetRunResult().Results.SelectMany(static result => result.GeneratedSources));
+            }
+            else
+            {
+                AssertNoErrors(new GeneratorResult(driver.GetRunResult(), output, diagnostics));
+                CommandModel model = (CommandModel)EmitAndLoad(output).GetType("Root", throwOnError: true)!
+                    .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+                Assert.AreEqual("Nested documentation.", model.Root.Description);
+            }
+        }
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_RejectsInvalidOrUnverifiedIncludes()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "mauve-include-fixture");
+        string original = Path.Combine(root, "docs.xml");
+        string snapshot = Path.Combine(root, "obj", "snapshot.xml");
+        string[] contents =
+        [
+            "<!DOCTYPE doc [<!ENTITY x SYSTEM 'file:///external'>]><doc><summary>&x;</summary></doc>",
+            "<doc><summary>Unclosed.</doc>",
+            "<doc><summary>Valid.</summary></doc>"
+        ];
+        string[] paths = ["/doc/*", "/doc/*", "/doc/missing"];
+        CSharpParseOptions parseOptions = new(LanguageVersion.Preview, DocumentationMode.Parse);
+        for (int index = 0; index < contents.Length + 2; index++)
+        {
+            string content = index < contents.Length ? contents[index] : contents[2];
+            string path = index < paths.Length ? paths[index] : "/doc/*";
+            string file = index == contents.Length ? "../outside.xml" : "docs.xml";
+            string hash = index == contents.Length + 1 ? "invalid" : HashContent(content);
+            CSharpCompilation compilation = CreateCompilation(CSharpSyntaxTree.ParseText($$"""
+                using Mauve.Cli.Declarations;
+                /// <include file="{{file}}" path="{{path}}"/>
+                [CliCommand("tool", IsRoot = true)]
+                public partial class Root { }
+                """, parseOptions, path: Path.Combine(root, "Command.cs"), cancellationToken: TestContext.CancellationToken));
+            MemoryAdditionalText additional = new(snapshot, content);
+            GeneratorDriver driver = CSharpGeneratorDriver.Create(
+                [new CliModelGenerator().AsSourceGenerator()], [additional], parseOptions,
+                new IncludeOptionsProvider(root, original, snapshot, hash));
+            driver = driver.RunGeneratorsAndUpdateCompilation(
+                compilation, out _, out ImmutableArray<Diagnostic> diagnostics, TestContext.CancellationToken);
+            Assert.Contains(static diagnostic => diagnostic.Id == "MCLI002", diagnostics);
+            Assert.IsEmpty(driver.GetRunResult().Results.SelectMany(static result => result.GeneratedSources));
+        }
     }
 
     [TestMethod]
@@ -906,6 +1087,21 @@ public sealed class CliModelGeneratorTests
         GeneratorResult generated = new(driver.GetRunResult(), output, diagnostics);
         Assert.AreEqual(0, resolver.ResolveCount);
         Assert.AreEqual(0, resolver.OpenReadCount);
+        Assert.IsTrue(generated.RunResult.Diagnostics.Any(static diagnostic => diagnostic.Id == "MCLI002"));
+        Assert.DoesNotContain(
+            static source => source.Contains("ExternalIncludeSentinel-", StringComparison.Ordinal)
+                || source.Contains("must-not-appear", StringComparison.Ordinal),
+            GetGeneratedSources(driver));
+
+        SyntaxTree withoutInclude = CSharpSyntaxTree.ParseText(
+            declaration.Replace(
+                """/// <include file="external-doc.xml" path="/doc/members/member[@name='T:XmlIncludeSecurityFixture.Root']/*" />""",
+                string.Empty, StringComparison.Ordinal),
+            parseOptions, path: "XmlIncludeSecurityFixture.cs", cancellationToken: TestContext.CancellationToken);
+        CSharpCompilation withoutIncludeCompilation = compilation.ReplaceSyntaxTree(tree, withoutInclude);
+        driver = CreateDriver(parseOptions).RunGeneratorsAndUpdateCompilation(
+            withoutIncludeCompilation, out output, out diagnostics, TestContext.CancellationToken);
+        generated = new GeneratorResult(driver.GetRunResult(), output, diagnostics);
         AssertNoErrors(generated);
 
         Assembly fixture = EmitAndLoad(output);
@@ -1029,6 +1225,475 @@ public sealed class CliModelGeneratorTests
         CommandModel emptyTitleModel = (CommandModel)emptyTitleFixture.GetType("XmlOverrides.Root", throwOnError: true)!
             .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
         Assert.AreEqual(string.Empty, HelpDocument.Create(emptyTitleModel).OptionGroups[1].Title);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ExposesHandlerDocumentationWithoutRenderingItsSections()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+            using System.Threading;
+
+            namespace XmlHandler;
+            /// <summary>Command summary.</summary>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root
+            {
+                /// <summary>Handler summary.</summary>
+                /// <param name="cancellationToken">Handler token.</param>
+                /// <returns>Handler result.</returns>
+                /// <example><code language="csharp">Run();</code></example>
+                [CliHandler]
+                private int Run(CancellationToken cancellationToken) => 0;
+            }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        CommandModel model = (CommandModel)EmitAndLoad(generated.OutputCompilation)
+            .GetType("XmlHandler.Root", throwOnError: true)!.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        HelpDocument help = HelpDocument.Create(model);
+
+        Assert.AreEqual("Command summary.", model.Root.Description);
+        Assert.AreEqual("Handler summary.", help.HandlerDocumentation!.GetText(DocumentationNodeKind.Summary));
+        Assert.AreEqual("Handler token.", help.HandlerDocumentation.GetText(DocumentationNodeKind.Parameter));
+        Assert.AreEqual("Handler result.", help.HandlerDocumentation.GetText(DocumentationNodeKind.Returns));
+        Assert.IsEmpty(help.Examples);
+        Assert.DoesNotContain("Handler result.", HelpTextRenderer.Render(help), StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ResolvesInheritedDocumentationAndPreservesLocalSections()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+
+            namespace XmlInheritance;
+
+            /// <remarks>Base remarks.</remarks>
+            /// <example><code>$0 first</code></example>
+            /// <example><code>$0 second</code></example>
+            public class Base { }
+
+            /// <summary>Interface summary.</summary>
+            /// <remarks>Interface remarks.</remarks>
+            public interface ICommand
+            {
+                /// <summary>Interface option.</summary>
+                string? Value { get; }
+            }
+
+            /// <summary>Local summary.</summary>
+            /// <inheritdoc/>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root : Base, ICommand
+            {
+                /// <inheritdoc/>
+                [CliOption]
+                public string? Value { get; init; }
+            }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        CommandModel model = (CommandModel)fixture.GetType("XmlInheritance.Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+
+        Assert.AreEqual("Local summary.", model.Root.Description);
+        Assert.AreEqual("Base remarks.", model.Root.LongDescription);
+        Assert.AreEqual("Interface option.", model.Root.Options[0].Description);
+        Assert.AreSequenceEqual(["$0 first", "$0 second"], [.. model.Root.Examples]);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_InheritsOverriddenHandlerAndKeepsLocalParameterDocumentation()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+            using System.Threading;
+            namespace XmlHandlerInheritance;
+            public class Source
+            {
+                /// <summary>Inherited handler.</summary>
+                /// <param name="token">Inherited parameter.</param>
+                /// <returns>Inherited result.</returns>
+                public virtual int Run(CancellationToken token) => 0;
+            }
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root : Source
+            {
+                /// <inheritdoc/>
+                /// <param name="token">Local parameter.</param>
+                [CliHandler]
+                public override int Run(CancellationToken token) => 0;
+            }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        CommandModel model = (CommandModel)EmitAndLoad(generated.OutputCompilation)
+            .GetType("XmlHandlerInheritance.Root", throwOnError: true)!.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        CliDocumentation docs = HelpDocument.Create(model).HandlerDocumentation!;
+
+        Assert.AreEqual("Inherited handler.", docs.GetText(DocumentationNodeKind.Summary));
+        Assert.AreEqual("Local parameter.", docs.GetText(DocumentationNodeKind.Parameter));
+        Assert.AreEqual("Inherited result.", docs.GetText(DocumentationNodeKind.Returns));
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_MergesDistinctInheritedReferences()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+            namespace XmlInheritedReferences;
+            /// <seealso href="https://example.com/a"/>
+            /// <seealso href="https://example.com/a"/>
+            /// <exception cref="System.InvalidOperationException">First.</exception>
+            /// <exception cref="System.InvalidOperationException">Duplicate.</exception>
+            public class Source { }
+            /// <seealso href="https://example.com/b"/>
+            public interface ISource { }
+            /// <inheritdoc/>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root : Source, ISource { }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        CommandModel model = (CommandModel)EmitAndLoad(generated.OutputCompilation)
+            .GetType("XmlInheritedReferences.Root", throwOnError: true)!.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        IReadOnlyList<DocumentationNode> sections = model.Root.Documentation!.Sections;
+
+        Assert.AreSequenceEqual(
+            ["https://example.com/a", "https://example.com/b"],
+            sections.Where(static node => node.Kind == DocumentationNodeKind.SeeAlso).Select(static node => node.Link).ToArray());
+        Assert.HasCount(1, sections.Where(static node => node.Kind == DocumentationNodeKind.Exception).ToArray());
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ResolvesExplicitInheritedDocumentationWithPath()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+
+            namespace XmlInheritancePath;
+
+            /// <summary>Source summary.</summary>
+            /// <remarks>Source remarks.</remarks>
+            public class Source { }
+
+            /// <inheritdoc cref="Source" path="/summary"/>
+            /// <summary>Prefix <inheritdoc cref="Source" path="/summary/node()"/></summary>
+            /// <inheritdoc cref="Source" path="remarks"/>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root { }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        CommandModel model = (CommandModel)fixture.GetType("XmlInheritancePath.Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+
+        Assert.AreEqual("Prefix Source summary.", model.Root.Description);
+        Assert.AreEqual("Source remarks.", model.Root.LongDescription);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_RejectsUnresolvedOrCyclicInheritedDocumentation()
+    {
+        string[] sourceDeclarations =
+        [
+            "/// <inheritdoc cref=\"Missing\"/>\npublic class Source { }",
+            "/// <inheritdoc cref=\"Other\"/>\npublic class Source { }\n"
+                + "/// <inheritdoc cref=\"Source\"/>\npublic class Other { }",
+            "/// <summary>Source.</summary>\npublic class Source { }",
+            "/// <summary>Source.</summary>\npublic class Source { }"
+        ];
+        for (int index = 0; index < sourceDeclarations.Length; index++)
+        {
+            string path = index switch
+            {
+                2 => " path=\"/missing\"",
+                3 => " path=\"/\"",
+                _ => string.Empty
+            };
+            GeneratorResult generated = Generate($$"""
+                using Mauve.Cli.Declarations;
+                namespace XmlInvalidInheritance;
+                {{sourceDeclarations[index]}}
+                /// <inheritdoc cref="Source"{{path}}/>
+                [CliCommand("tool", IsRoot = true)]
+                public partial class Root { }
+                """);
+            Assert.Contains(static diagnostic => diagnostic.Id == "MCLI002", generated.GeneratorDiagnostics);
+            Assert.IsEmpty(generated.RunResult.Results.SelectMany(static result => result.GeneratedSources));
+        }
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_RejectsExcessiveDocumentationWithoutProducingARoot()
+    {
+        string[] contents =
+        [
+            string.Concat(string.Concat(Enumerable.Repeat("<b>", 70)), "deep",
+                string.Concat(Enumerable.Repeat("</b>", 70))),
+            new string('x', (1024 * 1024) + 1)
+        ];
+        foreach (string content in contents)
+        {
+            GeneratorResult generated = Generate($$"""
+                using Mauve.Cli.Declarations;
+                /// <summary>{{content}}</summary>
+                [CliCommand("tool", IsRoot = true)]
+                public partial class Root { }
+                """);
+            Assert.Contains(static diagnostic => diagnostic.Id == "MCLI002", generated.GeneratorDiagnostics);
+            Assert.IsEmpty(generated.RunResult.Results.SelectMany(static result => result.GeneratedSources));
+        }
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ExtractsXmlListsAsSeparateItems()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+
+            namespace XmlLists;
+
+            /// <summary>Tasks.</summary>
+            /// <remarks>Options:
+            /// <list type="bullet">
+            /// <item><description>First item</description></item>
+            /// <item>
+            /// <term>Second</term>
+            /// <description>Details</description>
+            /// </item>
+            /// </list>
+            /// Steps:
+            /// <list type="number"><item><description>Prepare</description></item><item><description>Run</description></item></list>
+            /// <list type="table"><listheader><term>Key</term><description>Meaning</description></listheader><item><term>Fast</term><description>Quick</description></item></list>
+            /// </remarks>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root { }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        CommandModel model = (CommandModel)fixture.GetType("XmlLists.Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+
+        Assert.AreEqual(
+            "Options:\n- First item\n- Second: Details\nSteps:\n1. Prepare\n2. Run\n\nKey: Meaning\nFast: Quick",
+            model.Root.LongDescription);
+        string rendered = HelpTextRenderer.Render(HelpDocument.Create(model));
+        Assert.Contains("  - First item\n  - Second: Details\n", rendered, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_PreservesNestedListsAndCodeInStructuredHelp()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+            namespace XmlStructuredLayout;
+            /// <summary>Show layout.</summary>
+            /// <remarks>Try:
+            /// <list type="bullet"><item><description>Outer
+            /// <list type="number"><item><description>Inner item</description></item></list>
+            /// </description></item></list>
+            /// <code language="csharp">
+            ///   if (ready)
+            ///     Run("two  spaces");
+            /// </code>
+            /// Done.</remarks>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root { }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        CommandModel model = (CommandModel)EmitAndLoad(generated.OutputCompilation)
+            .GetType("XmlStructuredLayout.Root", throwOnError: true)!.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        CommandDefinition root = model.Root;
+
+        Assert.Contains("- Outer\n  1. Inner item", root.LongDescription!, StringComparison.Ordinal);
+        Assert.Contains("    if (ready)\n      Run(\"two  spaces\");", root.LongDescription!, StringComparison.Ordinal);
+        HelpDocument help = HelpDocument.Create(model);
+        string rendered = HelpTextRenderer.Render(help, 30);
+        Assert.Contains("    1. Inner item", rendered, StringComparison.Ordinal);
+        Assert.Contains("      if (ready)\n        Run(\"two  spaces\");", rendered, StringComparison.Ordinal);
+        Assert.IsTrue(rendered.Split('\n').All(static line => line.Length <= 30));
+
+        CommandBuilder manual = new("tool")
+        {
+            Description = root.Description,
+            LongDescription = root.LongDescription,
+            Documentation = root.Documentation
+        };
+        Assert.AreEqual(rendered, HelpTextRenderer.Render(HelpDocument.Create(CommandModel.Create(manual)), 30));
+        manual.LongDescription = "Explicit override.";
+        string overridden = HelpTextRenderer.Render(HelpDocument.Create(CommandModel.Create(manual)), 30);
+        Assert.Contains("Explicit override.", overridden, StringComparison.Ordinal);
+        Assert.DoesNotContain("if (ready)", overridden, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_PreservesMemberSectionsAndInlineReferenceMetadata()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+            namespace XmlStructuredSections;
+            /// <summary><see langword="null"/> <see cref="System.String"/> <custom>custom text</custom></summary>
+            /// <remarks><b>bold</b> <i>italic</i> <u>underlined</u> <tt>mono</tt></remarks>
+            /// <seealso href="https://example.com/guide"/>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root
+            {
+                /// <summary>Handles <paramref name="token"/>.</summary>
+                /// <param name="token">Cancellation token.</param>
+                /// <returns>Exit code.</returns>
+                /// <exception cref="System.InvalidOperationException">Failure.</exception>
+                [CliHandler]
+                private int Run(System.Threading.CancellationToken token) => 0;
+            }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        CommandModel model = (CommandModel)EmitAndLoad(generated.OutputCompilation)
+            .GetType("XmlStructuredSections.Root", throwOnError: true)!.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        HelpDocument help = HelpDocument.Create(model);
+
+        Assert.AreEqual("null System.String custom text", help.Description);
+        Assert.AreEqual("bold italic underlined mono", help.LongDescription);
+        DocumentationNode related = help.Documentation!.Sections.Single(static node => node.Kind == DocumentationNodeKind.SeeAlso);
+        Assert.AreEqual("https://example.com/guide", related.Link);
+        CliDocumentation handler = help.HandlerDocumentation!;
+        Assert.AreEqual("Handles token.", handler.GetText(DocumentationNodeKind.Summary));
+        Assert.AreEqual("token", handler.Sections.Single(static node => node.Kind == DocumentationNodeKind.Parameter).Name);
+        Assert.AreEqual("T:System.InvalidOperationException",
+            handler.Sections.Single(static node => node.Kind == DocumentationNodeKind.Exception).Reference);
+        Assert.DoesNotContain("Failure.", HelpTextRenderer.Render(help), StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_HandlesEmptyNestedListEntries()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+            /// <summary><list type="bullet"><item><description>Parent
+            /// <list type="table"><item/><item/><item><description>Visible</description></item></list>
+            /// </description></item></list></summary>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root { }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        CommandModel model = (CommandModel)EmitAndLoad(generated.OutputCompilation)
+            .GetType("Root", throwOnError: true)!.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        Assert.Contains("Visible", HelpTextRenderer.Render(HelpDocument.Create(model)), StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_ExtractsXmlLineBreaksAndLinkText()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+
+            namespace XmlLinks;
+
+            /// <summary>First<br/>Second <see href="https://example.com"/>.</summary>
+            /// <remarks>Read <a href="https://example.com">the guide</a><br/>then <see href="x:y"/>.</remarks>
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root { }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        CommandModel model = (CommandModel)fixture.GetType("XmlLinks.Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+
+        Assert.AreEqual("First\nSecond https://example.com.", model.Root.Description);
+        Assert.AreEqual("Read the guide\nthen x:y.", model.Root.LongDescription);
+        string rendered = HelpTextRenderer.Render(HelpDocument.Create(model));
+        Assert.Contains("  First\n  Second https://example.com.", rendered, StringComparison.Ordinal);
+        Assert.Contains("  Read the guide\n  then x:y.", rendered, StringComparison.Ordinal);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    public void Generate_UsesXmlValueForPropertiesOnlyWhenSummaryAndAttributeAreAbsent()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+
+            namespace XmlValues;
+
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root(Pack pack)
+            {
+                /// <value>Option value.</value>
+                [CliOption]
+                public bool Flag { get; init; }
+
+                /// <value>Argument value.</value>
+                [CliArgument]
+                public string Argument { get; init; }
+
+                /// <summary>Summary wins.</summary>
+                /// <value>Ignored value.</value>
+                [CliOption]
+                public bool Summary { get; init; }
+
+                /// <value>Ignored value.</value>
+                [CliOption(Description = null)]
+                public bool Override { get; init; }
+
+                /// <summary></summary>
+                /// <value>Ignored value.</value>
+                [CliOption]
+                public bool Empty { get; init; }
+            }
+
+            [CliOptionPack]
+            public partial class Pack
+            {
+                /// <value>Pack option value.</value>
+                [CliOption]
+                public bool Packed { get; init; }
+            }
+            """;
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        CommandModel model = (CommandModel)fixture.GetType("XmlValues.Root", throwOnError: true)!
+            .GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+
+        Assert.AreEqual("Option value.", model.Root.Options.Single(static option => option.Name == "--flag").Description);
+        Assert.AreEqual("Argument value.", model.Root.Positionals[0].Description);
+        Assert.AreEqual("Summary wins.", model.Root.Options.Single(static option => option.Name == "--summary").Description);
+        Assert.IsNull(model.Root.Options.Single(static option => option.Name == "--override").Description);
+        Assert.AreEqual(string.Empty, model.Root.Options.Single(static option => option.Name == "--empty").Description);
+        Assert.AreEqual("Pack option value.", model.Root.Options.Single(static option => option.Name == "--packed").Description);
     }
 
     [TestMethod]
@@ -3178,7 +3843,7 @@ public sealed class CliModelGeneratorTests
         {
             _ = resolvedPath;
             OpenReadCount++;
-            return new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xml));
+            return new MemoryStream(Encoding.UTF8.GetBytes(xml));
         }
 
         public override bool Equals(object? other) => ReferenceEquals(this, other);
@@ -3194,6 +3859,52 @@ public sealed class CliModelGeneratorTests
             .Where(static diagnostic => diagnostic.Severity == DiagnosticSeverity.Error)];
         Assert.IsEmpty(generatorErrors, string.Join(Environment.NewLine, generatorErrors));
         Assert.IsEmpty(compilationErrors, string.Join(Environment.NewLine, compilationErrors));
+    }
+
+    private static string HashContent(string content)
+        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(content)));
+
+    private sealed class MemoryAdditionalText(string path, string content) : AdditionalText
+    {
+        public override string Path => path;
+
+        public override SourceText GetText(CancellationToken cancellationToken = default)
+            => SourceText.From(content, Encoding.UTF8);
+    }
+
+    private sealed class IncludeOptionsProvider(string root, params (string Original, string Snapshot, string Hash)[] entries)
+        : AnalyzerConfigOptionsProvider
+    {
+        public IncludeOptionsProvider(string root, string original, string snapshot, string hash)
+            : this(root, (original, snapshot, hash))
+        {
+        }
+
+        public override AnalyzerConfigOptions GlobalOptions { get; } = new IncludeOptions(
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["build_property.MSBuildProjectDirectory"] = root
+            });
+
+        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => new IncludeOptions([]);
+
+        public override AnalyzerConfigOptions GetOptions(AdditionalText text)
+        {
+            (string original, string snapshot, string hash) = entries
+                .FirstOrDefault(candidate => string.Equals(text.Path, candidate.Snapshot, StringComparison.Ordinal));
+            return new IncludeOptions(snapshot is not null
+                ? new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["build_metadata.AdditionalFiles.MauveCliOriginalPath"] = original,
+                    ["build_metadata.AdditionalFiles.MauveCliContentHash"] = hash
+                }
+                : []);
+        }
+    }
+
+    private sealed class IncludeOptions(Dictionary<string, string> values) : AnalyzerConfigOptions
+    {
+        public override bool TryGetValue(string key, out string value) => values.TryGetValue(key, out value!);
     }
 
     private sealed record GeneratorResult(

@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="MSBuildProjectDirectory" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="MauveCliOriginalPath" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="MauveCliContentHash" />
+  </ItemGroup>
+</Project>

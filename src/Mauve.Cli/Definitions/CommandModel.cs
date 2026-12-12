@@ -379,6 +379,9 @@ public sealed class CommandModel
                     groupPathKey,
                     inclusion.Title,
                     inclusion.Description)
+                {
+                    Documentation = inclusion.Pack.Documentation
+                }
                 : inheritedGroup;
             OptionPackSnapshot[] nestedPacks = SnapshotPackInclusions(
                 inclusion.Pack.CopyPacks(),
@@ -400,7 +403,10 @@ public sealed class CommandModel
                         inclusionPathKey,
                         currentGroup?.GroupKey,
                         currentGroup?.Title,
-                        currentGroup?.Description)))
+                        currentGroup?.Description)
+                    {
+                        Documentation = currentGroup?.Documentation
+                    }))
                 {
                     throw InvalidModel("An option definition cannot be included more than once in one command.");
                 }
@@ -412,7 +418,8 @@ public sealed class CommandModel
                 ownOptions,
                 nestedPacks,
                 inclusion.Title,
-                inclusion.Description));
+                inclusion.Description,
+                inclusion.Pack.Documentation));
         }
 
         return [.. snapshots];

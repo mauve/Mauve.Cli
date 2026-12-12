@@ -9,6 +9,7 @@ using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 
 namespace Mauve.Cli.Generators;
@@ -87,11 +88,15 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             commandDeclarations.Collect()
                 .Combine(packDeclarations.Collect())
                 .Combine(directiveDeclarations.Collect())
-                .Combine(context.CompilationProvider),
+                .Combine(context.CompilationProvider)
+                .Combine(context.AdditionalTextsProvider.Collect())
+                .Combine(context.AnalyzerConfigOptionsProvider),
             static (productionContext, input) =>
                 Generate(
                     productionContext,
-                    input.Left.Left.Left,
+                    input.Left.Left.Left.Left.Left,
+                    input.Left.Left.Left.Left.Right,
+                    input.Left.Left.Left.Right,
                     input.Left.Left.Right,
                     input.Left.Right,
                     input.Right));
@@ -102,8 +107,11 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         ImmutableArray<INamedTypeSymbol> declaredTypes,
         ImmutableArray<INamedTypeSymbol> declaredPackTypes,
         ImmutableArray<INamedTypeSymbol> declaredDirectiveTypes,
-        Compilation compilation)
+        Compilation compilation,
+        ImmutableArray<AdditionalText> additionalFiles,
+        AnalyzerConfigOptionsProvider options)
     {
+        CliIncludeFiles includeFiles = new(additionalFiles, options);
         Dictionary<SyntaxTree, int> syntaxTreeOrder = [];
         int syntaxTreeIndex = 0;
         foreach (SyntaxTree syntaxTree in compilation.SyntaxTrees)
@@ -122,7 +130,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 AttributeData? attribute = FindAttribute(type, _optionPackAttributeName);
                 if (attribute is not null)
                 {
-                    packs.Add(type, CreatePackInfo(context, type, attribute, syntaxTreeOrder, compilation));
+                    packs.Add(type, CreatePackInfo(context, type, attribute, syntaxTreeOrder, compilation, includeFiles));
                 }
             }
         }
@@ -141,7 +149,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 continue;
             }
 
-            CommandInfo command = CreateCommandInfo(context, type, attribute, syntaxTreeOrder, compilation);
+            CommandInfo command = CreateCommandInfo(context, type, attribute, syntaxTreeOrder, compilation, includeFiles);
             commands.Add(type, command);
         }
 
@@ -292,22 +300,22 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         INamedTypeSymbol symbol,
         AttributeData attribute,
         IReadOnlyDictionary<SyntaxTree, int> syntaxTreeOrder,
-        Compilation compilation)
+        Compilation compilation,
+        CliIncludeFiles includeFiles)
     {
         string name = GetConstructorString(attribute, 0) ?? DeriveCommandName(symbol.Name);
         bool isRoot = GetNamedBoolean(attribute, "IsRoot");
-        CliXmlDocumentation documentation = ReadDocumentation(context, symbol, attribute, readExamples: true);
+        CliXmlDocumentation documentation = ReadDocumentation(context, symbol, attribute, compilation, includeFiles, readExamples: true);
         CommandInfo command = new(
             symbol,
             attribute,
             name,
             isRoot,
-            GetDisplayString(attribute, "Description", documentation.Summary),
-            GetDisplayString(attribute, "LongDescription", documentation.Remarks),
             GetNamedBoolean(attribute, "IsHidden"),
             GetNamedStrings(attribute, "Aliases"))
         {
-            IsValid = documentation.IsValid
+            IsValid = documentation.IsValid,
+            Documentation = documentation.Expression
         };
         command.Examples.AddRange(documentation.Examples);
 
@@ -375,17 +383,21 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 property,
                 syntaxTreeOrder);
             CliXmlDocumentation propertyDocumentation = ReadDocumentation(
-                context, property, optionAttribute ?? argumentAttribute!, readExamples: false);
+                context, property, optionAttribute ?? argumentAttribute!, compilation, includeFiles, readExamples: false);
             command.IsValid &= propertyDocumentation.IsValid;
             if (optionAttribute is not null)
             {
-                command.Options.Add(new OptionInfo(property, optionAttribute, sourceOrder,
-                    GetDisplayString(optionAttribute, "Description", propertyDocumentation.Summary), defaultInfo));
+                command.Options.Add(new OptionInfo(property, optionAttribute, sourceOrder, defaultInfo)
+                {
+                    Documentation = propertyDocumentation.Expression
+                });
             }
             else
             {
-                command.Arguments.Add(new ArgumentInfo(property, argumentAttribute!, sourceOrder,
-                    GetDisplayString(argumentAttribute!, "Description", propertyDocumentation.Summary), defaultInfo));
+                command.Arguments.Add(new ArgumentInfo(property, argumentAttribute!, sourceOrder, defaultInfo)
+                {
+                    Documentation = propertyDocumentation.Expression
+                });
             }
         }
 
@@ -401,6 +413,10 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         else if (handlers.Length == 1)
         {
             command.Handler = handlers[0];
+            CliXmlDocumentation handlerDocumentation = ReadDocumentation(
+                context, handlers[0], FindAttribute(handlers[0], _handlerAttributeName)!, compilation, includeFiles, readExamples: false);
+            command.IsValid &= handlerDocumentation.IsValid;
+            command.HandlerDocumentation = handlerDocumentation.Expression;
             if (!ValidateHandler(context, command, handlers[0]))
             {
                 command.IsValid = false;
@@ -423,14 +439,14 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         INamedTypeSymbol symbol,
         AttributeData attribute,
         IReadOnlyDictionary<SyntaxTree, int> syntaxTreeOrder,
-        Compilation compilation)
+        Compilation compilation,
+        CliIncludeFiles includeFiles)
     {
-        CliXmlDocumentation documentation = ReadDocumentation(context, symbol, attribute, readExamples: false);
-        PackInfo pack = new(symbol, attribute,
-            GetDisplayString(attribute, "Title", documentation.Summary),
-            GetDisplayString(attribute, "Description", documentation.Remarks))
+        CliXmlDocumentation documentation = ReadDocumentation(context, symbol, attribute, compilation, includeFiles, readExamples: false);
+        PackInfo pack = new(symbol, attribute)
         {
-            IsValid = documentation.IsValid
+            IsValid = documentation.IsValid,
+            Documentation = documentation.Expression
         };
         if (symbol.TypeKind != TypeKind.Class
             || symbol.IsStatic
@@ -480,14 +496,16 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 continue;
             }
 
-            CliXmlDocumentation propertyDocumentation = ReadDocumentation(context, property, optionAttribute, readExamples: false);
+            CliXmlDocumentation propertyDocumentation = ReadDocumentation(context, property, optionAttribute, compilation, includeFiles, readExamples: false);
             pack.IsValid &= propertyDocumentation.IsValid;
             pack.Options.Add(new OptionInfo(
                 property,
                 optionAttribute,
                 GetSourceOrder(optionAttribute, property, syntaxTreeOrder),
-                GetDisplayString(optionAttribute, "Description", propertyDocumentation.Summary),
-                defaultInfo));
+                defaultInfo)
+            {
+                Documentation = propertyDocumentation.Expression
+            });
         }
 
         pack.Options.Sort(static (left, right) => left.SourceOrder.CompareTo(right.SourceOrder));
@@ -1533,20 +1551,26 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         _ = builder.AppendLine();
         _ = builder.AppendLine("{");
 
+        string documentationField = DocumentationFieldName(suffix);
+        EmitDocumentationField(builder, documentationField, command.Documentation, isInternal: false);
         for (int index = 0; index < command.Options.Count; index++)
         {
             OptionInfo option = command.Options[index];
+            string optionDocumentation = OptionDocumentationFieldName(suffix, index);
+            EmitDocumentationField(builder, optionDocumentation, option.Documentation, isInternal: false);
             _ = builder.Append("    private static readonly global::Mauve.Cli.Definitions.OptionDefinition ")
                 .Append(OptionInfo.FieldName(suffix, index)).Append(" = ")
-                .Append(GenerateOption(option)).AppendLine(";");
+                .Append(GenerateOption(option, optionDocumentation)).AppendLine(";");
         }
 
         for (int index = 0; index < command.Arguments.Count; index++)
         {
             ArgumentInfo argument = command.Arguments[index];
+            string argumentDocumentation = ArgumentDocumentationFieldName(suffix, index);
+            EmitDocumentationField(builder, argumentDocumentation, argument.Documentation, isInternal: false);
             _ = builder.Append("    private static readonly global::Mauve.Cli.Definitions.PositionalDefinition ")
                 .Append(ArgumentInfo.FieldName(suffix, index)).Append(" = ")
-                .Append(GenerateArgument(argument)).AppendLine(";");
+                .Append(GenerateArgument(argument, argumentDocumentation)).AppendLine(";");
         }
 
         string buildName = string.Concat("__MauveBuildCommand_", suffix);
@@ -1555,8 +1579,10 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         _ = builder.Append("        global::Mauve.Cli.Definitions.CommandBuilder command = new(")
             .Append(Literal(command.Name)).AppendLine(")");
         _ = builder.AppendLine("        {");
-        _ = builder.Append("            Description = ").Append(Literal(command.Description)).AppendLine(",");
-        _ = builder.Append("            LongDescription = ").Append(Literal(command.LongDescription)).AppendLine(",");
+        _ = builder.Append("            Description = ").Append(GenerateDisplayExpression(command.Attribute, "Description", documentationField, "Summary")).AppendLine(",");
+        _ = builder.Append("            LongDescription = ").Append(GenerateDisplayExpression(command.Attribute, "LongDescription", documentationField, "Remarks")).AppendLine(",");
+        _ = builder.Append("            Documentation = ").Append(documentationField).AppendLine(",");
+        _ = builder.Append("            HandlerDocumentation = ").Append(command.HandlerDocumentation).AppendLine(",");
         _ = builder.Append("            IsHidden = ").Append(command.IsHidden ? "true" : "false").AppendLine();
         _ = builder.AppendLine("        };");
         foreach (string alias in command.Aliases)
@@ -1998,18 +2024,23 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         _ = builder.Append(AccessibilityText(pack.Symbol.DeclaredAccessibility))
             .Append(" partial class ").Append(typeName).AppendLine();
         _ = builder.AppendLine("{");
+        string documentationField = DocumentationFieldName(suffix);
+        EmitDocumentationField(builder, documentationField, pack.Documentation, isInternal: true);
         for (int index = 0; index < pack.Options.Count; index++)
         {
             OptionInfo option = pack.Options[index];
+            string optionDocumentation = OptionDocumentationFieldName(suffix, index);
+            EmitDocumentationField(builder, optionDocumentation, option.Documentation, isInternal: false);
             _ = builder.Append("    internal static readonly global::Mauve.Cli.Definitions.OptionDefinition ")
                 .Append(OptionInfo.FieldName(suffix, index)).Append(" = ")
-                .Append(GenerateOption(option)).AppendLine(";");
+                .Append(GenerateOption(option, optionDocumentation)).AppendLine(";");
         }
 
         string buildName = string.Concat("__MauveBuildPack_", suffix);
         _ = builder.Append("    internal static global::Mauve.Cli.Definitions.OptionPackBuilder ").Append(buildName).AppendLine("()");
         _ = builder.AppendLine("    {");
-        _ = builder.AppendLine("        global::Mauve.Cli.Definitions.OptionPackBuilder pack = new();");
+        _ = builder.Append("        global::Mauve.Cli.Definitions.OptionPackBuilder pack = new() { Documentation = ")
+            .Append(documentationField).AppendLine(" };");
         foreach (PackInclusionInfo inclusion in pack.Inclusions)
         {
             EmitPackInclusion(builder, "pack", inclusion);
@@ -2041,15 +2072,46 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         return builder.ToString();
     }
 
+    private static string DocumentationFieldName(string suffix) => string.Concat("__mauveDocumentation_", suffix);
+
+    private static string OptionDocumentationFieldName(string suffix, int index)
+        => string.Concat(DocumentationFieldName(suffix), "_option_", index.ToString(CultureInfo.InvariantCulture));
+
+    private static string ArgumentDocumentationFieldName(string suffix, int index)
+        => string.Concat(DocumentationFieldName(suffix), "_argument_", index.ToString(CultureInfo.InvariantCulture));
+
+    private static void EmitDocumentationField(StringBuilder builder, string name, string expression, bool isInternal)
+    {
+        _ = builder.Append(isInternal ? "    internal" : "    private")
+            .Append(" static readonly global::Mauve.Cli.Documentation.CliDocumentation? ")
+            .Append(name).Append(" = ").Append(expression).AppendLine(";");
+    }
+
+    private static string GenerateDisplayExpression(
+        AttributeData attribute, string propertyName, string documentationField, string section, string? fallback = null)
+    {
+        if (HasNamedArgument(attribute, propertyName))
+        {
+            return Literal(GetNamedString(attribute, propertyName));
+        }
+
+        string expression = string.Concat(documentationField,
+            "?.GetText(global::Mauve.Cli.Documentation.DocumentationNodeKind.", section, ")");
+        return fallback is null ? expression : string.Concat(expression, " ?? ", documentationField,
+            "?.GetText(global::Mauve.Cli.Documentation.DocumentationNodeKind.", fallback, ")");
+    }
+
     private static void EmitPackInclusion(StringBuilder builder, string receiver, PackInclusionInfo inclusion)
     {
         string methodName = string.Concat("__MauveBuildPack_", GetStableSuffix(inclusion.Pack.Symbol));
+        string packType = inclusion.Pack.Symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        string documentationField = string.Concat(packType, ".", DocumentationFieldName(GetStableSuffix(inclusion.Pack.Symbol)));
         _ = builder.Append("        _ = ").Append(receiver).Append(".AddPack(")
             .Append(Literal(inclusion.Key)).Append(", ")
-            .Append(inclusion.Pack.Symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
+            .Append(packType)
             .Append('.').Append(methodName).Append("(), ")
-            .Append(Literal(inclusion.Title)).Append(", ")
-            .Append(Literal(inclusion.Description)).AppendLine(");");
+            .Append(GenerateDisplayExpression(inclusion.Pack.Attribute, "Title", documentationField, "Summary")).Append(", ")
+            .Append(GenerateDisplayExpression(inclusion.Pack.Attribute, "Description", documentationField, "Remarks")).AppendLine(");");
     }
 
     private static void EmitPackConstructorArguments(
@@ -2073,16 +2135,17 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         }
     }
 
-    private static string GenerateOption(OptionInfo option)
-        => GenerateOption(option.Attribute, GetValueType(option.Property.Type), option.Property.Name, option.Description,
+    private static string GenerateOption(OptionInfo option, string documentationField)
+        => string.Concat(GenerateOption(option.Attribute, GetValueType(option.Property.Type), option.Property.Name,
+            GenerateDisplayExpression(option.Attribute, "Description", documentationField, "Summary", "Value"),
             GeneratePropertyConverter(option.Property), IsRequiredOption(option.Attribute, option.Property), option.Default,
-            GenerateValidators(option.Property));
+            GenerateValidators(option.Property)), " { Documentation = ", documentationField, " }");
 
     private static string GenerateOption(
         AttributeData attribute,
         ITypeSymbol valueType,
         string? inferredMemberName = null,
-        string? description = null,
+        string descriptionExpression = "null",
         string converter = "",
         bool isRequired = false,
         DefaultInfo? defaultInfo = null,
@@ -2132,7 +2195,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             ", isRequired: ",
             isRequired ? "true" : "false",
             ", description: ",
-            Literal(description ?? GetNamedString(attribute, "Description")),
+            descriptionExpression,
             ", valueLabel: ",
             Literal(GetNamedString(attribute, "ValueLabel")),
             ", isHidden: ",
@@ -2154,7 +2217,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             ")");
     }
 
-    private static string GenerateArgument(ArgumentInfo argument)
+    private static string GenerateArgument(ArgumentInfo argument, string documentationField)
     {
         string name = GetConstructorString(argument.Attribute, 0)
             ?? DeriveMemberName(argument.Property.Name);
@@ -2178,7 +2241,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             ", allowsNull: ",
             GetNamedBoolean(argument.Attribute, "AllowsNull") || IsNullable(GetScalarType(valueType)) ? "true" : "false",
             ", description: ",
-            Literal(argument.Description),
+            GenerateDisplayExpression(argument.Attribute, "Description", documentationField, "Summary", "Value"),
             ", isHidden: ",
             GetNamedBoolean(argument.Attribute, "IsHidden") ? "true" : "false",
             ", isSensitive: ",
@@ -2186,7 +2249,9 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             GenerateDefault(argument.Default),
             GenerateValidators(argument.Property),
             GeneratePropertyConverter(argument.Property),
-            ")");
+            ") { Documentation = ",
+            documentationField,
+            " }");
     }
 
     private static bool IsValidationAttribute(AttributeData attribute) =>
@@ -3201,20 +3266,19 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
     private static string? GetNamedString(AttributeData attribute, string name) => attribute.NamedArguments.FirstOrDefault(argument => argument.Key == name).Value.Value as string;
 
-    private static string? GetDisplayString(AttributeData attribute, string name, string? fallback)
-        => HasNamedArgument(attribute, name) ? GetNamedString(attribute, name) : fallback;
-
     private static CliXmlDocumentation ReadDocumentation(
         SourceProductionContext context,
         ISymbol symbol,
         AttributeData attribute,
+        Compilation compilation,
+        CliIncludeFiles includeFiles,
         bool readExamples)
     {
-        CliXmlDocumentation documentation = CliXmlDocumentation.Read(symbol, readExamples, context.CancellationToken);
+        CliXmlDocumentation documentation = CliXmlDocumentation.Read(symbol, compilation, includeFiles, readExamples, context.CancellationToken);
         if (!documentation.IsValid)
         {
             Report(context, _invalidMember, GetLocation(attribute, symbol),
-                "CLI documentation must be valid XML and shell examples must contain a non-empty, single-line code element.");
+                "CLI documentation must be valid XML, include files must be enrolled and project-local, inherited references must resolve, and shell examples must contain a non-empty, single-line code element.");
         }
 
         return documentation;
@@ -3366,8 +3430,6 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         AttributeData attribute,
         string name,
         bool isRoot,
-        string? description,
-        string? longDescription,
         bool isHidden,
         string[] aliases)
     {
@@ -3379,9 +3441,9 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
         public bool IsRoot { get; } = isRoot;
 
-        public string? Description { get; } = description;
+        public string Documentation { get; set; } = "null";
 
-        public string? LongDescription { get; } = longDescription;
+        public string HandlerDocumentation { get; set; } = "null";
 
         public bool IsHidden { get; } = isHidden;
 
@@ -3474,7 +3536,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         public SourceOrder SourceOrder { get; } = sourceOrder;
     }
 
-    private sealed class PackInfo(INamedTypeSymbol symbol, AttributeData attribute, string? title, string? description)
+    private sealed class PackInfo(INamedTypeSymbol symbol, AttributeData attribute)
     {
         public INamedTypeSymbol Symbol { get; } = symbol;
 
@@ -3482,9 +3544,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
         public string Name => Symbol.Name;
 
-        public string? Title { get; } = title;
-
-        public string? Description { get; } = description;
+        public string Documentation { get; set; } = "null";
 
         public List<OptionInfo> Options { get; } = [];
 
@@ -3501,10 +3561,6 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
         public string Key => GetPackKey(Pack.Symbol);
 
-        public string? Title => Pack.Title;
-
-        public string? Description => Pack.Description;
-
         public IParameterSymbol Parameter { get; } = parameter;
     }
 
@@ -3512,7 +3568,6 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         IPropertySymbol property,
         AttributeData attribute,
         SourceOrder sourceOrder,
-        string? description = null,
         DefaultInfo? defaultInfo = null)
     {
         public IPropertySymbol Property { get; } = property;
@@ -3521,7 +3576,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
         public SourceOrder SourceOrder { get; } = sourceOrder;
 
-        public string? Description { get; } = description ?? GetNamedString(attribute, "Description");
+        public string Documentation { get; set; } = "null";
 
         public DefaultInfo? Default { get; } = defaultInfo;
 
@@ -3532,7 +3587,6 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         IPropertySymbol property,
         AttributeData attribute,
         SourceOrder sourceOrder,
-        string? description,
         DefaultInfo? defaultInfo)
     {
         public IPropertySymbol Property { get; } = property;
@@ -3541,7 +3595,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
         public SourceOrder SourceOrder { get; } = sourceOrder;
 
-        public string? Description { get; } = description;
+        public string Documentation { get; set; } = "null";
         public DefaultInfo? Default { get; } = defaultInfo;
         public static string FieldName(string suffix, int index) => string.Concat("__mauveArgument_", suffix, "_", index.ToString(CultureInfo.InvariantCulture));
     }

@@ -31,8 +31,8 @@ Honor hidden metadata and display declared default information only when safe an
 
 ### FEAT-08-003 - Grouping and customization
 Support application-supplied output customization and pack group metadata without changing parse semantics.
-**Acceptance:** Two pack groups render separately in stable order with their title followed by `options`; standard help options form their own section, and directives are last. A custom output sink receives the same model-derived information.
-**Security:** No terminal control sequences from untrusted metadata may be emitted unsafely by default.
+**Acceptance:** Two pack groups render separately in stable order with their title followed by `options`; standard help options form their own section, and directives are last. Custom renderers receive the sanitized structured documentation as well as existing display strings.
+**Security:** No terminal control sequences from untrusted metadata may be emitted unsafely by default. Structured projections suppress sensitive entries and unsafe links.
 
 ### FEAT-08-004 - Help precedence
 Specify whether help bypasses requiredness and validation and how it interacts with malformed or unknown input.

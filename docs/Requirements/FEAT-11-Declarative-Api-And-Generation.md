@@ -48,9 +48,9 @@ Generated roots expose a common static model-factory contract; roots whose reach
 **Security:** Capability classification is deterministic over the validated generated command tree and never relies on runtime reflection, async detection, or fallback dispatch.
 
 ### FEAT-11-006 - XML documentation metadata
-Infer omitted display metadata and shell invocation examples from command, option, positional and OptionPack XML documentation at build time.
-**Acceptance:** Command summary/remarks become Description/LongDescription; option and positional summaries become Description; pack summary/remarks become Title/Description. Explicit attribute values, including empty strings and null, win. Ordered shell code examples compile into the same metadata as explicit builders; non-shell examples remain documentation-only. XML-only edits update generated output.
-**Security:** Read documentation without expanding external includes or resolving XML entities; do not execute example text or discover documentation at runtime. Invalid shell examples produce MCLI002 and suppress root registration.
+Infer omitted display metadata and shell invocation examples from command, option, positional and OptionPack XML documentation at build time, and expose structured documentation to custom help renderers.
+**Acceptance:** Command summary/remarks become Description/LongDescription; option and positional summaries, or value text when summary is absent, become Description; pack summary/remarks become Title/Description. Explicit attribute values, including empty strings and null, win. Ordered shell code examples compile into the same metadata as explicit builders; non-shell examples remain documentation-only. XML and enrolled include edits update generated output.
+**Security:** Expand only enrolled, project-local includes verified without following descendant symlinks, and never resolve XML entities. Bound include and inheritance expansion, reject unresolved references and cycles, and do not execute example text or discover documentation at runtime. Invalid documentation and shell examples produce MCLI002 and suppress root registration.
 
 ### FEAT-11-007 - Requiredness and initializer metadata
 Infer option requiredness and positional minimum cardinality from the C# `required` modifier and `System.ComponentModel.DataAnnotations.RequiredAttribute`, and infer typed absent defaults and help display from supported constant property initializers. Explicit `CliOption.IsRequired` and `CliArgument.MinimumValues` take precedence. Directive values retain their separate declaration semantics.
@@ -83,13 +83,17 @@ identifies an input by zero-based parameter index. Generated callbacks skip a
 method when a bound optional value is unavailable.
 
 XML documentation is optional. Command `<summary>` and `<remarks>` supply
-short and long descriptions; property `<summary>` supplies an option or
-positional description; pack `<summary>` supplies its short title and
+short and long descriptions; property `<summary>`, or `<value>` when summary
+is absent, supplies an option or positional description; pack `<summary>` supplies its short title and
 `<remarks>` its longer description. A named attribute argument is authoritative,
 including explicit empty or null values. A missing XML element remains null.
 Whitespace introduced by source formatting is normalized; inline code and
-references remain plain text and `<para>` preserves paragraph breaks.
-External `<include>` and `<inheritdoc>` expansion is not supported.
+references remain plain text, `<para>` and `<br/>` preserve breaks, and
+XML lists become plain-text entries.
+Project-local enrolled `<include>` files and explicit and implicit
+`<inheritdoc>` references are resolved at build time with bounded expansion;
+local documentation takes precedence. Invalid or unresolvable reuse fails
+with MCLI002.
 
 Command examples use `<example><code>add --text AAA</code></example>`, with
 one nonempty invocation line per code element. Omitted `language` defaults to

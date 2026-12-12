@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Mauve.Cli.Conversion;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Validation;
 
 namespace Mauve.Cli.Definitions;
@@ -91,6 +92,9 @@ public sealed class PositionalDefinition
 
     /// <summary>Gets the display description.</summary>
     public string? Description { get; }
+
+    /// <summary>Gets the structured documentation for this argument.</summary>
+    public CliDocumentation? Documentation { get; init; }
 
     /// <summary>Gets whether ordinary help and completion hide this argument.</summary>
     public bool IsHidden { get; }

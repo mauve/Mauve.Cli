@@ -18,6 +18,8 @@
   <files>
     <file src="bin/$configuration$/netstandard2.0/Mauve.Cli.Generators.dll" target="analyzers/dotnet/cs" />
     <file src="bin/$configuration$/netstandard2.0/Mauve.Cli.Generators.pdb" target="analyzers/dotnet/cs" />
+    <file src="build/Mauve.Cli.Generators.props" target="buildTransitive" />
+    <file src="build/Mauve.Cli.Generators.targets" target="buildTransitive" />
     <file src="../../README.md" target="/" />
     <file src="../../LICENSE" target="LICENSE" />
   </files>

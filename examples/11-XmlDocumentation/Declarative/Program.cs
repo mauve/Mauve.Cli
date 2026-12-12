@@ -17,14 +17,32 @@ internal sealed partial class TodoCommand(OutputPack output)
 }
 
 /// <summary>Work with todo items.</summary>
+internal interface IItemDocumentation
+{
+}
+
+/// <inheritdoc cref="IItemDocumentation"/>
+/// <include file="docs.xml" path="/doc/member[@name='item']/*"/>
 [CliCommand]
 [CliChild<AddCommand>]
-internal sealed partial class ItemCommand
+internal sealed partial class ItemCommand : IItemDocumentation
 {
 }
 
 /// <summary>Add a todo item.</summary>
-/// <remarks>Attribute metadata overrides XML text when both are present.</remarks>
+/// <remarks>
+/// Attribute metadata overrides XML text when both are present.
+/// <para>Use <c>--dry-run</c> to preview.<br/>Consult the <a href="https://example.com/todo">guide</a>.</para>
+/// <list type="bullet">
+/// <item><term>work</term><description>Work tasks.</description></item>
+/// <item><term>home</term><description>Personal tasks.</description></item>
+/// </list>
+/// <code language="csharp">
+/// var item = "Buy milk";
+/// Console.WriteLine(item);
+/// </code>
+/// </remarks>
+/// <seealso href="https://example.com/todo"/>
 /// <example><code>add --text AAA</code></example>
 /// <example><code language="shell">$0 add --text "Buy milk" work</code></example>
 /// <example><code language="csharp">
@@ -41,10 +59,12 @@ internal sealed partial class AddCommand
     [CliOption(Description = "Attribute description wins.")]
     public bool DryRun { get; init; }
 
-    /// <summary>An optional category for the item.</summary>
+    /// <value>An optional category for the item.</value>
     [CliArgument(MinimumValues = 0)]
     public string? Category { get; init; }
 
+    /// <summary>Writes the selected item.</summary>
+    /// <returns>A successful exit code.</returns>
     [CliHandler]
     internal int Run()
     {

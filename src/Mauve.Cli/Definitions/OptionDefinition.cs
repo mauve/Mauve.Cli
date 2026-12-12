@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Mauve.Cli.Conversion;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Validation;
 
 namespace Mauve.Cli.Definitions;
@@ -206,6 +207,9 @@ public sealed class OptionDefinition
 
     /// <summary>Gets the display description.</summary>
     public string? Description { get; }
+
+    /// <summary>Gets the structured documentation for this option.</summary>
+    public CliDocumentation? Documentation { get; init; }
 
     /// <summary>Gets the display label for a value.</summary>
     public string? ValueLabel { get; }

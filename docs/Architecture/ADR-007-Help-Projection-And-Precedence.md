@@ -32,7 +32,8 @@ irrelevant to displaying the selected command's usage.
 - Remove controls, Unicode line/paragraph separators and bidi controls from
   display metadata before exposing it. Keep titles and labels single-line;
   normalize description CRLF/CR to LF and preserve LF as plain paragraph
-  breaks.
+  breaks. Structured-documentation projection and code/list rendering are
+  extended by [ADR-020](ADR-020-Xml-Documentation-Inheritance.md).
 - Exclude hidden options and positionals. Show a default only when explicit
   display text and an active default policy are present, the definition is
   not required, and it is not sensitive. Never evaluate a factory.

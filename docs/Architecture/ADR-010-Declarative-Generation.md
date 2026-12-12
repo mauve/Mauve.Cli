@@ -16,7 +16,9 @@ and generator diagnostics had not previously been selected.
   command summary/remarks become short/long descriptions, property summaries
   become descriptions, and pack summary/remarks become title/description.
   Explicit attribute arguments, including null and empty strings, win.
-  Do not expand external includes or inherited documentation.
+  Do not expand external includes. The earlier prohibition on inherited
+  documentation is superseded by
+  [ADR-020](ADR-020-Xml-Documentation-Inheritance.md).
 - Extract one-line shell `<example><code>` entries in XML order. The optional
   `language` attribute defaults to shell; other languages remain ordinary
   documentation and do not become help invocations. Emit ordinary builder

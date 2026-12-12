@@ -8,6 +8,42 @@ and the installed [policy](../governance.md).
 
 ## Current baseline
 
+The XML documentation changes passed `bash scripts/verify.sh`: 541 solution
+test executions (72 generator, 232 runtime on .NET 11, 230 runtime on .NET 10,
+and 7 managed AOT tests), formatting, Governance, package/consumer checks and
+Linux x64 trimmed/NativeAOT execution. The solution run did not capture TRX.
+Managed and native AOT acceptance each
+passed seven tests; evidence is under
+`artifacts/aot-verification/linux-x64/20261212T152143Z/`.
+An earlier full-gate attempt stopped at an IDE0002 formatting diagnostic;
+the simplified name and subsequent full rerun passed.
+
+A separate Linux x64 package-consumer smoke check exercised enrolled includes,
+unchanged and older modified inputs, missing and removed enrollment, file and
+directory symlinks, snapshot tampering, and missing-snapshot recovery. It is
+not product MSTest evidence. Windows and macOS include handling, their native
+containment implementations and Windows snapshot ACLs remain unverified.
+The compiler's separate XML documentation emission is outside the generator's
+tracked-include boundary.
+
+An earlier state of the in-progress XML documentation changes passed
+`bash scripts/verify.sh`:
+535 solution test executions across the target frameworks, formatting,
+Governance and package checks, and Linux x64 trimmed/NativeAOT execution.
+The managed and native AOT acceptance runs each passed seven tests, including
+generated and explicit structured help; evidence is under
+`artifacts/aot-verification/linux-x64/20261212T145232Z/`. That earlier gate
+predated tracked include support.
+
+After an empty nested-list fix, 68 generator tests and 462 runtime test
+executions passed, as did formatting and Governance validation. NativeAOT
+acceptance was rerun with seven passing tests under
+`artifacts/aot-verification/structured-fix.zBVx7krM/`. The first standalone
+publish attempt failed with NETSDK1207 because it tried to AOT-compile the
+netstandard generator project; rerunning with `BuildProjectReferences=false`,
+as in the repository's AOT script, succeeded. The full gate was not rerun
+after the fix.
+
 FEAT-11-009 adds metadata-bearing declarative value bindings. The full
 `bash scripts/verify.sh` gate passed with 291 tests, formatting, Governance
 checks, fuzz-corpus replay and Linux x64 trimmed/NativeAOT execution. The
@@ -56,7 +92,7 @@ their exact names, requirement tags and observed outcomes appear in the TRX
 and imported evidence.
 
 The XML tests use a tracking resolver to verify that the generator does not
-expand includes and rejects a DTD/entity declaration without resolving it.
+open untracked includes and rejects a DTD/entity declaration without resolving it.
 This tests the generator entry point, not direct injection into its internal
 XML reader. There is no current real-shell integration check. The former
 check's synthetic quoting cases were not production candidate generation.
@@ -330,6 +366,8 @@ is claimed.
 | FEAT-08-005 | portable automated | `HelpDocumentTests.Create_ExpandsCanonicalExamplesWithoutReplacingDeclaredCommandNames`; `HelpDocumentTests.Create_SnapshotsExamplesAndRejectsInvalidExampleInputs`; `CliInvokerTests.Run_PassesExecutableExamplesToDefaultHelpRenderer`; `CliInvokerTests.RunAsync_PassesExecutableExamplesToCustomHelpRenderer` | Mauve.Cli maintainers | .NET 11 | All four methods passed in the 102-test runtime suite and final 132-test Release MTP run; metadata-bearing TRX imported under `artifacts/test-results/xml-documentation-20261122-final/`. The subsequent full repository gate passed after the Hello CA1822 configuration change. |
 | FEAT-08-005 | portable automated | `HelpDocumentTests.Create_AbbreviatesLongExecutableOnlyInExampleSubstitutions` | Mauve.Cli maintainers | .NET 11; no privileged environment | Passed in the 149-test Release product MTP run for the help presentation changes. |
 | FEAT-11-006 | portable automated | `CliModelGeneratorTests.Generate_InfersXmlMetadataAndShellExamplesWithExplicitModelParity`; `CliModelGeneratorTests.Generate_PreservesExplicitXmlMetadataOverridesIncludingEmptyAndNull`; `CliModelGeneratorTests.Generate_RejectsInvalidShellExamplesButIgnoresOtherLanguages`; `CliModelGeneratorTests.Generate_UpdatesXmlOnlyEditsWithStableUnchangedOutput` | Mauve.Cli maintainers | .NET 11; Roslyn generator test project | All four methods passed in the 28-test generator suite and final 132-test Release MTP run, including malformed XML diagnostics; metadata-bearing TRX imported under `artifacts/test-results/xml-documentation-20261122-final/`. The subsequent full repository gate passed after the Hello CA1822 configuration change. |
+| FEAT-11-006 | portable automated | `CliModelGeneratorTests.Generate_UsesXmlValueForPropertiesOnlyWhenSummaryAndAttributeAreAbsent`; `CliModelGeneratorTests.Generate_ExtractsXmlLineBreaksAndLinkText`; `CliModelGeneratorTests.Generate_ExtractsXmlListsAsSeparateItems` | Mauve.Cli maintainers | .NET 11; Roslyn generator test project | Passed in the 58-test Release generator run. No metadata-bearing TRX was captured for that run. |
+| FEAT-11-006 | portable automated | `CliModelGeneratorTests.Generate_ResolvesInheritedDocumentationAndPreservesLocalSections`; `CliModelGeneratorTests.Generate_ResolvesExplicitInheritedDocumentationWithPath`; `CliModelGeneratorTests.Generate_RejectsUnresolvedOrCyclicInheritedDocumentation` | Mauve.Cli maintainers | .NET 11; Roslyn generator test project | Passed in the 61-test Release generator run. No metadata-bearing TRX was captured for that run. |
 | FEAT-11-007 | portable automated | `CliModelGeneratorTests.Generate_InfersRequiredAndConstantDefaultsForCommandsAndPacks`; `CliModelGeneratorTests.Generate_RequiresPositionalWithRequiredModifier`; `CliModelGeneratorTests.Generate_UsesTypedInvariantConstantDisplaysAndNullableDefaults`; `CliModelGeneratorTests.Generate_RejectsUnsupportedInitializersAndUnsafeRequiredMembers`; `CliModelGeneratorTests.Generate_UpdatesInitializerAndRequiredAttributeEdits` | Mauve.Cli maintainers | .NET 11; Roslyn generator test project | All five methods passed in the 42-test Release generator MTP run; metadata-bearing TRX and imported evidence are under `artifacts/test-results/declarative-inference-20261123-final/`. |
 | FEAT-16-001 | portable automated | `CliInvokerTests.InvokeAsync_UsesOptionBindingOverridesAndSkipsEnvironmentForHelpOrInvalidOrExplicitOptions`; `CliInvokerTests.InvokeAsync_UsesOptionEligibilityDefaultAndRejectsEnvironmentNameCollisions`; `HelpDocumentTests.Run_HelpPrintsEnvironmentNamesInlineOnlyWhenEnabled` | Mauve.Cli maintainers | .NET 11; injected environment lookup | All three methods passed in the 133-test Release runtime MTP run; they cover explicit/generated names, eligibility and collisions, inline help names only when host processing is enabled, host prefixes, help/structurally invalid argv bypass and no environment lookup during help. |
 | FEAT-16-002 | portable automated | `CliInvokerTests.InvokeAsync_BindsEnvironmentValuesBetweenDefaultsAndArgv` | Mauve.Cli maintainers | .NET 11; injected environment lookup | Passed in the 132-test Release runtime MTP run; covers declared default, environment and argv precedence, required environment input, distinct provenance, no argv coordinates, and skipped lookup for explicit argv. |
