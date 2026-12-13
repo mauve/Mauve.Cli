@@ -28,6 +28,8 @@ fi
 grep -q '^# Public API summary' "$site/llms-full.txt" || fail "llms-full.txt has no API summary"
 grep -q '^## Class CliInvoker' "$site/llms-full.txt" || fail "llms-full.txt API summary lacks CliInvoker"
 grep -q '^## examples/01-Hello/Declarative/Program.cs' "$site/llms-full.txt" || fail "llms-full.txt lacks example sources"
+grep -q 'href="https://github.com/mauve/Mauve.Cli/tree/[^"]*/examples/01-Hello"' "$site/examples/01-Hello/README.html" \
+    || fail "example page lacks a link to its source folder"
 
 pages="$out/pages-test"
 rm -rf "$pages"

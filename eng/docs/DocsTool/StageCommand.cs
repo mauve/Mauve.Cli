@@ -72,7 +72,13 @@ internal sealed partial class StageCommand
         foreach (string document in documents)
         {
             string text = File.ReadAllText(Path.Combine(Source.FullName, document));
-            Write(staged[document], rewriter.Rewrite(text, document, absoluteBase: null));
+            string page = rewriter.Rewrite(text, document, absoluteBase: null);
+            if (document.StartsWith("examples/", StringComparison.Ordinal))
+            {
+                page = InsertSourceLink(page, document[..^"/README.md".Length]);
+            }
+
+            Write(staged[document], page);
         }
 
         Write("toc.yml", CreateRootToc(documents));
@@ -85,6 +91,24 @@ internal sealed partial class StageCommand
         Write("llms-full.txt", CreateLlmsFull(llms, documents, rewriter, versionBase, apiMetadata));
         Console.WriteLine($"Staged {documents.Count} documents for version {Version} in {Out.FullName}.");
         return 0;
+    }
+
+    /// <summary>Adds a link to the example's source folder below the page's first heading.</summary>
+    private string InsertSourceLink(string page, string directory)
+    {
+        string link = $"> Source code: [{directory}]({Repository}/tree/{GitRef}/{directory})";
+        List<string> lines = [.. page.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n')];
+        int heading = lines.FindIndex(static line => line.StartsWith("# ", StringComparison.Ordinal));
+        if (heading < 0)
+        {
+            lines.InsertRange(0, [link, string.Empty]);
+        }
+        else
+        {
+            lines.InsertRange(heading + 1, [string.Empty, link]);
+        }
+
+        return string.Join('\n', lines);
     }
 
     private IEnumerable<string> FindExampleReadmes()
