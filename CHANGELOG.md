@@ -31,11 +31,18 @@ versions follow [Semantic Versioning](https://semver.org/).
   unverified.
 - An [XML documentation guide](docs/xml-documentation.md) and expanded
   declarative and manual examples.
+- A versioned documentation site at <https://mauve.github.io/Mauve.Cli/> with
+  guides, examples and API reference for each release, `latest` and a `main`
+  preview.
+- `llms.txt` and `llms-full.txt` for AI coding agents, published with the site
+  and linked from the README. Both packages contain `llms.txt` with links for
+  their exact version.
 
 ### Changed
 
 - Render structured summaries and remarks with nested list and code layout;
   preserve existing description APIs and explicit metadata overrides.
+- The package project URL now points to the documentation site.
 
 ## [1.1.0] - 2026-12-05
 

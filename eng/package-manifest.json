@@ -8,7 +8,7 @@
       "licenseExpression": "MIT",
       "requireRepositoryCommit": true,
       "repositoryUrl": "https://github.com/mauve/Mauve.Cli",
-      "requiredFiles": ["lib/net11.0/Mauve.Cli.dll"],
+      "requiredFiles": ["lib/net11.0/Mauve.Cli.dll", "llms.txt"],
       "dependencies": [
         { "id": "Microsoft.Extensions.DependencyInjection.Abstractions", "version": "10.0.0" }
       ]
@@ -20,7 +20,7 @@
       "licenseExpression": "MIT",
       "requireRepositoryCommit": true,
       "repositoryUrl": "https://github.com/mauve/Mauve.Cli",
-      "requiredFiles": ["analyzers/dotnet/cs/Mauve.Cli.Generators.dll"],
+      "requiredFiles": ["analyzers/dotnet/cs/Mauve.Cli.Generators.dll", "llms.txt"],
       "forbiddenFiles": ["lib/**", "ref/**"],
       "dependencies": [{ "id": "Mauve.Cli", "version": "[$VERSION]" }]
     }

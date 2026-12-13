@@ -126,3 +126,33 @@ unlisting prevents exact-version restore or permits reusing a version.
 
 References: [NuGet staged publishing](https://devblogs.microsoft.com/dotnet/nuget-staged-publishing/)
 and [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing).
+
+## Publish documentation
+
+`.github/workflows/docs.yml` publishes the versioned site at
+<https://mauve.github.io/Mauve.Cli/> from the `gh-pages` branch:
+
+- publishing a GitHub Release publishes `/<version>/`, for example `/1.2.0/`;
+- a push to `main` publishes the `/main/` preview;
+- a manual run with a release tag, for example `v1.1.0`, publishes that tag.
+
+The site root and `/latest/` are static copies of the newest stable published
+version (the newest prerelease if no stable version exists), so unversioned
+URLs such as `/llms.txt` or `/api/...` serve the latest release without
+redirects. Their pages declare the exact-version page as canonical.
+Prereleases get their own folder but never become `latest`. Publishing an
+older patch does not change `latest`.
+
+One-time setup:
+
+1. Set the repository variable `DOCS_HOSTED_ENABLED` to `true`.
+2. Run the workflow manually for `v1.0.0` and then `v1.1.0` to create the
+   `gh-pages` branch and backfill existing releases. Tags without their own
+   `llms.txt` use the current one from the workflow's branch.
+3. In **Settings → Pages**, deploy from the `gh-pages` branch root.
+
+A newer `main` preview run supersedes an older one. Release and tag publishes
+each run independently; if two runs push at the same time, the rejected run
+rebuilds the tree on top of the other run's result and retries. After
+publishing a release, confirm that
+`https://mauve.github.io/Mauve.Cli/<version>/llms.txt` exists.

@@ -5,6 +5,19 @@ Describe commands with C# attributes and use the source generator, or build
 the command model directly in C#. Both approaches use the same parser and
 runtime.
 
+📖 **Documentation:** <https://mauve.github.io/Mauve.Cli/> — guides, examples
+and API reference for the latest release and every published version.
+
+> [!IMPORTANT]
+> **AI coding agents:** before writing or reviewing code that uses Mauve.Cli,
+> read [`llms.txt`](https://mauve.github.io/Mauve.Cli/latest/llms.txt). It lists
+> the rules for using the API as intended and links to the relevant guides.
+> [`llms-full.txt`](https://mauve.github.io/Mauve.Cli/latest/llms-full.txt)
+> contains the complete guides, example sources and a public API summary in a
+> single file. Replace `latest` with a version, such as `1.1.0`, to match the
+> package version you use. Each NuGet package also contains `llms.txt` for its
+> exact version.
+
 ## Try a command
 
 Run these examples from the repository root with the .NET 11 SDK:
@@ -65,6 +78,8 @@ if (result.Outcome == ParseOutcome.Validated
 
 ## Explore
 
+- [Documentation site](https://mauve.github.io/Mauve.Cli/) — the guides below
+  and the API reference, published for each release.
 - [Features](FEATURES.md) — a user-facing guide to what the library can do,
   with runnable commands and links to the matching examples.
 - [Examples](examples/README.md) — all example applications, each with

@@ -2,6 +2,9 @@
   <Folder Name="/fuzz/">
     <Project Path="fuzz/Mauve.Cli.Fuzzing/Mauve.Cli.Fuzzing.csproj" />
   </Folder>
+  <Folder Name="/eng/">
+    <Project Path="eng/docs/DocsTool/DocsTool.csproj" />
+  </Folder>
   <Folder Name="/examples/">
     <Project Path="examples/00-FileUtilities/Declarative/FileUtilities.Declarative.csproj" />
     <Project Path="examples/00-FileUtilities/Manual/FileUtilities.Manual.csproj" />

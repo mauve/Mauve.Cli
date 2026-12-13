@@ -68,3 +68,20 @@ or logical unit.
 
 Record user-visible changes under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
 The [release runbook](docs/RELEASING.md) describes packaging and publication.
+
+## Documentation site and llms.txt
+
+The documentation site is built with DocFX, pinned in
+`eng/docs/.config/dotnet-tools.json`, and the `eng/docs/DocsTool` project.
+Build it locally and check versioned publishing with:
+
+```sh
+bash scripts/verify-docs.sh
+```
+
+The site is written to `artifacts/docs/site`. `scripts/build-docs.sh` builds
+one version; see its header for options. Keep [llms.txt](llms.txt) in sync
+with intended API usage: it states the rules agents must follow and links to
+`https://mauve.github.io/Mauve.Cli/latest/`, which the build rewrites to the
+documented version. `llms-full.txt` is generated from the guides, example
+READMEs and sources, and the public API.
