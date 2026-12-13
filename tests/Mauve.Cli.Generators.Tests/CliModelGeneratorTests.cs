@@ -1927,7 +1927,7 @@ public sealed class CliModelGeneratorTests
                 .BuildServiceProvider();
         CommandModel model = (CommandModel)rootType.GetMethod("CreateModel")!.Invoke(null, [null, true])!;
         using StringWriter output = new();
-        CliHostOptions options = new(output, output, services: provider);
+        CliHostOptions options = new(services: provider, standardOutput: output, standardError: output);
 
         InvocationResult result = await new CliInvoker()
             .InvokeAsync(model, [], options, TestContext.CancellationToken)
@@ -1935,6 +1935,97 @@ public sealed class CliModelGeneratorTests
 
         Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
         Assert.AreEqual("Hello, Ada." + Environment.NewLine, output.ToString());
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    public async Task Generate_InjectsExplicitPackServiceSeparatelyFromIncludedOptionsPack()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+
+            namespace SamePackServiceFixture;
+
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root(Pack options, [FromService] Pack hostPack)
+            {
+                [CliHandler]
+                private int Run() => options.Value == "parsed" && hostPack.Value == "host" ? 1 : -1;
+            }
+
+            [CliOptionPack]
+            public partial class Pack
+            {
+                [CliOption]
+                public string Value { get; init; } = "default";
+            }
+            """;
+
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        Type rootType = fixture.GetType("SamePackServiceFixture.Root", throwOnError: true)!;
+        Type packType = fixture.GetType("SamePackServiceFixture.Pack", throwOnError: true)!;
+        object hostPack = Activator.CreateInstance(packType)!;
+        packType.GetProperty("Value")!.SetValue(hostPack, "host");
+        using ServiceProvider provider = new ServiceCollection()
+            .AddSingleton(packType, hostPack)
+            .BuildServiceProvider();
+        CommandModel model = (CommandModel)rootType.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        InvocationResult result = await new CliInvoker().InvokeAsync(
+            model, ["--value=parsed"], new CliHostOptions(services: provider), TestContext.CancellationToken)
+            .ConfigureAwait(false);
+
+        Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
+        Assert.AreEqual(1, result.ExitCode);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    public void Generate_RejectsRefLikeServiceParameters()
+    {
+        string[] declarations =
+        [
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root([FromService] System.Span<byte> value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeInferredConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root(System.Span<byte> value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeKeyedConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root([FromKeyedServices("buffer")] System.Span<byte> value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeHandlerFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root
+            {
+                [CliHandler]
+                private int Run([FromService] System.Span<byte> value) => value.Length;
+            }
+            """
+        ];
+
+        foreach (string declaration in declarations)
+        {
+            GeneratorResult generated = Generate(declaration);
+            Assert.IsTrue(generated.GeneratorDiagnostics.Any(static diagnostic => diagnostic.Id == "MCLI002"));
+            Diagnostic[] invalidTypeArguments = [.. generated.OutputCompilation.GetDiagnostics(TestContext.CancellationToken)
+                .Where(static diagnostic => diagnostic.Id == "CS0306")];
+            Assert.IsEmpty(invalidTypeArguments, string.Join(Environment.NewLine, invalidTypeArguments));
+        }
     }
 
     [TestMethod]

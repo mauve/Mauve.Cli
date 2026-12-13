@@ -577,7 +577,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 if (parameter.RefKind != RefKind.None
                     || parameter.IsOptional
                     || parameter.IsParams
-                    || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated)
+                    || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
+                    || parameter.Type is INamedTypeSymbol { IsRefLikeType: true })
                 {
                     Report(context, _invalidMember, parameter.Locations.FirstOrDefault() ?? Location.None,
                         "FromService constructor parameters must be non-nullable, non-optional services passed by value.");
@@ -598,6 +599,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                     || parameter.IsOptional
                     || parameter.IsParams
                     || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
+                    || parameter.Type is INamedTypeSymbol { IsRefLikeType: true }
                     || key is null)
                 {
                     Report(context, _invalidMember, parameter.Locations.FirstOrDefault() ?? Location.None,
@@ -618,7 +620,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                     && parameter.RefKind == RefKind.None
                     && !parameter.IsOptional
                     && !parameter.IsParams
-                    && parameter.Type.NullableAnnotation != NullableAnnotation.Annotated)
+                    && parameter.Type.NullableAnnotation != NullableAnnotation.Annotated
+                    && parameter.Type is not INamedTypeSymbol { IsRefLikeType: true })
                 {
                     commandInfo!.ConstructorParameters.Add(parameter);
                     if (parameter.Type is INamedTypeSymbol typedPack
@@ -1254,7 +1257,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             if (parameter.RefKind != RefKind.None
                 || parameter.IsOptional
                 || parameter.IsParams
-                || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated)
+                || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
+                || parameter.Type is INamedTypeSymbol { IsRefLikeType: true })
             {
                 supportedParameters = false;
                 break;
@@ -2283,7 +2287,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
             IParameterSymbol parameter = command.ConstructorParameters[index];
             PackInclusionInfo? pack = command.Packs.FirstOrDefault(candidate =>
-                SymbolEqualityComparer.Default.Equals(candidate.Parameter.Type, parameter.Type));
+                SymbolEqualityComparer.Default.Equals(candidate.Parameter, parameter));
             if (pack is not null)
             {
                 _ = builder.Append(pack.Pack.Symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))

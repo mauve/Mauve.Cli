@@ -57,16 +57,32 @@ public sealed class CommandInvocationContext
     public T? GetService<T>(string name)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        return string.Equals(name, "stdout", StringComparison.Ordinal)
-            && typeof(T).IsAssignableFrom(typeof(TextWriter))
-            ? (T)(object)StandardOutput
-            : string.Equals(name, "stderr", StringComparison.Ordinal)
-                && typeof(T).IsAssignableFrom(typeof(TextWriter))
-                ? (T)(object)StandardError
-                : Services is IKeyedServiceProvider keyed
-                    && keyed.GetKeyedService(typeof(T), name) is T namedService
-                    ? namedService
-                    : default;
+        return TryGetService(name, out T? service) ? service : default;
+    }
+
+    private bool TryGetService<T>(string name, out T? service)
+    {
+        if (string.Equals(name, "stdout", StringComparison.Ordinal) && StandardOutput is T standardOutput)
+        {
+            service = standardOutput;
+            return true;
+        }
+
+        if (string.Equals(name, "stderr", StringComparison.Ordinal) && StandardError is T standardError)
+        {
+            service = standardError;
+            return true;
+        }
+
+        if (Services is IKeyedServiceProvider keyed
+            && keyed.GetKeyedService(typeof(T), name) is T namedService)
+        {
+            service = namedService;
+            return true;
+        }
+
+        service = default;
+        return false;
     }
 
     /// <summary>Attempts to get a host service of the requested type.</summary>
@@ -104,8 +120,8 @@ public sealed class CommandInvocationContext
     public T GetRequiredService<T>(string name)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        return GetService<T>(name) is T service
-            ? service
+        return TryGetService(name, out T? service)
+            ? service!
             : throw new InvalidOperationException(
                 $"No invocation-local host service named '{name}' of type '{typeof(T).FullName}' is configured.");
     }

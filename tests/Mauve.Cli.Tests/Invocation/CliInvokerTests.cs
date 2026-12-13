@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 using Mauve.Cli.Conversion;
 using Mauve.Cli.Declarations;
 using Mauve.Cli.Definitions;
+using Mauve.Cli.Help;
 using Mauve.Cli.Invocation;
 using Mauve.Cli.Parsing;
 using Mauve.Cli.Validation;
@@ -22,6 +24,38 @@ namespace Mauve.Cli.Tests.Invocation;
 public sealed class CliInvokerTests
 {
     public required TestContext TestContext { get; set; }
+
+    [TestMethod]
+    [TestProperty(Metadata.Feature, "FEAT-09")]
+    [TestProperty(Metadata.Requirement, "FEAT-09-009")]
+    public void CliHostOptions_PreservesLegacyConstructorSignatures()
+    {
+        Type[] legacyParameters =
+        [
+            typeof(TextWriter),
+            typeof(TextWriter),
+            typeof(int),
+            typeof(Func<HelpDocument, int, string>),
+            typeof(int),
+            typeof(int),
+            typeof(int),
+            typeof(string),
+            typeof(Func<HelpTreeDocument, string>),
+            typeof(ConverterRegistry),
+            typeof(CultureInfo),
+            typeof(CliSyntaxOptions),
+            typeof(bool),
+            typeof(string),
+            typeof(Func<string, string?>),
+            typeof(char),
+            typeof(bool),
+            typeof(ExceptionMappingRegistry),
+            typeof(Func<CliExceptionRenderingContext, string>)
+        ];
+        Assert.IsNotNull(typeof(CliHostOptions).GetConstructor(legacyParameters));
+        Assert.IsNotNull(typeof(CliHostOptions).GetConstructor([typeof(bool), .. legacyParameters]));
+        _ = new CliHostOptions(null);
+    }
 
     [TestMethod]
     [TestProperty(Metadata.Feature, "FEAT-06")]
@@ -472,9 +506,9 @@ public sealed class CliInvokerTests
                 typeof(InvocationService),
                 new InvocationService("first")))
             .Build();
-        CliHostOptions second = new(secondOutput, secondError, services: new MapServiceProvider(
+        CliHostOptions second = new(services: new MapServiceProvider(
             typeof(InvocationService),
-            new InvocationService("second")));
+            new InvocationService("second")), standardOutput: secondOutput, standardError: secondError);
         using CancellationTokenSource firstCancellation = new();
 
         Task<InvocationResult> firstInvocation = new CliInvoker()
@@ -507,11 +541,11 @@ public sealed class CliInvokerTests
         using StringWriter output = new();
         using StringWriter errors = new();
         CliHostOptions options = new(
-            output,
-            errors,
             services: new MapServiceProvider(
                 typeof(InvocationService),
-                new InvocationService("generated")));
+                new InvocationService("generated")),
+            standardOutput: output,
+            standardError: errors);
 
         int exitCode = await CliInvoker.RunAsync<GeneratedInvocationHostServiceCommand>(
             [],
@@ -546,13 +580,18 @@ public sealed class CliInvokerTests
                 Assert.IsNull(context.GetService<InvocationService>("missing"));
                 Assert.ThrowsExactly<InvalidOperationException>(
                     () => context.GetRequiredService<InvocationService>("missing"));
+                Assert.AreEqual(0, context.GetService<int>("missing"));
+                Assert.ThrowsExactly<InvalidOperationException>(
+                    () => context.GetRequiredService<int>("missing"));
                 Assert.AreSame(output, context.GetRequiredService<TextWriter>("stdout"));
+                Assert.AreSame(output, context.GetRequiredService<StringWriter>("stdout"));
                 Assert.AreSame(error, context.GetRequiredService<TextWriter>("stderr"));
                 return 0;
             }));
 
         InvocationResult result = await new CliInvoker()
-            .InvokeAsync(model, [], new CliHostOptions(output, error, services: provider), TestContext.CancellationToken)
+            .InvokeAsync(model, [], new CliHostOptions(
+                services: provider, standardOutput: output, standardError: error), TestContext.CancellationToken)
             .ConfigureAwait(false);
 
         Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
