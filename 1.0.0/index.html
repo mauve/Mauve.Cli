@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Mauve.Cli | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Mauve.Cli | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="mauvecli">Mauve.Cli</h1>
+
+<p>Mauve.Cli is a .NET library for building typed command-line applications.
+Describe commands with C# attributes and use the source generator, or build
+the command model directly in C#. Both approaches use the same parser and
+runtime.</p>
+<h2 id="try-a-command">Try a command</h2>
+<p>Run these examples from the repository root with the .NET 11 SDK:</p>
+<pre><code class="lang-sh">dotnet run --project examples/01-Hello/Declarative
+dotnet run --project examples/01-Hello/Manual
+dotnet run --project examples/02-Commands/Declarative -- hi Ada
+dotnet run --project examples/02-Commands/Declarative -- --help-tree
+</code></pre>
+<p>The first two run a minimal command using each API. The latter commands run a
+child command by alias and display the command tree. See the <a href="examples/02-Commands/README.html">Commands
+example</a> for more.</p>
+<h2 id="define-a-command">Define a command</h2>
+<p>With the generated API, declare the command, option, and handler in a C# type:</p>
+<pre><code class="lang-csharp">using System;
+using System.Threading.Tasks;
+using Mauve.Cli.Declarations;
+
+[CliCommand(IsRoot = true)]
+public partial class GreetCommand
+{
+    [CliOption]
+    public required string Name { get; init; }
+
+    [CliHandler]
+    private Task&lt;int&gt; Run()
+    {
+        Console.WriteLine($&quot;Hello, {Name}!&quot;);
+        return Task.FromResult(0);
+    }
+}
+</code></pre>
+<p>Or build a model directly and pass the program's argument tokens to the
+parser:</p>
+<pre><code class="lang-csharp">using System;
+using Mauve.Cli.Definitions;
+using Mauve.Cli.Parsing;
+
+OptionDefinition name = new(&quot;--name&quot;, typeof(string), OptionArity.RequiredScalar, isRequired: true);
+CommandModel model = CommandModel.Create(new CommandBuilder(&quot;greet&quot;).AddOption(name));
+ParseResult result = new CliParser().Parse(model, [&quot;--name&quot;, &quot;Ada&quot;]);
+
+if (result.Outcome == ParseOutcome.Validated
+    &amp;&amp; result.TryGetOptionValue(name, out string? value))
+{
+    Console.WriteLine($&quot;Hello, {value}!&quot;);
+}
+</code></pre>
+<h2 id="explore">Explore</h2>
+<ul>
+<li><a href="FEATURES.html">Features</a> — a user-facing guide to what the library can do,
+with runnable commands and links to the matching examples.</li>
+<li><a href="examples/README.html">Examples</a> — all example applications, each with
+Declarative and Manual versions.</li>
+<li><a href="https://github.com/mauve/Mauve.Cli/blob/v1.0.0/CONTRIBUTING.md">Contributor guide</a> — repository setup and development
+workflow.</li>
+</ul>
+<p>Mauve.Cli is not yet published as a NuGet package. The examples can be run
+directly from this repository checkout. Once published, install
+<code>Mauve.Cli</code> for the explicit API, or <code>Mauve.Cli.Generators</code> for the
+declarative API; the generator package includes a dependency on the matching
+runtime version.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

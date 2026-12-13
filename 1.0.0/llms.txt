@@ -1,0 +1,64 @@
+# Mauve.Cli
+
+> Mauve.Cli is a typed, NativeAOT-compatible command-line parsing and invocation library for .NET 11. Commands are declared with C# attributes and a build-time source generator (declarative API), or built directly with `CommandBuilder` and definition objects (explicit API). Both share one parser, converter, validation, help and invocation runtime.
+
+This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Cli; most mistakes come from assuming System.CommandLine-style or reflection-based behavior. The linked pages describe the same version as this file. A single-file version with full guides, example sources and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Cli/1.0.0/llms-full.txt).
+
+## Rules for correct usage
+
+- Packages: reference `Mauve.Cli.Generators` for the declarative API (it brings the matching `Mauve.Cli` runtime). Reference only `Mauve.Cli` for the explicit API. Keep both at the same version. The generator is build-time only.
+- Prefer the declarative API for applications. Do not hand-build a `CommandModel` for generated commands; use `CliInvoker.RunAsync<TRoot>(args)`, `CliInvoker.Run<TRoot>(args)` (only when every handler is synchronous) or `TRoot.CreateModel(includeStandardHelp: true)`.
+- Entry point: `static Task<int> Main(string[] args) => CliInvoker.RunAsync<RootCommand>(args);`. Return the exit code; do not call `Environment.Exit`, do not parse, split, join or pre-process `args`, and do not pass `Environment.CommandLine`.
+- Declarative commands are top-level, non-generic `partial` classes. Each command tree has exactly one class with `[CliCommand(IsRoot = true)]`; every other command is connected with `[CliChild<T>]` on the parent or `[CliParent<T>]` on the child. Unconnected commands are not part of any tree. Several roots in one application are only for multicall dispatch: pass each root's `CreateModel(includeStandardHelp: true)` to `CliInvoker.DispatchMulticallAsync`, which selects a root by executable name.
+- Inputs are `get; init;` properties marked `[CliOption]` or `[CliArgument]`. Read them as ordinary properties inside the handler. Do not read raw arguments, environment variables or a `ParseResult` to get values the generator already binds.
+- Each command has at most one `[CliHandler]` instance method. It takes no parameters, one `CancellationToken`, or one `CommandInvocationContext`, and returns `void`, `int`, `Task`, `Task<int>`, `ValueTask` or `ValueTask<int>`. Never use `async void`.
+- Names: option and command names are inferred (`OutputFile` -> `--output-file`, `ListFilesCommand` -> `list-files`) or given explicitly. Names and aliases are case-sensitive. Do not add a manual `--help`/`-h`/`--help-tree` option; generated hosts and `CommandModel.Create(root, includeStandardHelp: true)` provide standard help.
+- Explicit API: always create the model with `CommandModel.Create(root, includeStandardHelp: true)` unless help is intentionally disabled. Keep the `OptionDefinition`/`PositionalDefinition` instances and read values with `context.TryGetOptionValue(definition, out T value)` / `TryGetPositionalValue`; values are keyed by definition, not by name string.
+- `CliParser.Parse` is low level: it does not read environment variables, run directives or handlers, or print help. Check `result.Outcome == ParseOutcome.Validated` before reading values. Applications should normally call `CliInvoker.Run`/`RunAsync`.
+- Requiredness is separate from arity. `IsRequired = true` means the option must occur; `OptionArity.RequiredScalar` only means a present option consumes one value. A default value never satisfies a required option.
+- Flags: a `bool` property is a `BooleanFlag` (`--verbose`, `--verbose=false`); `bool?` is not a flag. `Counting` (for `-vvv`) is never inferred; set `Arity = OptionArity.Counting` on an `int`/`int?` property.
+- `OptionalScalar` options take a value only with `=` (`--filter=recent`); a bare occurrence does not consume the next token.
+- Collections use `IReadOnlyList<T>` (not arrays, `List<T>` or `IEnumerable<T>`). Generated lists infer `GreedyCollection` (`--tag a b`). Use `Arity = OptionArity.RepeatedSingleCollection` (`--tag a --tag b`) when a greedy list could swallow child-command or positional words. Values are never comma-split.
+- Positional arguments bind in declaration order; only the last one may be an `IReadOnlyList<T>` rest list, and an optional positional must not precede a required one.
+- Option scope: options are local to their command. Use `Scope = OptionScope.Inherited` on a root option for a global option. Including an OptionPack does not make its options global. OptionPacks are `[CliOptionPack]` partial classes injected through the command's primary constructor; they are not general dependency injection.
+- Validation belongs in the model, not the handler: use `[CliRange]`, `[CliMinLength]`, `[CliMaxLength]`, `[CliLength]`, `[CliNotEmpty]`, `[CliAllowedValues]`, `[CliValidator<T>]` and `[CliCrossValidator]` (or `CliValidators` and `AddCrossValidator` in the explicit API). Handlers only run after successful parsing and validation.
+- Conversion is strict and invariant: enum names are case-sensitive, dates use ISO-like forms, and there is no implicit culture. `DateTime` and `Rune` have no built-in converter; register one with `[CliConverter<TProvider>]` or a `ConverterRegistry`. Path and URI conversion do not touch the filesystem or network.
+- Environment variables are opt-in through host options: `new CliHostOptionsBuilder().WithEnvironmentVariables(enabled: true, prefix: "MY_APP").Build()`, passed to `Run`/`RunAsync`. Do not call `Environment.GetEnvironmentVariable` for option values. Precedence is default < environment < command line.
+- Errors: throw `CliExitCodeException(exitCode, safeMessage)` for expected failures, and map exception types with `CliHostOptionsBuilder.MapException<TException>(exitCode, safeMessage)`. Do not wrap handlers in catch-all blocks that print exception details. Default exit codes are 2 for invalid input, 1 for no handler and 130 for cancellation.
+- Cancellation: the library passes the caller's token to handlers but never installs Ctrl+C handling or terminates the process.
+- Directives (`[name:value]`) and shell completion are opt-in: register them with `[CliDirective]` or `PredefinedDirectives.CreateCompletion("app")` / `PredefinedDirectives.CreateDebug()`. They are not named options.
+- NativeAOT and trimming: do not use reflection, `Activator` or runtime type discovery with Mauve.Cli; converters, validators and providers are statically referenced.
+- `IsHidden` and `IsSensitive` are not access control: hidden and sensitive inputs are still accepted. `IsHidden` removes the input from help, completion and spelling suggestions, and diagnostics refer to it generically (for example "hidden option") instead of by name. `IsSensitive` suppresses values, defaults, allowed values and completion candidates but not the name. For both, parse diagnostics omit custom validation messages.
+
+## Docs
+
+- [README](https://mauve.github.io/Mauve.Cli/1.0.0/README.md): installation and minimal declarative and explicit examples.
+- [Features guide](https://mauve.github.io/Mauve.Cli/1.0.0/FEATURES.md): every capability, with grammar, semantics and limitations.
+- [Documentation site](https://mauve.github.io/Mauve.Cli/1.0.0/): rendered guides and API reference.
+
+## Examples
+
+Each example has a Declarative and a Manual (explicit API) project with identical behavior.
+
+- [Examples index](https://mauve.github.io/Mauve.Cli/1.0.0/examples/README.md)
+- [Hello](https://mauve.github.io/Mauve.Cli/1.0.0/examples/01-Hello/README.md): minimal command and entry point.
+- [Commands](https://mauve.github.io/Mauve.Cli/1.0.0/examples/02-Commands/README.md): child commands and aliases.
+- [Values](https://mauve.github.io/Mauve.Cli/1.0.0/examples/03-Values/README.md) and [Value shapes](https://mauve.github.io/Mauve.Cli/1.0.0/examples/04-ValueShapes/README.md): options, positionals, flags, optional values and collections.
+- [Validation](https://mauve.github.io/Mauve.Cli/1.0.0/examples/05-Validation/README.md): validation attributes and cross-value validation.
+- [Option scope](https://mauve.github.io/Mauve.Cli/1.0.0/examples/07-OptionScope/README.md) and [Option packs](https://mauve.github.io/Mauve.Cli/1.0.0/examples/08-OptionPacks/README.md): global options and reusable option groups.
+- [Exception handling](https://mauve.github.io/Mauve.Cli/1.0.0/examples/16-ExceptionHandling/README.md): exit codes and safe error messages.
+- [File utilities](https://mauve.github.io/Mauve.Cli/1.0.0/examples/00-FileUtilities/README.md): a complete application combining most features.
+
+## API reference
+
+- [Mauve.Cli.Declarations](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Declarations.html): attributes for the declarative API.
+- [Mauve.Cli.Definitions](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Definitions.html): `CommandBuilder`, `OptionDefinition`, `PositionalDefinition`, `CommandModel`.
+- [Mauve.Cli.Invocation](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Invocation.html): `CliInvoker`, `CliHostOptionsBuilder`, `CommandInvocationContext`.
+- [Mauve.Cli.Parsing](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Parsing.html): `CliParser`, `ParseResult`, `CliValue<T>`.
+- [Mauve.Cli.Validation](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Validation.html), [Conversion](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Conversion.html), [Completion](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Completion.html), [Help](https://mauve.github.io/Mauve.Cli/1.0.0/api/Mauve.Cli.Help.html)
+
+## Optional
+
+- [Changelog](https://mauve.github.io/Mauve.Cli/1.0.0/CHANGELOG.md)
+- [All examples](https://mauve.github.io/Mauve.Cli/1.0.0/examples/README.md)
+- [Source repository](https://github.com/mauve/Mauve.Cli)

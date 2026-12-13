@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>16 - Exception handling | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="16 - Exception handling | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="16---exception-handling">16 - Exception handling</h1>
+
+<blockquote>
+<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.0.0/examples/16-ExceptionHandling">examples/16-ExceptionHandling</a></p>
+</blockquote>
+<p>Two self-contained applications show the same setup: define a command,
+configure exception handling with <code>CliHostOptionsBuilder</code>, and call
+<code>CliInvoker.RunAsync</code>. <code>Declarative</code> uses attributes; <code>Manual</code> builds the model
+directly. Neither application accesses files or services.</p>
+<pre><code class="lang-sh">dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=direct
+dotnet run --project examples/16-ExceptionHandling/Manual -- --scenario=missing
+</code></pre>
+<p>Run either version with these arguments:</p>
+<table>
+<thead>
+<tr>
+<th>Arguments</th>
+<th>Exit code</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No arguments, or <code>--scenario=success</code></td>
+<td>0</td>
+<td><code>Completed.</code> on stdout</td>
+</tr>
+<tr>
+<td><code>--scenario=direct</code></td>
+<td>65</td>
+<td><code>Error: The requested operation cannot be completed.</code> on stderr</td>
+</tr>
+<tr>
+<td><code>--scenario=missing</code></td>
+<td>74</td>
+<td><code>Error: The requested file is unavailable.</code> on stderr</td>
+</tr>
+<tr>
+<td><code>--help</code></td>
+<td>0</td>
+<td>Built-in help</td>
+</tr>
+</tbody>
+</table>
+<p>The direct scenario throws <code>CliExitCodeException</code> with its own exit code and
+safe message. The missing scenario throws a simulated <code>FileNotFoundException</code>;
+the central <code>MapException&lt;IOException&gt;</code> registration handles it without
+displaying private path details.</p>
+<p><code>WithExceptionRenderer</code> replaces the default renderer with an <code>Error:</code> prefix.
+Remove that call to print only the safe message. Custom renderers own redaction;
+do not print raw exception messages, stacks or inner exceptions.</p>
+<p>Unmapped exceptions still propagate, and low-level <code>InvokeAsync</code> does not apply
+host exception mappings. <code>RunAsync</code> supports synchronous as well as asynchronous
+handlers; use <code>Run</code> for synchronous entry points when needed.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

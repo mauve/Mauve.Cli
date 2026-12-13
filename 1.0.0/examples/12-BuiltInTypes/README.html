@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Built-in types | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Built-in types | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="built-in-types">Built-in types</h1>
+
+<blockquote>
+<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.0.0/examples/12-BuiltInTypes">examples/12-BuiltInTypes</a></p>
+</blockquote>
+<p>The paired applications print converted values without contacting the URI or
+IP address, checking path existence, or creating files or directories.
+Four child commands keep each invocation manageable:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Scalar types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>numbers</code></td>
+<td><code>sbyte</code>, <code>byte</code>, <code>short</code>, <code>ushort</code>, <code>int</code>, <code>uint</code>, <code>long</code>, <code>ulong</code>, <code>Half</code>, <code>float</code>, <code>double</code>, <code>decimal</code>, <code>bool</code></td>
+</tr>
+<tr>
+<td><code>identity</code></td>
+<td><code>string</code>, <code>char</code>, <code>Guid</code>, <code>Uri</code>, <code>Version</code>, <code>IPAddress</code>, <code>FileInfo</code>, <code>DirectoryInfo</code>, enum</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>DateOnly</code>, <code>TimeOnly</code>, <code>DateTimeOffset</code>, <code>TimeSpan</code></td>
+</tr>
+<tr>
+<td><code>shapes</code></td>
+<td>Nullable <code>DateOnly</code>, repeated <code>Half</code>, scalar and repeated <code>PortOrName</code> union</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-both-versions">Run both versions</h2>
+<p>Run from the repository root with .NET 11/C# 15. This shell loop runs the
+same complete commands against both projects:</p>
+<pre><code class="lang-sh">for variant in Declarative Manual; do
+  dotnet run --project &quot;examples/12-BuiltInTypes/$variant&quot; -- numbers \
+    --signed-byte -8 --unsigned-byte 8 \
+    --signed-short -16 --unsigned-short 16 \
+    --signed-int -32 --unsigned-int 32 \
+    --signed-long -64 --unsigned-long 64 \
+    --half 1.5 --single 2.5 --double 3.5 --decimal 4.5 --enabled true
+
+  dotnet run --project &quot;examples/12-BuiltInTypes/$variant&quot; -- identity \
+    --text hello --letter Q --id 01234567-89ab-cdef-0123-456789abcdef \
+    --uri https://example.invalid/demo --version 1.2.3 --address 192.0.2.1 \
+    --file demo.txt --directory demo-folder --mode Detailed
+
+  dotnet run --project &quot;examples/12-BuiltInTypes/$variant&quot; -- time \
+    --date 2026-11-22 --time 16:30:45.123 \
+    --timestamp 2026-11-22T16:30:45Z --duration 1.02:03:04
+
+  dotnet run --project &quot;examples/12-BuiltInTypes/$variant&quot; -- shapes \
+    --maybe-date --sample 1.5 --sample 2.5 \
+    --target 8080 --route 443 --route service
+done
+</code></pre>
+<p>The time command prints canonical invariant formats. Paths print their
+lexical names (<code>demo.txt</code>, <code>demo-folder</code>), not filesystem metadata.
+The shapes command prints:</p>
+<pre><code class="lang-text">maybe-date=(null)
+sample=1.5
+sample=2.5
+target=port:8080
+route=port:443
+route=name:service
+</code></pre>
+<p>Nullable options distinguish absent, bare-null and explicit values. An
+optional value must use <code>=</code>; space-separated values are not consumed:</p>
+<pre><code class="lang-sh">for variant in Declarative Manual; do
+  dotnet run --project &quot;examples/12-BuiltInTypes/$variant&quot; -- shapes \
+    --sample 1.5 --target service --route 443
+  dotnet run --project &quot;examples/12-BuiltInTypes/$variant&quot; -- shapes \
+    --maybe-date=2026-11-22 --sample 1.5 --target service --route 443
+done
+</code></pre>
+<p>The first prints <code>maybe-date=(absent)</code> and the second prints
+<code>maybe-date=2026-11-22</code>. The declarative handler uses
+<code>CliValue&lt;DateOnly?&gt;.IsAvailable</code> and <code>Value</code> to preserve this distinction;
+the manual handler uses <code>CommandInvocationContext.TryGetOptionValue</code>.</p>
+<h2 id="accepted-formats">Accepted formats</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td>One complete token; shell quoting can retain spaces.</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>true</code> or <code>false</code>; a bare <code>--enabled</code> means true.</td>
+</tr>
+<tr>
+<td>Fixed-width integers</td>
+<td>Signed or unsigned decimal text within the target range; no separators or surrounding whitespace.</td>
+</tr>
+<tr>
+<td><code>Half</code>, <code>float</code>, <code>double</code></td>
+<td>Invariant decimal/exponent text; NaN, infinities and overflow are rejected.</td>
+</tr>
+<tr>
+<td><code>decimal</code></td>
+<td>Invariant decimal text without grouping separators; overflow is rejected.</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>Exactly one non-surrogate UTF-16 code unit.</td>
+</tr>
+<tr>
+<td><code>Guid</code></td>
+<td>Hyphenated <code>D</code> form, as in the command above.</td>
+</tr>
+<tr>
+<td><code>Uri</code></td>
+<td>A well-formed absolute URI; conversion makes no request.</td>
+</tr>
+<tr>
+<td><code>Version</code></td>
+<td>Two to four unsigned ASCII decimal components.</td>
+</tr>
+<tr>
+<td><code>IPAddress</code></td>
+<td>Strict four-component decimal IPv4 or valid IPv6, for example <code>2001:db8::1</code>; no legacy abbreviated, octal or hexadecimal IPv4.</td>
+</tr>
+<tr>
+<td><code>FileInfo</code>, <code>DirectoryInfo</code></td>
+<td>Nonempty lexical paths; no existence, accessibility, kind or authorization guarantee.</td>
+</tr>
+<tr>
+<td>Enum</td>
+<td>Exact ordinal names <code>Compact</code> or <code>Detailed</code>; not numeric values or lowercase spellings.</td>
+</tr>
+<tr>
+<td><code>DateOnly</code></td>
+<td>Exact <code>yyyy-MM-dd</code>.</td>
+</tr>
+<tr>
+<td><code>TimeOnly</code></td>
+<td><code>HH:mm</code>, <code>HH:mm:ss</code>, or <code>HH:mm:ss</code> with one to seven fractional digits.</td>
+</tr>
+<tr>
+<td><code>DateTimeOffset</code></td>
+<td>ISO date/time with seconds and explicit <code>Z</code> or numeric offset, optionally one to seven fractional digits.</td>
+</tr>
+<tr>
+<td><code>TimeSpan</code></td>
+<td>Invariant constant (<code>c</code>) format, such as <code>1.02:03:04</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Numeric conversion defaults to invariant culture; hosts can opt into a
+different numeric culture through <code>CliHostOptions(numericCulture: culture)</code>.
+Temporal formats remain invariant.</p>
+<p><code>PortOrName</code> is a C# 15 nominal union declared with <code>int</code> before <code>string</code>.
+First successful case conversion wins: <code>8080</code> is an integer, while <code>service</code>
+falls through to string. Catch-all string cases should come last. The
+declarative generator emits the case constructors and enum map; the manual
+project supplies <code>RegisterUnion</code> constructors and an explicit
+<code>RegisterEnum</code> name/value map through <code>AddConverters</code>, without reflection
+or an analyzer reference.</p>
+<h2 id="rejected-values">Rejected values</h2>
+<p>These complete commands fail with exit code 2 and do not run the handler:</p>
+<pre><code class="lang-sh">for variant in Declarative Manual; do
+  dotnet run --project &quot;examples/12-BuiltInTypes/$variant&quot; -- time \
+    --date 2026-02-30 --time 16:30 \
+    --timestamp 2026-11-22T16:30:45Z --duration 00:01:00
+done
+</code></pre>
+<p>Use <code>--help</code> or <code>time --help</code> for generated or explicit help.</p>
+<h2 id="publishrun-verification">Publish/run verification</h2>
+<p>On a native Linux x64 host with .NET 11 and Clang, run:</p>
+<pre><code class="lang-sh">bash scripts/verify-conversion-examples.sh artifacts/conversion-example-verification clang
+</code></pre>
+<p>This also verifies the CustomConverters pair: locked restore, strict Release
+builds, separate trimmed managed and NativeAOT publications, exact output
+comparisons for every scalar and representative shapes, and rejected input.
+The fresh <code>conversion-examples</code> subdirectory retains command logs, stdout,
+stderr, expected output, environment details and source/output SHA-256 hashes.
+Existing evidence is never overwritten or deleted. Omit <code>clang</code> to use the
+default compiler; append <code>--managed-smoke</code> for builds and bounded managed
+execution only, without claiming trimmed/native verification.
+These process smokes are not MSTest or Governance test-run acceptance evidence.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

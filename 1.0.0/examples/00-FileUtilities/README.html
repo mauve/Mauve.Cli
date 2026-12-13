@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>00 - File utilities | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="00 - File utilities | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="00---file-utilities">00 - File utilities</h1>
+
+<blockquote>
+<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.0.0/examples/00-FileUtilities">examples/00-FileUtilities</a></p>
+</blockquote>
+<p>This comprehensive application brings together the CLI features that fit a
+small file utility. It is implemented twice: <code>Declarative</code> uses generated
+command declarations and <code>Manual</code> builds an equivalent explicit model.</p>
+<blockquote>
+<p><strong>This example performs real file operations.</strong> <code>copy</code> writes by default.
+Use <code>--dry-run</code> to preview a copy without creating or replacing a file.
+Existing destinations are protected unless <code>--overwrite</code> is explicitly
+supplied. Run examples against files you own in a temporary directory.</p>
+</blockquote>
+<h2 id="commands">Commands</h2>
+<p>Both versions provide:</p>
+<ul>
+<li><code>copy</code> (<code>cp</code>) <code>SOURCE DESTINATION</code> to copy a file. Use <code>-n</code>/<code>--dry-run</code> for a
+no-write preview and <code>-f</code>/<code>--overwrite</code> to replace an existing destination.</li>
+<li><code>inspect</code> (<code>stat</code>) <code>PATH</code> to report stable file metadata.</li>
+<li><code>compare</code> (<code>cmp</code>) <code>LEFT RIGHT</code> to compare file contents.</li>
+<li><code>settings</code> to show the origin of the effective buffer-size option without
+printing its value.</li>
+<li><code>--buffer-size SIZE</code> on copy and compare. The reusable I/O option pack
+accepts byte-size values from 1KiB through 1MiB, such as <code>64KiB</code>;
+<code>FILEUTILS_BUFFER_SIZE</code> can supply the value through opt-in host
+environment binding.</li>
+</ul>
+<p>The host maps expected I/O failures to safe public messages and stable exit
+codes. Comparison returns 0 for equal files and 1 when their contents differ.
+Unexpected faults are not disguised as successful operations.</p>
+<h2 id="run">Run</h2>
+<p>Preview first; remove <code>--dry-run</code> only when you intend to write:</p>
+<pre><code class="lang-sh">dotnet run --project examples/00-FileUtilities/Declarative -- copy ./source.txt ./copy.txt --dry-run
+dotnet run --project examples/00-FileUtilities/Manual -- copy ./source.txt ./copy.txt --dry-run
+</code></pre>
+<p>Run the other commands, inspect generated help, and examine option origins
+under different value sources:</p>
+<pre><code class="lang-sh">dotnet run --project examples/00-FileUtilities/Declarative -- inspect ./source.txt
+dotnet run --project examples/00-FileUtilities/Manual -- compare ./source.txt ./copy.txt
+dotnet run --project examples/00-FileUtilities/Declarative -- settings
+dotnet run --project examples/00-FileUtilities/Declarative -- --help-tree
+dotnet run --project examples/00-FileUtilities/Declarative -- --demo-completion
+FILEUTILS_BUFFER_SIZE=128KiB dotnet run --project examples/00-FileUtilities/Manual -- settings
+dotnet run --project examples/00-FileUtilities/Declarative -- '[completion:bash]'
+</code></pre>
+<p>The application also demonstrates a small custom <code>[about]</code> directive and the
+predefined debugger-wait directive. See <code>--help</code> for command-specific options,
+defaults, and invocation examples.</p>
+<h2 id="multicall">Multicall</h2>
+<p>The same executable can be invoked through symlink names that start at a
+subcommand:</p>
+<table>
+<thead>
+<tr>
+<th>Executable name</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mcopy</code></td>
+<td><code>fileutils copy</code></td>
+</tr>
+<tr>
+<td><code>minspect</code></td>
+<td><code>fileutils inspect</code></td>
+</tr>
+<tr>
+<td><code>mcompare</code></td>
+<td><code>fileutils compare</code></td>
+</tr>
+</tbody>
+</table>
+<p>Build or publish either variant, then create symlinks to its apphost in the
+same directory. For example, after a self-contained Linux publish:</p>
+<pre><code class="lang-sh">dotnet publish examples/00-FileUtilities/Declarative -c Release -r linux-x64 \
+  -p:PublishAot=false -p:PublishTrimmed=true -p:SelfContained=true \
+  -o artifacts/fileutils-declarative
+cd artifacts/fileutils-declarative
+ln -s fileutils-declarative mcopy
+ln -s fileutils-declarative minspect
+ln -s fileutils-declarative mcompare
+./mcopy ./source.txt ./copy.txt --dry-run
+./minspect ./source.txt
+./mcompare ./source.txt ./copy.txt
+</code></pre>
+<p>Replace <code>Declarative</code> with <code>Manual</code> and use the <code>fileutils-manual</code> apphost for
+the explicit-model variant. The repository verification script exercises
+managed, trimmed, and Linux x64 NativeAOT outputs using isolated files and real
+symlinks.</p>
+<h2 id="feature-coverage">Feature coverage</h2>
+<p>The pair combines nested commands and aliases, typed positional and option
+values, validation and defaults, reusable OptionPacks, short flags, environment
+option binding and value origins, a bounded byte-size converter, asynchronous
+cancellation-aware handlers, XML-derived
+declarative help, explicit manual help metadata, standard help and help trees,
+invocation examples, custom and predefined directives, completion, safe
+exception mappings, and multicall dispatch.</p>
+<p>It intentionally does not repeat inherited/global option scope, collection
+and nullable/union value shapes, exhaustive built-in scalar catalogs, every
+converter override shape, or the full diagnostics tour. See
+<a href="../04-ValueShapes/README.html">Value shapes</a>,
+<a href="../12-BuiltInTypes/README.html">Built-in types</a>,
+<a href="../13-CustomConverters/README.html">Custom converters</a>,
+<a href="../07-OptionScope/README.html">Option scope</a>, <a href="../06-HelpAndErrors/README.html">Help and errors</a>, and
+<a href="../17-Multicall/README.html">Multicall</a> for focused treatments.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
