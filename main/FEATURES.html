@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Mauve.Cli features | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Mauve.Cli features | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="mauvecli-features">Mauve.Cli features</h1>
+
+<p>This guide describes the choices available when building a typed command-line
+application with Mauve.Cli. The commands run from the repository root with the
+.NET 11 SDK. Each example links to the project and source that demonstrate it.
+Mauve.Cli 1.0.0 is available on NuGet.org; see the
+<a href="index.html#install">installation instructions</a>.</p>
+<h2 id="define-a-command">Define a command</h2>
+<p>There are two ways to define an application:</p>
+<ul>
+<li><strong>Declarative:</strong> Mark C# classes and properties with attributes. The source
+generator validates the declarations during compilation and generates the
+command model and typed handler bindings. The generator is a build-time
+dependency, not a runtime dependency. A partial root class uses
+<code>[CliCommand(IsRoot = true)]</code>; child classes must be connected with
+<code>[CliChild&lt;T&gt;]</code> or <code>[CliParent&lt;T&gt;]</code>. <code>get; init;</code> properties marked
+<code>[CliOption]</code> or <code>[CliArgument]</code> become inputs, and one <code>[CliHandler]</code>
+method handles the command. Generated command types are top-level,
+non-generic partial classes. Names can be explicit or inferred: a
+<code>ListFilesCommand</code> class becomes <code>list-files</code>, and an <code>OutputFile</code> option
+property becomes <code>--output-file</code>. Required properties and supported
+constant initializers can also supply requiredness and defaults.</li>
+<li><strong>Manual:</strong> Build a model with <code>CommandBuilder</code>, <code>OptionDefinition</code>, and
+<code>PositionalDefinition</code>, then parse or invoke it directly.</li>
+</ul>
+<p>Both use the same runtime parser, validation, converters, and invocation
+rules. The Hello example has one of each:</p>
+<pre><code class="lang-sh">dotnet run --project examples/01-Hello/Declarative
+dotnet run --project examples/01-Hello/Manual
+</code></pre>
+<p>See the <a href="examples/01-Hello/README.html">Hello example</a>.</p>
+<h2 id="build-commands-users-can-navigate">Build commands users can navigate</h2>
+<p>Commands can form a tree. A child can have aliases, and a root and child can
+be connected through generated attributes or <code>CommandBuilder.AddChild</code>.
+Generated command names can be written explicitly or inferred from the class
+name; aliases select the same command and handler rather than creating another
+command. Names and aliases are matched exactly and are case-sensitive.</p>
+<p>While command selection is open, a matching word selects a child. If no
+child matches and the current command has children but no positional
+definition, the word is an unknown command; otherwise it is treated as
+positional input and may still be excess if no positional accepts it. <code>--</code>
+closes command and option recognition, so following words are positional
+values. Hidden commands are omitted from help and completion but can still be
+selected by name; hiding is not access control.</p>
+<pre><code class="lang-sh">dotnet run --project examples/02-Commands/Declarative -- hi Ada
+dotnet run --project examples/02-Commands/Declarative -- --help-tree
+</code></pre>
+<p>See the <a href="examples/02-Commands/README.html">Commands example</a> for aliases and
+child commands, and the <a href="examples/03-Values/README.html">Values example</a> for a
+dash-prefixed positional value.</p>
+<h2 id="choose-how-options-and-arguments-consume-input">Choose how options and arguments consume input</h2>
+<p>By default, long options use <code>--name</code> and short options use <code>-n</code>. A value can
+follow the option or be attached with <code>=</code>: <code>--count 3</code>, <code>--count=3</code>, <code>-c 3</code>,
+or <code>-c=3</code>. Long aliases, multiple short aliases, and short-only options are
+supported. A host can change the long and short prefixes with
+<code>CliSyntaxOptions</code>; option names themselves are declared without prefixes.
+Long names and aliases begin with an ASCII letter and use letters, digits,
+and hyphens; short names are single ASCII letters. Names and aliases are
+case-sensitive and must not collide on the same visible command path.
+Recognized options can appear before or after child-command words once their
+owning command is selected. Short clusters work for flags and counters, not
+for options that consume a value; write <code>-c 3</code> or <code>-c=3</code>, not <code>-c3</code>.</p>
+<p>The parser receives the argument tokens prepared by the host; it does not
+split shell quoting, expand variables, or split comma-separated command-line
+values. A token containing spaces stays one value. A required numeric option
+can take a negative number as its next token; use <code>--count=-2</code> when the
+boundary is ambiguous. Other dash-prefixed literals can be passed after
+<code>--</code>.</p>
+<p><code>IsRequired</code> means that the option must occur. It is separate from arity:
+<code>RequiredScalar</code> means a present option consumes one value, but does not by
+itself require the option to appear.</p>
+<h3 id="collections-repeated-or-greedy">Collections: repeated or greedy</h3>
+<p>Collection options use <code>IReadOnlyList&lt;T&gt;</code>. Choose the input style that best
+fits how people will type the command:</p>
+<table>
+<thead>
+<tr>
+<th>Arity</th>
+<th>User input</th>
+<th>How values are collected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RepeatedSingleCollection</code></td>
+<td><code>--tag red --tag blue</code> or <code>--tag=red --tag=blue</code></td>
+<td>Each occurrence consumes exactly one item.</td>
+</tr>
+<tr>
+<td><code>GreedyCollection</code></td>
+<td><code>--tag red blue --format json</code></td>
+<td>Each occurrence consumes one or more adjacent items, stopping at the next option or <code>--</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Both modes append repeated occurrences in command-line order. With generated
+declarations, <code>IReadOnlyList&lt;T&gt;</code> infers <code>GreedyCollection</code>; set <code>Arity</code>
+explicitly to select repeated single values. In the explicit model, set the
+<code>OptionDefinition</code> arity and element type:</p>
+<pre><code class="lang-csharp">[CliOption(&quot;tag&quot;, Arity = OptionArity.RepeatedSingleCollection)]
+public required IReadOnlyList&lt;string&gt; Tags { get; init; }
+</code></pre>
+<pre><code class="lang-csharp">[CliOption(&quot;tag&quot;)] // IReadOnlyList&lt;T&gt; infers GreedyCollection
+public required IReadOnlyList&lt;string&gt; Tags { get; init; }
+</code></pre>
+<p>For the explicit model, choose the same mode on <code>OptionDefinition</code> and declare
+the list's element type:</p>
+<pre><code class="lang-csharp">OptionDefinition tags = new(
+    &quot;tag&quot;,
+    typeof(IReadOnlyList&lt;string&gt;),
+    OptionArity.GreedyCollection,
+    elementType: typeof(string),
+    isRequired: true);
+</code></pre>
+<p>The <a href="examples/04-ValueShapes/README.html">Value shapes example</a> demonstrates
+<code>RepeatedSingleCollection</code> in both APIs. Its command accepts:</p>
+<pre><code class="lang-sh">dotnet run --project examples/04-ValueShapes/Declarative -- inspect --tag alpha --tag beta source.txt
+</code></pre>
+<p>The bundled command explicitly selects <code>RepeatedSingleCollection</code>; for a
+<code>GreedyCollection</code> declaration, a command could instead accept
+<code>inspect --tag alpha beta --filter=recent source.txt</code>. That greedy form is a
+syntax illustration, not an invocation supported by the bundled Value shapes
+configuration. The <code>--filter</code> option ends collection consumption, leaving
+<code>source.txt</code> for the rest positional.</p>
+<p>Greedy values can consume a word that would otherwise be a child command or
+positional value; prefer repeated single-value options before a subcommand,
+or put a greedy option on a leaf command, when that would be ambiguous. A
+value beginning with an option prefix is normally a boundary; negative
+numeric values have a specific exception. Command-line values are not
+comma-split: <code>--tag red,blue</code> is one string item. An occurrence with no value
+is an error. With greedy mode, <code>--tag=red</code> supplies one item; only
+space-separated syntax consumes multiple values after one occurrence.
+<code>--tag=</code> supplies an empty string item (or fails conversion for a non-string
+element type). Repeated scalar options are errors rather than last-one-wins;
+collections append, while counting options are the explicit stacking
+exception.</p>
+<h3 id="flags-optional-values-counts-and-positionals">Flags, optional values, counts, and positionals</h3>
+<ul>
+<li>A generated <code>bool</code> is a <code>BooleanFlag</code>: <code>--verbose</code> means true, and
+<code>--verbose=false</code> means false. A following token is consumed only when it is
+exactly <code>true</code> or <code>false</code>. An explicit negating alias can be declared, but a
+spelling such as <code>--no-verbose</code> has no special meaning unless registered.
+<code>bool?</code> is not inferred as a flag.</li>
+<li><code>OptionalScalar</code> takes its value only with <code>=</code> (for example
+<code>--filter=recent</code>). A bare occurrence needs a declared bare-value policy;
+it does not consume the next word. Generated declarations support the
+nullable bare-null policy; the explicit <code>OptionDefinition</code> API also supports
+a bare constant or factory. The <a href="examples/04-ValueShapes/README.html">Value shapes example</a>
+shows a bare nullable <code>--filter</code> producing null, distinct from absence.</li>
+<li><code>Counting</code> is an explicit mode for <code>int</code> or <code>int?</code>. Each bare occurrence
+increments the count from zero: <code>-v -v</code> and <code>-vv</code> both produce two.
+Counting is never inferred just because an option has a short name. A short
+cluster can contain zero-value flags, counters, and eligible bare optional
+options; unknown or value-taking cluster members reject the whole cluster.</li>
+<li>Positional values bind in declaration order. A final <code>IReadOnlyList&lt;T&gt;</code>
+positional collects the remaining positional values; it can require one or
+more, or allow none. Generated list positionals require at least one by
+default; set <code>[CliArgument(MinimumValues = 0, MaximumValues = -1)]</code> to allow
+an empty rest list. It must be the last positional. Use <code>--</code> when a
+positional value starts with an option prefix. Generated scalar
+positionals require one value by default; <code>MinimumValues = 0</code> makes one
+optional. The C# <code>required</code> modifier supports generated binding; the
+<code>MinimumValues</code> setting controls how many command-line values are required.
+An optional positional must not come before a required one.</li>
+</ul>
+<pre><code class="lang-sh">dotnet run --project examples/14-ShortOptions/Declarative -- -vvaf
+dotnet run --project examples/03-Values/Declarative -- show -c 3 --enabled -- -Ada
+</code></pre>
+<p>See the <a href="examples/14-ShortOptions/README.html">Short options example</a> for
+counting and clusters, and the <a href="examples/03-Values/README.html">Values example</a>
+for named and positional values.</p>
+<h2 id="convert-values-to-useful-c-types">Convert values to useful C# types</h2>
+<p>Built-in converters include strings, characters, booleans, fixed-width
+integer types, <code>Half</code>, <code>float</code>, <code>double</code>, <code>decimal</code>, enums, nullable values,
+<code>Guid</code>, <code>Uri</code>, <code>Version</code>, <code>IPAddress</code>, <code>FileInfo</code>, <code>DirectoryInfo</code>, and
+date/time types such as <code>DateOnly</code>, <code>TimeOnly</code>, <code>DateTimeOffset</code>, and
+<code>TimeSpan</code>. Formats are deliberately strict: enum names are case-sensitive,
+dates use documented ISO-like forms, and numeric parsing is invariant by
+default. A host can opt into a numeric culture to change the decimal
+separator; it does not enable grouping or otherwise relax the accepted
+formats. The <a href="examples/12-BuiltInTypes/README.html">Built-in types example</a>
+lists every built-in type and its accepted input format.</p>
+<p>Path types represent lexical paths; conversion does not check the filesystem
+or create anything. URI conversion checks URI syntax but does not authorize,
+connect to, or fetch the address. Types without a built-in converter need an
+explicit converter; <code>DateTime</code> and <code>Rune</code>, for example, are not built in.
+A converter can be registered for a type, attached to
+one option or argument, or supplied by the host. A definition-specific
+converter takes precedence over a type-level registration. Custom C# unions
+are supported through explicitly registered, ordered case conversions; the
+first successful case wins. The
+declarative API can put <code>[CliConverter&lt;TProvider&gt;]</code> on a type to register a
+provider for that type, or on an option/argument property to override just
+that definition. Explicit models can register converters on the root builder
+or pass one to an individual definition. Provider methods are statically
+referenced; converters do not discover or activate types at runtime.</p>
+<pre><code class="lang-sh">dotnet run --project examples/12-BuiltInTypes/Declarative -- time --date 2026-11-22 --time 16:30:45 --timestamp 2026-11-22T16:30:45Z --duration 00:01:00
+dotnet run --project examples/13-CustomConverters/Declarative -- --code B-42 --mask 0xFF --count 10 B-9
+</code></pre>
+<p>See the <a href="examples/12-BuiltInTypes/README.html">Built-in types example</a> for
+supported formats and nullable, collection, and union values. The <a href="examples/13-CustomConverters/README.html">Custom
+converters example</a> contrasts type
+registration with an option-specific override.</p>
+<h2 id="set-defaults-requiredness-and-validation">Set defaults, requiredness, and validation</h2>
+<p>Requiredness, default values, and an option's bare behavior are separate
+choices. A default is used when an eligible option is absent; it does not
+satisfy a required occurrence. A bare optional option uses its separately
+declared bare value or factory. Generated declarations support a nullable
+bare value; explicit <code>OptionDefinition</code> instances can use a constant or
+factory as well. A factory is evaluated at most once per definition per
+parse, only when needed; the application controls whether its result is a
+fresh mutable object.</p>
+<p>Values retain their source and state. <code>CliValue&lt;T&gt;</code> and
+<code>ParseResult.GetOptionValue&lt;T&gt;</code> let handlers distinguish an unavailable value
+from an available null or default, check whether it was absent, bare, or
+supplied with a value, and inspect its origin (<code>Absent</code>, <code>Default</code>,
+<code>Environment</code>, or <code>Explicit</code>) and supplying argument-token indices.</p>
+<p>Built-in validators cover inclusive numeric and temporal bounds, string
+length, collection count, nonempty values, and case-sensitive allowed-value
+sets. The explicit API exposes these through <code>CliValidators</code> helpers such
+as <code>Minimum</code>, <code>Maximum</code>, <code>Range</code>, <code>Nullable</code>, <code>StringLength</code>,
+<code>CollectionLength</code>, <code>NotEmpty</code>, <code>NotEmptyCollection</code>, <code>AllowedValues</code>, and
+<code>Each</code>; generated declarations have validation attributes for the same
+common rules. Applications can add typed validators with <code>Provider</code> or
+<code>[CliValidator&lt;TProvider&gt;]</code>, and add cross-value validation through
+<code>CommandBuilder.AddCrossValidator</code> or <code>[CliCrossValidator]</code>. Allowed-value
+sets can feed both help and completion. Conversion or validation failure
+prevents handler dispatch; a failed value is never replaced by a default.</p>
+<p>Collection results are read-only and stored per parse. Typed value access
+requires a validated parse; an invalid result exposes diagnostics and
+unmatched tokens, not partially converted values.</p>
+<pre><code class="lang-sh">dotnet run --project examples/05-Validation/Declarative -- --tag=ok
+dotnet run --project examples/05-Validation/Declarative -- --tag=ok --limit=21
+</code></pre>
+<p>See the <a href="examples/05-Validation/README.html">Validation example</a> for scalar,
+item, collection, and cross-value validation. The <a href="examples/15-OptionSources/README.html">Option sources
+example</a> shows value provenance.</p>
+<h2 id="show-help-and-useful-errors">Show help and useful errors</h2>
+<p>Standard help provides <code>--help</code>, <code>-h</code>, and <code>--help-tree</code>. Generated host
+entry points install standard help; an explicitly built <code>CommandModel</code> can
+request it with <code>includeStandardHelp: true</code>. Help describes the selected
+command, option spellings, positional order, defaults that are safe to show,
+and visible child commands. Tree help displays the visible hierarchy or the
+selected command's subtree.</p>
+<p>Help can be customized through command descriptions, option groups,
+visibility settings, XML documentation, and inert command examples. XML
+summaries and remarks provide default descriptions; explicit attribute
+values override them. Generated help can include shell code examples from
+XML documentation; other XML example text remains documentation. The
+generator also supports XML line breaks, lists, code blocks and links in
+descriptions, and exposes sanitized structured metadata to custom renderers.
+An option or positional's <code>&lt;value&gt;</code> supplies its description when <code>&lt;summary&gt;</code>
+is absent, <code>&lt;inheritdoc&gt;</code> can reuse compilation-provided documentation, and
+<code>&lt;include&gt;</code> can reuse enrolled project-local XML files.
+The <a href="docs/xml-documentation.html">XML documentation guide</a> describes
+the supported syntax and its limitations. The
+explicit <code>CommandBuilder.AddExample</code> method adds a single-line help example.
+A standalone <code>$0</code> in a help example can be replaced with the executable
+display name. Examples are display text: they are never parsed or run. Hosts
+can replace help and tree renderers and choose output writers.
+<code>IsHidden</code> controls discoverability in help and completion, not whether an
+input is accepted. <code>IsSensitive</code> suppresses values, defaults, allowed values,
+and completion candidates, but does not hide the option name. Help does not
+run handlers, converters, defaults, or validators. A valid help request
+bypasses missing values and ordinary value validation, but malformed
+structure and unknown options remain errors. A true <code>--help</code> and true
+<code>--help-tree</code> together are a conflict, not a request for both formats.</p>
+<p>Parse results expose structured diagnostics and token positions. The default
+formatter offers up to five suggestions for a close visible command or option
+name. Unexpected positional text can be included in bounded, escaped
+diagnostics; hosts can disable it when output may contain secrets or be
+logged. <code>CliLimits</code> lets a model set bounds for argument count, token and
+total input length, command depth, model size, and diagnostic count; exceeding
+a limit is an explicit failure, not a partial success.</p>
+<pre><code class="lang-sh">dotnet run --project examples/06-HelpAndErrors/Declarative -- --help
+dotnet run --project examples/06-HelpAndErrors/Declarative -- --cont=4
+dotnet run --project examples/11-XmlDocumentation/Declarative -- item add --help
+</code></pre>
+<p>See <a href="examples/06-HelpAndErrors/README.html">Help and errors</a> for diagnostics and
+suggestions, and <a href="examples/11-XmlDocumentation/README.html">XML documentation</a>
+for generated help descriptions and invocation examples.</p>
+<h2 id="reuse-option-groups-and-control-their-scope">Reuse option groups and control their scope</h2>
+<p>OptionPacks group related options for reuse across commands. A pack can
+contain nested packs, typed values, and help-group metadata. Generated packs
+are partial classes marked <code>[CliOptionPack]</code> with <code>[CliOption]</code> properties;
+their nested pack dependencies are declared by type. The explicit API uses
+<code>OptionPackBuilder</code> and inclusion keys. Generated pack summaries and remarks
+can supply the help-group title and description. Pack values belong to each
+invocation and do not leak across parses. Pack constructors compose declared
+packs; they are not general dependency injection.</p>
+<p>Including a pack does not make its options global. Options are local to their
+declaring command by default. <code>OptionScope.Inherited</code> explicitly makes an
+option visible on that command and its descendants; a root option with this
+scope is the global-option pattern. Once the owner command is selected, the
+inherited option can appear before or after child-command words. The child
+handler reads the owning option through the invocation context; the value is
+not copied onto the child.</p>
+<pre><code class="lang-sh">dotnet run --project examples/08-OptionPacks/Declarative -- fetch --endpoint https://example.test --retries 2
+dotnet run --project examples/07-OptionScope/Declarative -- --environment=dev show --brief
+</code></pre>
+<p>See <a href="examples/08-OptionPacks/README.html">Option packs</a> and
+<a href="examples/07-OptionScope/README.html">Option scope</a> for composition and
+inherited-option placement.</p>
+<h2 id="read-option-values-from-the-environment">Read option values from the environment</h2>
+<p>Environment binding is disabled unless the host enables it. Once enabled,
+each option can inherit the host policy, opt in, or opt out. By default the
+variable name combines a prefix (the normalized root command name unless
+configured otherwise) with the canonical long option name; hyphens become
+underscores and letters are uppercased. An option can instead specify a full
+variable name. A short-only option needs an explicit name.</p>
+<p>The selected prefix and canonical long option name are normalized by
+uppercasing and replacing hyphens with underscores. The precedence is
+declared default, environment value, then explicit command
+line value. A valid environment value can satisfy requiredness. For
+collections, environment values use CSV with a configurable delimiter and
+quoted-field escaping, preserving empty fields; this is separate from
+command-line collection syntax.
+An explicit command-line collection replaces, rather than appends to, the
+environment collection. When an option is explicitly supplied on the command
+line, its environment variable is not read. If host environment binding is
+enabled, help can show eligible variable names but never their values.
+Environment binding is part of invocation, not direct <code>CliParser.Parse</code>,
+help, or completion.</p>
+<p>For example, configure the host with
+<code>new CliHostOptionsBuilder().WithEnvironmentVariables(enabled: true, prefix: &quot;MY_APP&quot;).Build()</code>.
+Then an ordinary <code>--log-level</code> option reads <code>MY_APP_LOG_LEVEL</code>; setting
+<code>EnvironmentVariableName = &quot;SERVICE_ENDPOINT&quot;</code> on an option uses that full
+name instead and does not add the prefix.</p>
+<pre><code class="lang-sh">SOURCE_REGION=west dotnet run --project examples/15-OptionSources/Declarative -- --profile local
+</code></pre>
+<p>See the <a href="examples/15-OptionSources/README.html">Option sources example</a> for
+default, environment, and explicit origins. The <a href="examples/00-FileUtilities/README.html">File utilities
+example</a> also uses environment-backed
+settings.</p>
+<h2 id="run-directives-before-a-command">Run directives before a command</h2>
+<p>Directives are opt-in, root-registered actions using bracket syntax such as
+<code>[notice]</code> or <code>[audit:code 0x0F]</code>. Values are bare and bind in declaration
+order; they are not named options. A directive can span multiple argument
+tokens. It must appear before the first child command, positional value, or
+<code>--</code>. Register a directive as a root method or standalone generated directive
+class, or use <code>DirectiveBuilder</code> in the explicit API. Repeated directives
+run in command-line order before the command handler.</p>
+<p>All directive input is validated before any directive runs. A valid directive
+can continue or stop with an exit code, including zero. For integer-returning
+handlers, zero means continue and nonzero means stop; <code>DirectiveResult</code>
+provides explicit continue/stop results. Valid directives also run before
+ordinary help or input-error handling, so use a normal option for values
+needed by the command handler. The opt-in <code>[debug]</code> directive waits for an
+attached debugger but does not launch one.</p>
+<pre><code class="lang-sh">dotnet run --project examples/10-Directives/Declarative -- '[notice]' run
+dotnet run --project examples/13-CustomConverters/Declarative -- '[audit:B-7' '0x0F]' --code B-42 --mask 0xFF --count 10 B-9
+</code></pre>
+<p>See <a href="examples/10-Directives/README.html">Directives</a> and
+<a href="examples/13-CustomConverters/README.html">Custom converters</a> for generated
+and explicit directive definitions.</p>
+<h2 id="offer-command-and-value-completion">Offer command and value completion</h2>
+<p>The shell-independent <code>CompletionService</code> accepts logical argument tokens
+and a cursor position, then offers visible command, option, positional, and
+value candidates with replacement ranges. Applications can register
+asynchronous value providers; providers receive bounded, non-sensitive
+context and a cancellation token. Providers can be attached to a specific
+option or positional definition. Allowed-value validators also supply
+candidates. A custom converter runs during completion only if it is marked
+completion-safe. Hosts with a raw command-line string can use
+<code>CompletionRequest.ParseCommandLine</code>; it decodes a bounded quote-and-escape
+grammar but does not implement full shell parsing or expansion.</p>
+<p>The optional completion directive can print registration scripts for Bash,
+Zsh, Fish, and PowerShell, or handle shell completion requests. These
+adapters support a bounded quote-and-escape syntax, not full shell grammar:
+they do not expand variables, execute input, or support every shell-specific
+form or mid-word replacement. Bash, Zsh, and Fish also require <code>base64</code>;
+Bash requires version 4 or later. A provider or adapter failure is reported,
+not silently presented as an empty successful result.</p>
+<pre><code class="lang-sh">dotnet run --project examples/09-Completion/Declarative -- --demo-completion
+dotnet run --project examples/09-Completion/Declarative -- '[completion:bash]'
+</code></pre>
+<p>See the <a href="examples/09-Completion/README.html">Completion example</a> for the core
+engine and shell registration. The <a href="examples/05-Validation/README.html">Validation example</a>
+shows allowed-value suggestions.</p>
+<h2 id="run-handlers-and-control-errors">Run handlers and control errors</h2>
+<p>Handlers run only after input has parsed and validated. Generated handlers
+can return <code>void</code>, <code>int</code>, <code>Task</code>, <code>Task&lt;int&gt;</code>, <code>ValueTask</code>, or
+<code>ValueTask&lt;int&gt;</code>; asynchronous handlers are awaited, and <code>async void</code> is not
+supported. The explicit <code>CommandBuilder</code> API has matching synchronous and
+task/value-task handler registrations. <code>CliInvoker.Run</code> is for synchronous
+command trees, and <code>RunAsync</code> supports both synchronous and asynchronous
+handlers. Both accept caller-supplied argument tokens or default to the
+current process arguments. The library passes cancellation to handlers but
+does not install Ctrl+C handling or terminate the process.</p>
+<p>Host options control help and diagnostic writers, renderers, non-handler exit
+codes (2 for invalid input, 1 for no handler, and 130 for cancellation by
+default), converters, syntax, numeric culture, and environment binding.
+<code>CliHostOptionsBuilder</code> offers a fluent way to compose an immutable settings
+snapshot. High-level <code>Run</code> and <code>RunAsync</code> can map selected exception types to
+nonzero exit codes and safe messages; the most-specific matching type wins.
+Unmapped exceptions propagate. The default renderer prints only the mapped
+safe message. A custom exception renderer receives the original exception
+and is responsible for redacting it. Low-level <code>InvokeAsync</code> returns an
+invocation result and does not apply these exception mappings. Direct
+<code>CliParser.Parse</code> parses only the supplied argument vector; it does not read
+environment variables.</p>
+<pre><code class="lang-sh">dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=missing
+</code></pre>
+<p>See the <a href="examples/16-ExceptionHandling/README.html">Exception handling example</a>
+for direct exit errors, central mappings, and a custom renderer.</p>
+<h2 id="dispatch-one-executable-to-multiple-commands">Dispatch one executable to multiple commands</h2>
+<p>Multicall dispatch selects a root by the invoked executable's filename;
+root aliases work as executable names too. An explicit route can map another
+name, such as a symlink, to a full child-command path without declaring a
+second root or changing the argument tokens. Every route is validated before
+dispatch, and an unmatched executable name has no fallback route.</p>
+<p><code>CliInvoker.DispatchMulticallAsync</code> uses the basename of
+<code>CliHostOptions.ExecutableName</code> (process argument zero by default). Executable
+matching is exact on Unix. On Windows, matching ignores case and a trailing
+<code>.exe</code>; command path segments remain case-sensitive. The library uses the
+invoked symlink name, not the resolved binary path.</p>
+<pre><code class="lang-sh">dotnet publish examples/17-Multicall/Declarative -c Release -r linux-x64 \
+  -p:PublishAot=false -p:PublishTrimmed=true -p:SelfContained=true \
+  -o artifacts/multicall-declarative
+cd artifacts/multicall-declarative
+ln -s multicall-declarative smurf
+./smurf Ada
+</code></pre>
+<p>See the <a href="examples/17-Multicall/README.html">Multicall example</a> for root
+aliases, mapped child paths, and its Manual counterpart.</p>
+<h2 id="publish-trimmed-or-as-nativeaot">Publish trimmed or as NativeAOT</h2>
+<p>The Roslyn generator runs at build time; a generated application does not
+need it at runtime. An application can also use the explicit model without
+referencing the generator. Generated and explicit applications have been
+published and run with trimming and NativeAOT on Linux x64. Other operating
+systems and processor architectures are not yet verified.</p>
+<pre><code class="lang-sh">bash scripts/verify-aot.sh
+</code></pre>
+<p>See the <a href="examples/02-Commands/README.html">Commands example</a> and <a href="https://github.com/mauve/Mauve.Cli/blob/adfb5909c815ebdc12627ac084beae1338d1dde7/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md">AOT feature
+specification</a> for the
+support check.</p>
+<h2 id="try-a-complete-sample-application">Try a complete sample application</h2>
+<p>The <a href="examples/00-FileUtilities/README.html">File utilities example</a> combines
+commands, aliases, typed values, validation, converters, environment binding,
+help, directives, completion, safe errors, and multicall dispatch. Copying
+changes files by default; use <code>--dry-run</code> to preview:</p>
+<pre><code class="lang-sh">dotnet run --project examples/00-FileUtilities/Declarative -- copy ./README.md ./copy.md --dry-run
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

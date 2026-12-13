@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>XML documentation in generated help | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="XML documentation in generated help | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xml-documentation-in-generated-help">XML documentation in generated help</h1>
+
+<p>The source generator reads XML documentation at build time for declarative
+commands, options, positional arguments and option packs. It emits structured
+metadata, ordinary model descriptions and example strings; it does not read
+XML at runtime.
+The <a href="../examples/11-XmlDocumentation/README.html">XML documentation example</a>
+shows generated and explicit models.</p>
+<h2 id="metadata-sources">Metadata sources</h2>
+<table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>XML source</th>
+<th>Model metadata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[CliCommand]</code></td>
+<td><code>&lt;summary&gt;</code> / <code>&lt;remarks&gt;</code></td>
+<td>Description / LongDescription</td>
+</tr>
+<tr>
+<td><code>[CliOption]</code> or <code>[CliArgument]</code> property</td>
+<td><code>&lt;summary&gt;</code>, otherwise <code>&lt;value&gt;</code></td>
+<td>Description</td>
+</tr>
+<tr>
+<td><code>[CliOptionPack]</code></td>
+<td><code>&lt;summary&gt;</code> / <code>&lt;remarks&gt;</code></td>
+<td>Title / Description</td>
+</tr>
+</tbody>
+</table>
+<p>An explicitly supplied attribute value takes precedence, including <code>&quot;&quot;</code> or
+<code>null</code>. An empty <code>&lt;summary&gt;</code> also takes precedence over <code>&lt;value&gt;</code>. Without
+either element, the inferred metadata is <code>null</code>.</p>
+<pre><code class="lang-csharp">/// &lt;summary&gt;Manage reports.&lt;/summary&gt;
+/// &lt;remarks&gt;Generate a report.&lt;para&gt;Use --help for the available options.&lt;/para&gt;&lt;/remarks&gt;
+[CliCommand(&quot;reports&quot;, IsRoot = true)]
+public partial class ReportsCommand
+{
+    /// &lt;value&gt;Path to the report.&lt;/value&gt;
+    [CliOption]
+    public string? Output { get; init; }
+}
+</code></pre>
+<p>Illustrative help excerpt:</p>
+<pre><code class="lang-text">  Manage reports.
+
+  Generate a report.
+  Use --help for the available options.
+
+Options:
+  --output &lt;value&gt;  Path to the report.
+</code></pre>
+<h2 id="text-and-formatting">Text and formatting</h2>
+<p>The generator preserves recognized tags in immutable structured metadata and
+derives plain-text descriptions from that metadata. Whitespace inside each
+description line is normalized. XML entities such as <code>&amp;amp;</code> and <code>&amp;lt;</code> are
+decoded.</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Result in a description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;para&gt;text&lt;/para&gt;</code></td>
+<td>Text separated by line breaks</td>
+</tr>
+<tr>
+<td><code>&lt;br/&gt;</code></td>
+<td>A line break</td>
+</tr>
+<tr>
+<td><code>&lt;list type=&quot;bullet&quot;&gt;</code></td>
+<td>Entries prefixed with <code>-</code></td>
+</tr>
+<tr>
+<td><code>&lt;list type=&quot;number&quot;&gt;</code></td>
+<td>Entries prefixed with <code>1.</code>, <code>2.</code>, and so on</td>
+</tr>
+<tr>
+<td><code>&lt;list type=&quot;table&quot;&gt;</code></td>
+<td>Header and items as separate lines</td>
+</tr>
+<tr>
+<td><code>&lt;term&gt;</code> and <code>&lt;description&gt;</code> in a list entry</td>
+<td><code>term: description</code></td>
+</tr>
+<tr>
+<td><code>&lt;c&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;u&gt;</code> and <code>&lt;tt&gt;</code></td>
+<td>Child text without styling</td>
+</tr>
+<tr>
+<td><code>&lt;code&gt;</code></td>
+<td>A separate indented block with relative indentation and line breaks preserved</td>
+</tr>
+<tr>
+<td><code>&lt;see&gt;</code>, <code>&lt;seealso&gt;</code>, <code>&lt;paramref&gt;</code>, <code>&lt;typeparamref&gt;</code> and <code>&lt;a&gt;</code></td>
+<td>Child text, or the first available <code>langword</code>, <code>name</code>, <code>cref</code>, or <code>href</code> attribute</td>
+</tr>
+<tr>
+<td>Other nested tags</td>
+<td>Child text without special formatting</td>
+</tr>
+</tbody>
+</table>
+<p>For a <code>cref</code> fallback, Roslyn's documentation ID prefix, such as <code>T:</code>, is
+removed. Link targets are displayed as inert text when there is no label; they
+are not opened. A top-level <code>&lt;seealso&gt;</code> or method-specific tag such as
+<code>&lt;returns&gt;</code>, <code>&lt;param&gt;</code>, or <code>&lt;exception&gt;</code> does not become a help section.</p>
+<p>The recognized top-level sections are <code>&lt;summary&gt;</code>, <code>&lt;remarks&gt;</code>, <code>&lt;value&gt;</code>,
+<code>&lt;returns&gt;</code>, <code>&lt;param&gt;</code>, <code>&lt;typeparam&gt;</code>, <code>&lt;exception&gt;</code>, <code>&lt;safety&gt;</code>,
+<code>&lt;example&gt;</code>, and <code>&lt;seealso&gt;</code>. Their <code>name</code>, <code>cref</code>, <code>href</code>, <code>langword</code>,
+<code>language</code>, and list <code>type</code> attributes are retained where applicable. These
+sections remain separate; the built-in renderer does not add parameter,
+return, exception, safety, non-shell example, or related-reference sections.
+Unknown nested tags contribute their child text without gaining a typed
+node. <code>&lt;tt&gt;</code> is supported for compatibility even though it is deprecated.</p>
+<pre><code class="lang-csharp">/// &lt;remarks&gt;
+/// Choose an output format:
+/// &lt;list type=&quot;bullet&quot;&gt;
+///   &lt;item&gt;&lt;term&gt;text&lt;/term&gt;&lt;description&gt;Human-readable output.&lt;/description&gt;&lt;/item&gt;
+///   &lt;item&gt;&lt;term&gt;json&lt;/term&gt;&lt;description&gt;Machine-readable output.&lt;/description&gt;&lt;/item&gt;
+/// &lt;/list&gt;
+/// More information: &lt;see href=&quot;https://example.com&quot;/&gt;.
+/// &lt;/remarks&gt;
+</code></pre>
+<p>Illustrative help excerpt:</p>
+<pre><code class="lang-text">  Choose an output format:
+
+  - text: Human-readable output.
+  - json: Machine-readable output.
+
+  More information: https://example.com.
+</code></pre>
+<p>Help projection removes terminal control and bidi-control characters before
+display. Text is wrapped to the configured help width; no ANSI or Markdown
+formatting is interpreted.</p>
+<h2 id="shell-examples">Shell examples</h2>
+<p>Each <code>&lt;example&gt;&lt;code&gt;...&lt;/code&gt;&lt;/example&gt;</code> on a command is an invocation
+example if the code element has no <code>language</code>, or has <code>language=&quot;shell&quot;</code>
+(case-insensitive). A shell example must contain one nonempty line and no
+nested elements. Other languages remain documentation and are not added to
+help. Multiple shell examples keep their order.</p>
+<pre><code class="lang-csharp">/// &lt;example&gt;&lt;code&gt;$0 --help&lt;/code&gt;&lt;/example&gt;
+/// &lt;example&gt;&lt;code language=&quot;shell&quot;&gt;reports --output report.txt&lt;/code&gt;&lt;/example&gt;
+/// &lt;example&gt;&lt;code language=&quot;csharp&quot;&gt;new ReportsCommand();&lt;/code&gt;&lt;/example&gt;
+</code></pre>
+<p>Illustrative help excerpt with <code>reports</code> as the executable name:</p>
+<pre><code class="lang-text">Examples:
+  reports --help
+  reports --output report.txt
+</code></pre>
+<p>Examples are inert display text, never executed. Standalone <code>$0</code> denotes the
+displayed executable name; help can add missing canonical command ancestors.
+See the <a href="../examples/11-XmlDocumentation/README.html">example tutorial</a> for
+details.</p>
+<h2 id="structured-metadata">Structured metadata</h2>
+<p>Generated commands, options, arguments and packs expose a <code>Documentation</code>
+property containing immutable <code>CliDocumentation</code> sections. The section and
+node kinds include summaries, remarks, values, examples, member sections,
+lists, formatting and references. <code>CliDocumentation.GetText</code> flattens the
+first section of a requested kind using the same rules as generated
+descriptions.</p>
+<p>Explicit models can construct <code>DocumentationNode</code> trees and assign
+<code>CliDocumentation</code> to builders and definitions. Their existing description
+properties remain independent and should also be supplied when needed.
+<code>HelpDocument</code> exposes a sanitized structured projection for custom
+renderers; documentation for sensitive options and arguments is suppressed.
+Command handlers have separate <code>HandlerDocumentation</code> metadata on the
+builder, definition and help projection; their member sections and examples
+are not added to built-in command help.
+Only HTTP(S), mail and relative link targets are retained. The built-in text
+renderer renders structured command summaries and remarks, including nested
+lists and code blocks, when they match their plain-text descriptions. An
+explicit description override wins. Additional member sections are not
+rendered.</p>
+<p>For an explicit model, construct the same metadata without XML:</p>
+<pre><code class="lang-csharp">using Mauve.Cli.Definitions;
+using Mauve.Cli.Documentation;
+
+CliDocumentation docs = new([
+    new DocumentationNode(DocumentationNodeKind.Summary, children: [
+        new DocumentationNode(DocumentationNodeKind.Text, text: &quot;Manage reports.&quot;)
+    ])
+]);
+CommandBuilder command = new(&quot;reports&quot;) {
+    Documentation = docs,
+    Description = docs.GetText(DocumentationNodeKind.Summary)
+};
+</code></pre>
+<p>Illustrative help excerpt:</p>
+<pre><code class="lang-text">  Manage reports.
+</code></pre>
+<p><code>DocumentationNode</code> and <code>CliDocumentation</code> copy their input collections.
+They contain inert data and use no runtime XML reader or reflection. A custom
+renderer should consume the sanitized <code>HelpDocument</code> projection rather than
+raw model metadata: control and bidi characters are removed, sensitive option
+and argument documentation is withheld, and unsafe links are discarded.</p>
+<h2 id="inherited-documentation">Inherited documentation</h2>
+<p>Use <code>&lt;inheritdoc/&gt;</code> on a command or option/argument property to reuse
+documentation from an overridden member, a base type, or an implemented
+interface. More specific base declarations precede their ancestors, and base
+declarations precede interfaces. Local XML elements override inherited
+elements with the same tag and <code>name</code> or <code>cref</code>.</p>
+<p>You can select a source with <code>cref</code> and filter its XML using <code>path</code>:</p>
+<pre><code class="lang-csharp">/// &lt;summary&gt;Show status.&lt;/summary&gt;
+/// &lt;remarks&gt;Report the current state.&lt;/remarks&gt;
+public interface IStatus { }
+
+/// &lt;inheritdoc cref=&quot;IStatus&quot; path=&quot;/remarks&quot;/&gt;
+/// &lt;summary&gt;Status command.&lt;/summary&gt;
+[CliCommand(&quot;status&quot;, IsRoot = true)]
+public partial class StatusCommand : IStatus { }
+</code></pre>
+<p>Illustrative help excerpt:</p>
+<pre><code class="lang-text">  Status command.
+
+  Report the current state.
+</code></pre>
+<p>An inline <code>&lt;inheritdoc/&gt;</code> inserts the contents of the corresponding inherited
+element. The generator limits inheritance depth, processed nodes and XML size;
+cycles, missing sources, invalid paths and empty selections report <code>MCLI002</code>.</p>
+<h2 id="limitations-and-errors">Limitations and errors</h2>
+<h3 id="included-documentation">Included documentation</h3>
+<p>Enable XML documentation parsing and enroll each included <code>.xml</code> file in the
+project:</p>
+<pre><code class="lang-xml">&lt;PropertyGroup&gt;
+  &lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt;
+&lt;/PropertyGroup&gt;
+&lt;ItemGroup&gt;
+  &lt;AdditionalFiles Include=&quot;docs/commands.xml&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<pre><code class="lang-csharp">/// &lt;include file=&quot;docs/commands.xml&quot; path=&quot;/doc/command/*&quot;/&gt;
+[CliCommand(&quot;reports&quot;, IsRoot = true)]
+public partial class ReportsCommand { }
+</code></pre>
+<p>If <code>docs/commands.xml</code> contains
+<code>&lt;doc&gt;&lt;command&gt;&lt;summary&gt;Manage reports.&lt;/summary&gt;&lt;/command&gt;&lt;/doc&gt;</code>, an
+illustrative help excerpt is:</p>
+<pre><code class="lang-text">  Manage reports.
+</code></pre>
+<p>The path is relative to the source file; a nested include is relative to its
+containing XML file. Each file must be enrolled, be inside the project, and
+have no symlink or reparse-point components below the project root. XPath
+must select XML nodes. Missing, duplicate, malformed, oversized, cyclic,
+outside-project, symlinked or unenrolled inputs report <code>MCLI002</code> and suppress
+generation. Ambiguous identical include declarations in partial files in
+different directories also fail rather than choosing a directory.</p>
+<p>The generator package supplies build-transitive assets that snapshot enrolled
+XML inputs into the intermediate output directory and track their content for
+rebuilds. The build host, project and intermediate directory must be trusted
+and protected against untrusted writers; hash checks do not make a hostile
+build directory a sandbox. Project references to the generator instead of the package must
+explicitly import its <code>.props</code> and <code>.targets</code>, as the
+<a href="https://github.com/mauve/Mauve.Cli/blob/adfb5909c815ebdc12627ac084beae1338d1dde7/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj">example project</a>
+does. Snapshots on Unix are owner-only; on Windows they inherit the
+intermediate directory's ACL. Ensure that directory is appropriately protected.
+Linux is tested; Windows and macOS include handling is not yet verified.
+The generator reads only verified snapshots and does not access the network.
+The C# compiler's separate XML documentation emission can process its own
+includes independently of these generator restrictions; do not rely on the
+generator as a sandbox for compiler or other build tasks.</p>
+<h3 id="other-limitations">Other limitations</h3>
+<p>Other top-level documentation tags do not automatically become CLI descriptions.
+The explicit model uses its own builder and definition metadata; it does not
+parse XML comments.</p>
+<p>Documentation must be well-formed XML. DTDs and external entity resolution
+are prohibited. Invalid XML or an invalid shell example reports <code>MCLI002</code> and
+prevents generation of the affected root. Check the declaration's XML and
+ensure each shell example is a single nonempty line without nested markup.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

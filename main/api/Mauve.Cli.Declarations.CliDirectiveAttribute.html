@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CliDirectiveAttribute | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CliDirectiveAttribute | Mauve.Cli ">
+      
+      <meta name="description" content="Declares an action that can run before normal command processing, using bracket syntax such as [notice].">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute">
+
+
+
+  <h1 id="Mauve_Cli_Declarations_CliDirectiveAttribute" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute" class="text-break">
+    <span dir="auto">Class CliDirectiveAttribute</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Mauve</span>.<span class="xref">Cli</span>.<a class="xref" href="Mauve.Cli.Declarations.html">Declarations</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Mauve.Cli.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Declares an action that can run before normal command processing, using bracket syntax such as <code>[notice]</code>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[AttributeUsage(AttributeTargets.Class|AttributeTargets.Method, Inherited = false)]
+public sealed class CliDirectiveAttribute : Attribute</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute">Attribute</a></div>
+      <div><span class="xref">CliDirectiveAttribute</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo-system-type)">Attribute.GetCustomAttributes(MemberInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo-system-type-system-boolean)">Attribute.GetCustomAttributes(MemberInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo)">Attribute.GetCustomAttributes(MemberInfo)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo-system-boolean)">Attribute.GetCustomAttributes(MemberInfo, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-memberinfo-system-type)">Attribute.IsDefined(MemberInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-memberinfo-system-type-system-boolean)">Attribute.IsDefined(MemberInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-memberinfo-system-type)">Attribute.GetCustomAttribute(MemberInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-memberinfo-system-type-system-boolean)">Attribute.GetCustomAttribute(MemberInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo)">Attribute.GetCustomAttributes(ParameterInfo)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo-system-type)">Attribute.GetCustomAttributes(ParameterInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo-system-type-system-boolean)">Attribute.GetCustomAttributes(ParameterInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo-system-boolean)">Attribute.GetCustomAttributes(ParameterInfo, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-parameterinfo-system-type)">Attribute.IsDefined(ParameterInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-parameterinfo-system-type-system-boolean)">Attribute.IsDefined(ParameterInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-parameterinfo-system-type)">Attribute.GetCustomAttribute(ParameterInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-parameterinfo-system-type-system-boolean)">Attribute.GetCustomAttribute(ParameterInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module-system-type)">Attribute.GetCustomAttributes(Module, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module)">Attribute.GetCustomAttributes(Module)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module-system-boolean)">Attribute.GetCustomAttributes(Module, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module-system-type-system-boolean)">Attribute.GetCustomAttributes(Module, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-module-system-type)">Attribute.IsDefined(Module, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-module-system-type-system-boolean)">Attribute.IsDefined(Module, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-module-system-type)">Attribute.GetCustomAttribute(Module, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-module-system-type-system-boolean)">Attribute.GetCustomAttribute(Module, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly-system-type)">Attribute.GetCustomAttributes(Assembly, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly-system-type-system-boolean)">Attribute.GetCustomAttributes(Assembly, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly)">Attribute.GetCustomAttributes(Assembly)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly-system-boolean)">Attribute.GetCustomAttributes(Assembly, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-assembly-system-type)">Attribute.IsDefined(Assembly, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-assembly-system-type-system-boolean)">Attribute.IsDefined(Assembly, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-assembly-system-type)">Attribute.GetCustomAttribute(Assembly, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-assembly-system-type-system-boolean)">Attribute.GetCustomAttribute(Assembly, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.equals">Attribute.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.gethashcode">Attribute.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.match">Attribute.Match(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefaultattribute">Attribute.IsDefaultAttribute()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.typeid">Attribute.TypeId</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+  <h2 id="Mauve_Cli_Declarations_CliDirectiveAttribute_examples">Examples</h2>
+  <p>A method directive needs no separate registration. Running <code>tool [notice]</code>
+prints the notice before the normal command outcome:</p>
+<pre><code class="lang-csharp">using System;
+using Mauve.Cli.Declarations;
+using Mauve.Cli.Invocation;
+
+[CliCommand("tool", IsRoot = true)]
+public partial class ToolCommand
+{
+    [CliDirective("notice", Description = "Print a notice first.")]
+    private DirectiveResult Notice()
+    {
+        Console.WriteLine("Notice directive ran.");
+        return DirectiveResult.ContinueProcessing;
+    }
+
+    [CliHandler]
+    private int Run() =&gt; 0;
+}</code></pre>
+
+
+  <h2 id="Mauve_Cli_Declarations_CliDirectiveAttribute_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+Put this attribute on an instance method of the root command for a directive without
+declared values. Alternatively, put it on a standalone partial class, declare its
+values as <code>[CliOption]</code> partial get-only properties, and add one
+<code>[CliHandler]</code>. Include that class on the root with <code>[CliDirective&lt;T&gt;]</code>.
+A standalone directive needs a parameterless constructor.
+</p>
+<p>
+Users place directives before the first child command, positional argument or
+<code>--</code>. A directive with values uses <code>[name:value]</code> or a bracket span such
+as <code>[name: first second]</code>. Values bind in property declaration order;
+they are not named options inside the brackets.
+</p>
+<p>
+All directive input is checked before any directive runs. Valid directives run in
+command-line order, before ordinary help or input-error handling and before the command
+handler. Return <code>DirectiveResult.ContinueProcessing</code> to continue or
+<code>DirectiveResult.StopProcessing(code)</code> to stop, even with exit code zero.
+Returning integer zero continues; a nonzero integer stops. A <code>void</code> handler
+continues. The same rules apply to supported task-returning handlers.
+</p>
+<p>
+Use a normal option for a value the command handler needs. Use a child command for a
+separate user operation. Use a directive for a pre-processing action that may need
+to run even when ordinary command input is invalid. A root with method directives
+needs a parameterless constructor and cannot have C# required members.
+</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Mauve_Cli_Declarations_CliDirectiveAttribute__ctor_" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.#ctor*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliDirectiveAttribute__ctor_System_String_" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.#ctor(System.String)">
+    <span dir="auto">CliDirectiveAttribute(string?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Declares an action that can run before normal command processing, using bracket syntax such as <code>[notice]</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CliDirectiveAttribute(string? name = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directive name, without brackets or a colon. A method directive must supply it.
+For a standalone class, omit it to remove a trailing <code>Directive</code> and convert
+the rest of the class name to hyphen-separated lowercase words.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliDirectiveAttribute__ctor_System_String__examples">Examples</h4>
+  <p>A method directive needs no separate registration. Running <code>tool [notice]</code>
+prints the notice before the normal command outcome:</p>
+<pre><code class="lang-csharp">using System;
+using Mauve.Cli.Declarations;
+using Mauve.Cli.Invocation;
+
+[CliCommand("tool", IsRoot = true)]
+public partial class ToolCommand
+{
+    [CliDirective("notice", Description = "Print a notice first.")]
+    private DirectiveResult Notice()
+    {
+        Console.WriteLine("Notice directive ran.");
+        return DirectiveResult.ContinueProcessing;
+    }
+
+    [CliHandler]
+    private int Run() =&gt; 0;
+}</code></pre>
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliDirectiveAttribute__ctor_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Put this attribute on an instance method of the root command for a directive without
+declared values. Alternatively, put it on a standalone partial class, declare its
+values as <code>[CliOption]</code> partial get-only properties, and add one
+<code>[CliHandler]</code>. Include that class on the root with <code>[CliDirective&lt;T&gt;]</code>.
+A standalone directive needs a parameterless constructor.
+</p>
+<p>
+Users place directives before the first child command, positional argument or
+<code>--</code>. A directive with values uses <code>[name:value]</code> or a bracket span such
+as <code>[name: first second]</code>. Values bind in property declaration order;
+they are not named options inside the brackets.
+</p>
+<p>
+All directive input is checked before any directive runs. Valid directives run in
+command-line order, before ordinary help or input-error handling and before the command
+handler. Return <code>DirectiveResult.ContinueProcessing</code> to continue or
+<code>DirectiveResult.StopProcessing(code)</code> to stop, even with exit code zero.
+Returning integer zero continues; a nonzero integer stops. A <code>void</code> handler
+continues. The same rules apply to supported task-returning handlers.
+</p>
+<p>
+Use a normal option for a value the command handler needs. Use a child command for a
+separate user operation. Use a directive for a pre-processing action that may need
+to run even when ordinary command input is invalid. A root with method directives
+needs a parameterless constructor and cannot have C# required members.
+</p>
+</div>
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Mauve_Cli_Declarations_CliDirectiveAttribute_Description_" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.Description*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliDirectiveAttribute_Description" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.Description">
+    <span dir="auto">Description</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the explanation displayed for the directive in help.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Description { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliDirectiveAttribute_Description_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Describe the action and whether it can stop command processing, for example
+<code>Description = &quot;Print version information and exit.&quot;</code>.
+The default is null. This text does not change execution or stop behavior.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliDirectiveAttribute_IsHidden_" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.IsHidden*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliDirectiveAttribute_IsHidden" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.IsHidden">
+    <span dir="auto">IsHidden</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether help and completion omit this directive. The default is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsHidden { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliDirectiveAttribute_IsHidden_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A hidden directive can still run when explicitly requested. Hiding does not restrict access.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliDirectiveAttribute_Name_" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.Name*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliDirectiveAttribute_Name" data-uid="Mauve.Cli.Declarations.CliDirectiveAttribute.Name">
+    <span dir="auto">Name</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the supplied directive name, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> to infer it from a standalone class name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliDirectiveAttribute_Name_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>For example, <code>AuditDirective</code> becomes <code>audit</code>, used as <code>[audit]</code>.
+A method must use an explicit name such as <code>[CliDirective(&quot;audit&quot;)]</code>;
+the method name is not used as a fallback.</p>
+</div>
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
