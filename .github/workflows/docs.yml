@@ -71,18 +71,20 @@ jobs:
           dotnet-version: |
             10.0.404
             11.0.100
+      # Step variables are prefixed with DOCS_ because MSBuild reads environment variables as
+      # properties: VERSION=main would become $(Version) and break restore.
       - name: Build documentation
         env:
-          REF: ${{ steps.target.outputs.ref }}
-          VERSION: ${{ steps.target.outputs.version }}
+          DOCS_REF: ${{ steps.target.outputs.ref }}
+          DOCS_VERSION: ${{ steps.target.outputs.version }}
         run: |
-          bash tooling/scripts/build-docs.sh --source source --ref "$REF" \
-            --version "$VERSION" --out "$RUNNER_TEMP/docs"
+          bash tooling/scripts/build-docs.sh --source source --ref "$DOCS_REF" \
+            --version "$DOCS_VERSION" --out "$RUNNER_TEMP/docs"
       - name: Publish to gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.target.outputs.version }}
-          REF: ${{ steps.target.outputs.ref }}
+          DOCS_VERSION: ${{ steps.target.outputs.version }}
+          DOCS_REF: ${{ steps.target.outputs.ref }}
         run: |
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           # Rebuilds the gh-pages tree from the current remote branch, so a push rejected because
@@ -101,13 +103,13 @@ jobs:
               git -C pages checkout -q --orphan gh-pages || return 1
             fi
             dotnet run --project tooling/eng/docs/DocsTool/DocsTool.csproj -c Release --no-build -- publish \
-              --site "$RUNNER_TEMP/docs/site" --version "$VERSION" --pages pages || return 1
+              --site "$RUNNER_TEMP/docs/site" --version "$DOCS_VERSION" --pages pages || return 1
             git -C pages add -A || return 1
             if git -C pages diff --cached --quiet; then
               echo "No documentation changes."
               return 0
             fi
-            git -C pages commit -q -m "Publish documentation $VERSION from $REF" || return 1
+            git -C pages commit -q -m "Publish documentation $DOCS_VERSION from $DOCS_REF" || return 1
             git -C pages push -q origin gh-pages
           }
           for attempt in 1 2 3 4 5; do
