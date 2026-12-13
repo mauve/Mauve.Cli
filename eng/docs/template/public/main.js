@@ -83,8 +83,8 @@ function addPicker(info, siteRoot, page) {
 function addBanner(info, siteRoot) {
   const isPreview = info.version === 'main';
   const isPrerelease = !isPreview && typeof info.version === 'string' && info.version.includes('-');
-  const isOld = !isPreview && !isPrerelease && info.latest && info.version !== info.latest;
-  if (!isPreview && !isPrerelease && !isOld) {
+  const isLatest = info.version === info.latest;
+  if (!isPreview && !isPrerelease && isLatest) {
     return;
   }
 
@@ -96,15 +96,22 @@ function addBanner(info, siteRoot) {
   const banner = document.createElement('div');
   banner.className = 'alert alert-warning';
   banner.setAttribute('role', 'note');
-  const description = isPreview
-    ? 'unreleased changes on the main branch'
-    : isPrerelease ? `prerelease ${info.version}` : `version ${info.version}`;
-  banner.append(`You are viewing documentation for ${description}. `);
-  if (info.latest) {
-    const link = document.createElement('a');
-    link.href = new URL('latest/', siteRoot).href;
-    link.textContent = `See the latest release (${info.latest}).`;
-    banner.append(link);
+  if (isLatest) {
+    // Before the first (stable) release, "latest" itself is a preview or prerelease.
+    banner.append(isPreview
+      ? 'No release has been published yet; this documentation describes unreleased changes on the main branch.'
+      : `No stable release has been published yet; this documentation describes prerelease ${info.version}.`);
+  } else {
+    const description = isPreview
+      ? 'unreleased changes on the main branch'
+      : isPrerelease ? `prerelease ${info.version}` : `version ${info.version}`;
+    banner.append(`You are viewing documentation for ${description}. `);
+    if (info.latest) {
+      const link = document.createElement('a');
+      link.href = new URL('latest/', siteRoot).href;
+      link.textContent = `See the latest release (${info.latest}).`;
+      banner.append(link);
+    }
   }
   article.prepend(banner);
 }
