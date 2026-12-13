@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CommandModel | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CommandModel | Mauve.Cli ">
+      
+      <meta name="description" content="An immutable, validated snapshot of a command graph.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Definitions.CommandModel.html">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Definitions.CommandModel">
+
+
+
+  <h1 id="Mauve_Cli_Definitions_CommandModel" data-uid="Mauve.Cli.Definitions.CommandModel" class="text-break">
+    <span dir="auto">Class CommandModel</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Mauve</span>.<span class="xref">Cli</span>.<a class="xref" href="Mauve.Cli.Definitions.html">Definitions</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Mauve.Cli.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>An immutable, validated snapshot of a command graph.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CommandModel</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CommandModel</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_Converters_" data-uid="Mauve.Cli.Definitions.CommandModel.Converters*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_Converters" data-uid="Mauve.Cli.Definitions.CommandModel.Converters">
+    <span dir="auto">Converters</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the immutable model-wide converter registry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistry Converters { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistry.html">ConverterRegistry</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_Directives_" data-uid="Mauve.Cli.Definitions.CommandModel.Directives*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_Directives" data-uid="Mauve.Cli.Definitions.CommandModel.Directives">
+    <span dir="auto">Directives</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets directives registered on the root, in declaration order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;DirectiveDefinition&gt; Directives { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Mauve.Cli.Definitions.DirectiveDefinition.html">DirectiveDefinition</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_HasStandardHelp_" data-uid="Mauve.Cli.Definitions.CommandModel.HasStandardHelp*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_HasStandardHelp" data-uid="Mauve.Cli.Definitions.CommandModel.HasStandardHelp">
+    <span dir="auto">HasStandardHelp</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether standard help was explicitly installed in this model.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasStandardHelp { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_Limits_" data-uid="Mauve.Cli.Definitions.CommandModel.Limits*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_Limits" data-uid="Mauve.Cli.Definitions.CommandModel.Limits">
+    <span dir="auto">Limits</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the immutable limits used to validate and parse this model.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CliLimits Limits { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CliLimits.html">CliLimits</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_Root_" data-uid="Mauve.Cli.Definitions.CommandModel.Root*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_Root" data-uid="Mauve.Cli.Definitions.CommandModel.Root">
+    <span dir="auto">Root</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the root command definition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandDefinition Root { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandDefinition.html">CommandDefinition</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_Contains_" data-uid="Mauve.Cli.Definitions.CommandModel.Contains*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_Contains_Mauve_Cli_Definitions_CommandDefinition_" data-uid="Mauve.Cli.Definitions.CommandModel.Contains(Mauve.Cli.Definitions.CommandDefinition)">
+    <span dir="auto">Contains(CommandDefinition)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks whether a command belongs to this model by identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Contains(CommandDefinition command)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>command</code> <a class="xref" href="Mauve.Cli.Definitions.CommandDefinition.html">CommandDefinition</a></dt>
+    <dd><p>The command to check.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True when the command is the root or a descendant in this model's snapshot.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">command</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_Create_" data-uid="Mauve.Cli.Definitions.CommandModel.Create*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_Create_Mauve_Cli_Definitions_CommandBuilder_Mauve_Cli_Definitions_CliLimits_System_Boolean_" data-uid="Mauve.Cli.Definitions.CommandModel.Create(Mauve.Cli.Definitions.CommandBuilder,Mauve.Cli.Definitions.CliLimits,System.Boolean)">
+    <span dir="auto">Create(CommandBuilder, CliLimits?, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates and validates an immutable snapshot from a command graph.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static CommandModel Create(CommandBuilder root, CliLimits? limits = null, bool includeStandardHelp = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>The root command builder.</p>
+</dd>
+    <dt><code>limits</code> <a class="xref" href="Mauve.Cli.Definitions.CliLimits.html">CliLimits</a></dt>
+    <dd><p>Optional positive model and parsing limits.</p>
+</dd>
+    <dt><code>includeStandardHelp</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether to install <code>--help</code>/<code>-h</code> and <code>--help-tree</code> on each command.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandModel.html">CommandModel</a></dt>
+    <dd><p>A validated command model.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">root</code> is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The graph contains invalid or ambiguous definitions.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_GetPath_" data-uid="Mauve.Cli.Definitions.CommandModel.GetPath*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_GetPath_Mauve_Cli_Definitions_CommandDefinition_" data-uid="Mauve.Cli.Definitions.CommandModel.GetPath(Mauve.Cli.Definitions.CommandDefinition)">
+    <span dir="auto">GetPath(CommandDefinition)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the root-to-command definition path for a command belonging to this model.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;CommandDefinition&gt; GetPath(CommandDefinition command)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>command</code> <a class="xref" href="Mauve.Cli.Definitions.CommandDefinition.html">CommandDefinition</a></dt>
+    <dd><p>A command from this model's snapshot.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Mauve.Cli.Definitions.CommandDefinition.html">CommandDefinition</a>&gt;</dt>
+    <dd><p>The root and each descendant through the specified command, in order.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">command</code> is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p><code class="paramref">command</code> does not belong to this model by identity.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandModel_TryGetDirective_" data-uid="Mauve.Cli.Definitions.CommandModel.TryGetDirective*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandModel_TryGetDirective_System_String_Mauve_Cli_Definitions_DirectiveDefinition__" data-uid="Mauve.Cli.Definitions.CommandModel.TryGetDirective(System.String,Mauve.Cli.Definitions.DirectiveDefinition@)">
+    <span dir="auto">TryGetDirective(string, out DirectiveDefinition?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds a root directive by its ordinal case-sensitive name, including hidden directives.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetDirective(string name, out DirectiveDefinition? directive)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directive name without brackets.</p>
+</dd>
+    <dt><code>directive</code> <a class="xref" href="Mauve.Cli.Definitions.DirectiveDefinition.html">DirectiveDefinition</a></dt>
+    <dd><p>The matching directive, if found.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True when a matching directive exists.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">name</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

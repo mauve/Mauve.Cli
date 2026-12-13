@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CliOptionAttribute | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CliOptionAttribute | Mauve.Cli ">
+      
+      <meta name="description" content="Binds a named option, such as --output file.txt, to a property.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Declarations.CliOptionAttribute.html">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Declarations.CliOptionAttribute">
+
+
+
+  <h1 id="Mauve_Cli_Declarations_CliOptionAttribute" data-uid="Mauve.Cli.Declarations.CliOptionAttribute" class="text-break">
+    <span dir="auto">Class CliOptionAttribute</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Mauve</span>.<span class="xref">Cli</span>.<a class="xref" href="Mauve.Cli.Declarations.html">Declarations</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Mauve.Cli.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Binds a named option, such as <code>--output file.txt</code>, to a property.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[AttributeUsage(AttributeTargets.Property, Inherited = false)]
+public sealed class CliOptionAttribute : Attribute</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute">Attribute</a></div>
+      <div><span class="xref">CliOptionAttribute</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo-system-type)">Attribute.GetCustomAttributes(MemberInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo-system-type-system-boolean)">Attribute.GetCustomAttributes(MemberInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo)">Attribute.GetCustomAttributes(MemberInfo)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-memberinfo-system-boolean)">Attribute.GetCustomAttributes(MemberInfo, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-memberinfo-system-type)">Attribute.IsDefined(MemberInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-memberinfo-system-type-system-boolean)">Attribute.IsDefined(MemberInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-memberinfo-system-type)">Attribute.GetCustomAttribute(MemberInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-memberinfo-system-type-system-boolean)">Attribute.GetCustomAttribute(MemberInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo)">Attribute.GetCustomAttributes(ParameterInfo)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo-system-type)">Attribute.GetCustomAttributes(ParameterInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo-system-type-system-boolean)">Attribute.GetCustomAttributes(ParameterInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-parameterinfo-system-boolean)">Attribute.GetCustomAttributes(ParameterInfo, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-parameterinfo-system-type)">Attribute.IsDefined(ParameterInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-parameterinfo-system-type-system-boolean)">Attribute.IsDefined(ParameterInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-parameterinfo-system-type)">Attribute.GetCustomAttribute(ParameterInfo, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-parameterinfo-system-type-system-boolean)">Attribute.GetCustomAttribute(ParameterInfo, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module-system-type)">Attribute.GetCustomAttributes(Module, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module)">Attribute.GetCustomAttributes(Module)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module-system-boolean)">Attribute.GetCustomAttributes(Module, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-module-system-type-system-boolean)">Attribute.GetCustomAttributes(Module, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-module-system-type)">Attribute.IsDefined(Module, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-module-system-type-system-boolean)">Attribute.IsDefined(Module, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-module-system-type)">Attribute.GetCustomAttribute(Module, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-module-system-type-system-boolean)">Attribute.GetCustomAttribute(Module, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly-system-type)">Attribute.GetCustomAttributes(Assembly, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly-system-type-system-boolean)">Attribute.GetCustomAttributes(Assembly, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly)">Attribute.GetCustomAttributes(Assembly)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattributes#system-attribute-getcustomattributes(system-reflection-assembly-system-boolean)">Attribute.GetCustomAttributes(Assembly, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-assembly-system-type)">Attribute.IsDefined(Assembly, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefined#system-attribute-isdefined(system-reflection-assembly-system-type-system-boolean)">Attribute.IsDefined(Assembly, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-assembly-system-type)">Attribute.GetCustomAttribute(Assembly, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.getcustomattribute#system-attribute-getcustomattribute(system-reflection-assembly-system-type-system-boolean)">Attribute.GetCustomAttribute(Assembly, Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.equals">Attribute.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.gethashcode">Attribute.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.match">Attribute.Match(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.isdefaultattribute">Attribute.IsDefaultAttribute()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.attribute.typeid">Attribute.TypeId</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+  <h2 id="Mauve_Cli_Declarations_CliOptionAttribute_examples">Examples</h2>
+  <p>These declarations accept <code>--verbose --output result.txt --tag red --tag blue</code>:</p>
+<pre><code class="lang-csharp">using System.Collections.Generic;
+using Mauve.Cli.Declarations;
+using Mauve.Cli.Definitions;
+
+[CliCommand("tool", IsRoot = true)]
+public partial class ToolCommand
+{
+    [CliOption("verbose", ShortName = 'v', Description = "Show progress.")]
+    public bool Verbose { get; init; }
+
+    [CliOption("output", ShortName = 'o', ValueLabel = "FILE")]
+    public string Output { get; init; } = "output.txt";
+
+    [CliOption("tag", Arity = OptionArity.RepeatedSingleCollection)]
+    public required IReadOnlyList&lt;string&gt; Tags { get; init; }
+
+    [CliOption(Arity = OptionArity.OptionalScalar, BareValuePolicy = BareValuePolicy.Null)]
+    public string? Color { get; init; }
+}</code></pre>
+<p>Here <code>--color=always</code> supplies text, <code>--color</code> supplies null, and
+<code>--color always</code> leaves <code>always</code> to be parsed separately.</p>
+
+
+  <h2 id="Mauve_Cli_Declarations_CliOptionAttribute_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+On a command or option pack, use an auto-property with <code>get; init;</code>.
+The property type usually chooses the syntax: <code>bool</code> is a flag,
+<code>IReadOnlyList&lt;T&gt;</code> consumes a collection, and other types consume one value.
+The number of values consumed by one occurrence is separate from whether the option
+must occur at all: use <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_IsRequired">IsRequired</a> for required presence.
+</p>
+<p>
+An optional scalar needs a nullable type or a supported constant initializer.
+For example, <code>public int Count { get; init; } = 10;</code> uses 10 when absent,
+whereas <code>public int? Count { get; init; }</code> can remain unavailable.
+A nullable type does not by itself allow the option to be used without a value.
+Flag, counting and collection properties must not declare initializers.
+</p>
+<p>
+Use <code>[CliArgument]</code> instead for a value identified by position rather than a name.
+Add validation attributes for constraints on converted values, or
+<code>[CliConverter&lt;T&gt;]</code> for a custom text format.
+</p>
+<p>
+In a standalone directive, this attribute has a different binding role: mark a
+<code>partial</code>, get-only property to receive one of the directive's ordered bare values.
+Users supply <code>[audit:label]</code>, not <code>[audit:--label value]</code>.
+</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute__ctor_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.#ctor*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute__ctor_System_String_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.#ctor(System.String)">
+    <span dir="auto">CliOptionAttribute(string?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Binds a named option, such as <code>--output file.txt</code>, to a property.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CliOptionAttribute(string? name = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The long option name, normally written without <code>--</code>.
+Omit it to infer a hyphen-separated lowercase name from the property, unless
+<a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_ShortName">ShortName</a> is set, in which case omitting the name creates a short-only option.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute__ctor_System_String__examples">Examples</h4>
+  <p>These declarations accept <code>--verbose --output result.txt --tag red --tag blue</code>:</p>
+<pre><code class="lang-csharp">using System.Collections.Generic;
+using Mauve.Cli.Declarations;
+using Mauve.Cli.Definitions;
+
+[CliCommand("tool", IsRoot = true)]
+public partial class ToolCommand
+{
+    [CliOption("verbose", ShortName = 'v', Description = "Show progress.")]
+    public bool Verbose { get; init; }
+
+    [CliOption("output", ShortName = 'o', ValueLabel = "FILE")]
+    public string Output { get; init; } = "output.txt";
+
+    [CliOption("tag", Arity = OptionArity.RepeatedSingleCollection)]
+    public required IReadOnlyList&lt;string&gt; Tags { get; init; }
+
+    [CliOption(Arity = OptionArity.OptionalScalar, BareValuePolicy = BareValuePolicy.Null)]
+    public string? Color { get; init; }
+}</code></pre>
+<p>Here <code>--color=always</code> supplies text, <code>--color</code> supplies null, and
+<code>--color always</code> leaves <code>always</code> to be parsed separately.</p>
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute__ctor_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+On a command or option pack, use an auto-property with <code>get; init;</code>.
+The property type usually chooses the syntax: <code>bool</code> is a flag,
+<code>IReadOnlyList&lt;T&gt;</code> consumes a collection, and other types consume one value.
+The number of values consumed by one occurrence is separate from whether the option
+must occur at all: use <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_IsRequired">IsRequired</a> for required presence.
+</p>
+<p>
+An optional scalar needs a nullable type or a supported constant initializer.
+For example, <code>public int Count { get; init; } = 10;</code> uses 10 when absent,
+whereas <code>public int? Count { get; init; }</code> can remain unavailable.
+A nullable type does not by itself allow the option to be used without a value.
+Flag, counting and collection properties must not declare initializers.
+</p>
+<p>
+Use <code>[CliArgument]</code> instead for a value identified by position rather than a name.
+Add validation attributes for constraints on converted values, or
+<code>[CliConverter&lt;T&gt;]</code> for a custom text format.
+</p>
+<p>
+In a standalone directive, this attribute has a different binding role: mark a
+<code>partial</code>, get-only property to receive one of the directive's ordered bare values.
+Users supply <code>[audit:label]</code>, not <code>[audit:--label value]</code>.
+</p>
+</div>
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_Aliases_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Aliases*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_Aliases" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Aliases">
+    <span dir="auto">Aliases</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets alternative long names without option prefixes. The default is an empty array.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string[] Aliases { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_Aliases_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>For example, <code>[CliOption(&quot;output&quot;, Aliases = new[] { &quot;out&quot; })]</code>
+accepts both <code>--output</code> and <code>--out</code> for the same property.
+Use <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_ShortName">ShortName</a> or <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_ShortAliases">ShortAliases</a> for single-dash
+spellings such as <code>-o</code>; a one-letter long alias is still a long option.
+All spellings must be unique within the commands where the option is visible.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_AllowsNull_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.AllowsNull*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_AllowsNull" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.AllowsNull">
+    <span dir="auto">AllowsNull</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the bound value is allowed to be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AllowsNull { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_AllowsNull_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The generator already allows null for nullable scalar or element types.
+Setting this to true still requires a compatible nullable type; it does not turn
+an <code>int</code> property into <code>int?</code>. Setting false does not override
+nullable-type inference. This controls value validity, not required presence or
+token consumption; use <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_IsRequired">IsRequired</a> or <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_Arity">Arity</a> for those.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_Arity_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Arity*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_Arity" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Arity">
+    <span dir="auto">Arity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets how an occurrence consumes values. Omit it to infer the behavior from the property type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OptionArity Arity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.OptionArity.html">OptionArity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_Arity_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The available choices are:</p>
+<ul><li><code>RequiredScalar</code>: consume one value, as in <code>--count 3</code> or <code>--count=3</code>. This does not make the option required.</li><li><code>OptionalScalar</code>: consume only an inline value, as in <code>--color=auto</code>. A bare occurrence needs <code>BareValuePolicy.Null</code> and a nullable property.</li><li><code>BooleanFlag</code>: a <code>bool</code> switch, such as <code>--verbose</code>, which is false when absent and true when supplied bare. This is inferred for <code>bool</code>, not <code>bool?</code>.</li><li><code>RepeatedSingleCollection</code>: each occurrence adds one item, as in <code>--tag red --tag blue</code>.</li><li><code>GreedyCollection</code>: each occurrence takes one or more adjacent values, as in <code>--tag red blue</code>; later occurrences append more items. This is inferred for <code>IReadOnlyList&lt;T&gt;</code>.</li><li><code>Counting</code>: each valueless occurrence increments an <code>int</code> or <code>int?</code>, as in <code>-v -v</code>. The count starts at zero.</li></ul>
+<p>
+Collection modes require <code>IReadOnlyList&lt;T&gt;</code>. Other types infer
+<code>RequiredScalar</code>. Command-line collection items are separate values:
+<code>--tag red,blue</code> supplies one string, not two automatically split strings.
+</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_BareValuePolicy_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.BareValuePolicy*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_BareValuePolicy" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.BareValuePolicy">
+    <span dir="auto">BareValuePolicy</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets what happens when an optional-valued option is present without an inline value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BareValuePolicy BareValuePolicy { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.BareValuePolicy.html">BareValuePolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_BareValuePolicy_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+For declarative <code>OptionArity.OptionalScalar</code>, explicitly select
+<code>BareValuePolicy.Null</code> and use a nullable property. The bare option then
+supplies null; an absent option still follows its separate absent/default behavior.
+</p>
+<p>
+Leave this at <code>Unspecified</code> for other arities. The enum also contains
+<code>Constant</code> and <code>Factory</code>, but the attribute does not supply their
+values or callbacks; use explicit option definitions for those policies.
+A property initializer supplies an absent default, not a bare-option value.
+</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_Description_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Description*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_Description" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Description">
+    <span dir="auto">Description</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the explanation shown for this option in help.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Description { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_Description_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>If omitted, the property's XML <code>summary</code> supplies the text.
+Explicit null or empty text overrides that summary. Describe what the option does,
+for example <code>Description = &quot;Write the report to this file.&quot;</code>;
+use <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_ValueLabel">ValueLabel</a> for the short value placeholder.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableBinding_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.EnvironmentVariableBinding*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableBinding" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.EnvironmentVariableBinding">
+    <span dir="auto">EnvironmentVariableBinding</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether this option may receive its value from an environment variable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EnvironmentVariableBinding EnvironmentVariableBinding { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.EnvironmentVariableBinding.html">EnvironmentVariableBinding</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableBinding_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+<code>Inherit</code>, the default, follows the host's default eligibility policy.
+<code>Enabled</code> opts this option in and <code>Disabled</code> opts it out.
+All choices still require the host to enable the feature with
+<code>new CliHostOptions(enableEnvironmentVariables: true)</code>.
+The attribute alone never turns environment lookup on.
+</p>
+<p>
+Explicit command-line input wins over environment input, which wins over a
+declared default. Valid environment input can satisfy requiredness and runs through
+normal conversion and validation. Environment binding is part of invocation;
+directly parsing argv with <code>CliParser.Parse</code> does not read the environment.
+Environment collection values use CSV, unlike separate argv collection tokens.
+</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableName_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.EnvironmentVariableName*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableName" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.EnvironmentVariableName">
+    <span dir="auto">EnvironmentVariableName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the complete environment-variable name to use instead of an inferred name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? EnvironmentVariableName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableName_examples">Examples</h4>
+  <p>With environment binding enabled by the host, read <code>SERVICE_TOKEN</code> when
+the option is absent from argv:</p>
+<pre><code class="lang-csharp">[CliOption(EnvironmentVariableBinding = EnvironmentVariableBinding.Enabled,
+    EnvironmentVariableName = "SERVICE_TOKEN", IsSensitive = true)]
+public string? Token { get; init; }</code></pre>
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableName_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>When null, the name comes from the host prefix (by default the root command name)
+and canonical long option name, uppercased with hyphens replaced by underscores.
+For root <code>my-tool</code> and option <code>output-file</code>, that is
+<code>MY_TOOL_OUTPUT_FILE</code>. An explicit name is used as-is, with no prefix.
+Short-only options need an explicit name. Setting a name does not enable binding;
+<a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_EnvironmentVariableBinding">EnvironmentVariableBinding</a> and the host policy still apply.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_IsHidden_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.IsHidden*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_IsHidden" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.IsHidden">
+    <span dir="auto">IsHidden</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether help and completion omit this option. The default is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsHidden { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_IsHidden_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The option remains accepted when supplied. Hidden names use a generic label in
+default diagnostics. This is a discoverability setting, not access control;
+use <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_IsSensitive">IsSensitive</a> to mark values that must not be advertised.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_IsRequired_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.IsRequired*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_IsRequired" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.IsRequired">
+    <span dir="auto">IsRequired</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the user must supply this option, overriding inferred requiredness when explicitly set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsRequired { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_IsRequired_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+If omitted, requiredness comes from the C# <code>required</code> modifier or
+<code>System.ComponentModel.DataAnnotations.RequiredAttribute</code>; otherwise the
+option is optional. <code>IsRequired = false</code> explicitly overrides those markers.
+</p>
+<p>
+For example, <code>[CliOption(IsRequired = true)] public int Count { get; init; }</code>
+requires an occurrence but still accepts zero. Use validation to reject particular
+values. A property initializer cannot satisfy required presence; an enabled, valid
+environment binding can. Do not confuse this with <code>Arity = RequiredScalar</code>,
+which only says a present option needs a value.
+</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_IsSensitive_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.IsSensitive*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_IsSensitive" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.IsSensitive">
+    <span dir="auto">IsSensitive</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether values should be treated as sensitive in help, completion and validation diagnostics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSensitive { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_IsSensitive_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The default is false. Use <code>IsSensitive = true</code> for passwords or tokens:
+default and allowed-value help text, value suggestions and public validation reasons
+are suppressed. The option name can still appear in help; use <a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html#Mauve_Cli_Declarations_CliOptionAttribute_IsHidden">IsHidden</a>
+to hide the option itself. This does not encrypt values, hide argv from the operating
+system or redact your own output. Parsed values remain available to application code.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_Name_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Name*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_Name" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Name">
+    <span dir="auto">Name</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the supplied long name, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for an inferred or short-only name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_Name_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p><code>[CliOption]</code> on <code>OutputFile</code> creates <code>--output-file</code>.
+<code>[CliOption(&quot;out&quot;)]</code> creates <code>--out</code>.
+<code>[CliOption(ShortName = 'o')]</code> creates only <code>-o</code>; supply both
+a name and a short name to expose both spellings. The generated definitions store
+names without prefixes, allowing host syntax settings to choose the prefixes.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_Scope_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Scope*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_Scope" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.Scope">
+    <span dir="auto">Scope</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether this option is available only on its command or also on descendant commands.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OptionScope Scope { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.OptionScope.html">OptionScope</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_Scope_examples">Examples</h4>
+  <p>On a root with child <code>list</code>, this allows both <code>tool --verbose list</code>
+and <code>tool list --verbose</code>:</p>
+<pre><code class="lang-csharp">[CliOption(Scope = OptionScope.Inherited)]
+public bool Verbose { get; init; }</code></pre>
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_Scope_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The default, <code>OptionScope.Local</code>, makes the option valid only when its
+owner is the final selected command. <code>OptionScope.Inherited</code> makes it valid
+on the owner and descendants, before or after child-command words once the owner
+is selected. This also applies to options declared in packs.
+Inherited values are not copied onto child properties; use the invocation context
+to read an ancestor's value. A local parent option does not remain valid merely
+because it appeared before a child name.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_ShortAliases_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.ShortAliases*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_ShortAliases" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.ShortAliases">
+    <span dir="auto">ShortAliases</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets additional single-letter short names. The default is an empty array.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public char[] ShortAliases { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_ShortAliases_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>For example, <code>ShortAliases = new[] { 'V' }</code> can add <code>-V</code>
+alongside <code>ShortName = 'v'</code>. Each entry must be an ASCII letter, with
+no duplicates or repetition of the primary short name.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_ShortName_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.ShortName*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_ShortName" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.ShortName">
+    <span dir="auto">ShortName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the main single-letter short name. The default null character means no short name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public char ShortName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_ShortName_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Use an ASCII letter without a prefix, for example <code>ShortName = 'v'</code>
+for <code>-v</code>. With no explicit long name, this makes the option short-only.
+Use <code>[CliOption(&quot;verbose&quot;, ShortName = 'v')]</code> to expose both
+<code>--verbose</code> and <code>-v</code>. Short names are case-sensitive.</p>
+</div>
+
+
+
+
+  <a id="Mauve_Cli_Declarations_CliOptionAttribute_ValueLabel_" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.ValueLabel*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Declarations_CliOptionAttribute_ValueLabel" data-uid="Mauve.Cli.Declarations.CliOptionAttribute.ValueLabel">
+    <span dir="auto">ValueLabel</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the placeholder used for the option's value in help.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ValueLabel { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Declarations_CliOptionAttribute_ValueLabel_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>For example, <code>ValueLabel = &quot;FILE&quot;</code> makes help describe an output value
+as <code>FILE</code>. The default null lets help use its normal placeholder.
+This does not rename the property, change conversion or restrict accepted values.</p>
+</div>
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Mauve.Cli.Declarations | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Mauve.Cli.Declarations | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Declarations.html">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Declarations">
+
+  <h1 id="Mauve_Cli_Declarations" data-uid="Mauve.Cli.Declarations" class="text-break">Namespace Mauve.Cli.Declarations</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliAllowedValuesAttribute.html">CliAllowedValuesAttribute</a></dt>
+      <dd><p>Restricts a string to a fixed, case-sensitive set of accepted values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliArgumentAttribute.html">CliArgumentAttribute</a></dt>
+      <dd><p>Binds an unnamed command-line value to a property according to its position.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliChildAttribute-1.html">CliChildAttribute&lt;TCommand&gt;</a></dt>
+      <dd><p>Adds another command below the command carrying this attribute.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliCommandAttribute.html">CliCommandAttribute</a></dt>
+      <dd><p>Turns a partial class into a command whose options, arguments and handler are generated at build time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliConverterAttribute-1.html">CliConverterAttribute&lt;TConverter&gt;</a></dt>
+      <dd><p>Chooses how command-line text is converted into a property value.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliCrossValidatorAttribute.html">CliCrossValidatorAttribute</a></dt>
+      <dd><p>Checks a relationship between several bound properties before the selected command handler runs.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliDirectiveAttribute.html">CliDirectiveAttribute</a></dt>
+      <dd><p>Declares an action that can run before normal command processing, using bracket syntax such as <code>[notice]</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliDirectiveAttribute-1.html">CliDirectiveAttribute&lt;TDirective&gt;</a></dt>
+      <dd><p>Makes a standalone directive available to a root command and all of its children.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliHandlerAttribute.html">CliHandlerAttribute</a></dt>
+      <dd><p>Selects the instance method to run after the command's input has been converted and validated.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliLengthAttribute.html">CliLengthAttribute</a></dt>
+      <dd><p>Requires a string length or collection item count to fall between two limits, including both limits.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliMaxLengthAttribute.html">CliMaxLengthAttribute</a></dt>
+      <dd><p>Limits the length of a string or the number of items in a collection.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliMaxValueAttribute.html">CliMaxValueAttribute</a></dt>
+      <dd><p>Requires a numeric, date, time or duration value to be no greater than a specified bound.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliMinLengthAttribute.html">CliMinLengthAttribute</a></dt>
+      <dd><p>Requires at least a specified string length or number of collection items.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliMinValueAttribute.html">CliMinValueAttribute</a></dt>
+      <dd><p>Requires a numeric, date, time or duration value to be at least a specified bound.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliNotEmptyAttribute.html">CliNotEmptyAttribute</a></dt>
+      <dd><p>Rejects null, empty or whitespace-only strings, or null and empty collections.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliOptionAttribute.html">CliOptionAttribute</a></dt>
+      <dd><p>Binds a named option, such as <code>--output file.txt</code>, to a property.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliOptionPackAttribute.html">CliOptionPackAttribute</a></dt>
+      <dd><p>Groups reusable option properties into a partial class that commands receive through their constructors.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliParentAttribute-1.html">CliParentAttribute&lt;TCommand&gt;</a></dt>
+      <dd><p>Attaches the command carrying this attribute below another command.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliRangeAttribute.html">CliRangeAttribute</a></dt>
+      <dd><p>Requires a numeric, date, time or duration value to be between two bounds, including both endpoints.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliValidatorAttribute-1.html">CliValidatorAttribute&lt;TProvider&gt;</a></dt>
+      <dd><p>Uses your own rule to validate a converted property value or each item in a collection.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Mauve.Cli.Declarations.CliValidationTarget.html">CliValidationTarget</a></dt>
+      <dd><p>Chooses whether a validation rule checks the complete property value or each item in a collection.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

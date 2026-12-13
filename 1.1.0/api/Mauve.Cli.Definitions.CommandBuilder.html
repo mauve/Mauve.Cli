@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CommandBuilder | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CommandBuilder | Mauve.Cli ">
+      
+      <meta name="description" content="Builds a command graph that can be validated into an immutable model.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Definitions.CommandBuilder">
+
+
+
+  <h1 id="Mauve_Cli_Definitions_CommandBuilder" data-uid="Mauve.Cli.Definitions.CommandBuilder" class="text-break">
+    <span dir="auto">Class CommandBuilder</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Mauve</span>.<span class="xref">Cli</span>.<a class="xref" href="Mauve.Cli.Definitions.html">Definitions</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Mauve.Cli.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Builds a command graph that can be validated into an immutable model.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CommandBuilder</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CommandBuilder</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder__ctor_" data-uid="Mauve.Cli.Definitions.CommandBuilder.#ctor*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder__ctor_System_String_" data-uid="Mauve.Cli.Definitions.CommandBuilder.#ctor(System.String)">
+    <span dir="auto">CommandBuilder(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a command builder.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The canonical name or root display label.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_Description_" data-uid="Mauve.Cli.Definitions.CommandBuilder.Description*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_Description" data-uid="Mauve.Cli.Definitions.CommandBuilder.Description">
+    <span dir="auto">Description</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the short description.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Description { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_IsHidden_" data-uid="Mauve.Cli.Definitions.CommandBuilder.IsHidden*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_IsHidden" data-uid="Mauve.Cli.Definitions.CommandBuilder.IsHidden">
+    <span dir="auto">IsHidden</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether ordinary help and completion hide this command.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsHidden { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_LongDescription_" data-uid="Mauve.Cli.Definitions.CommandBuilder.LongDescription*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_LongDescription" data-uid="Mauve.Cli.Definitions.CommandBuilder.LongDescription">
+    <span dir="auto">LongDescription</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the long description.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? LongDescription { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_Name_" data-uid="Mauve.Cli.Definitions.CommandBuilder.Name*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_Name" data-uid="Mauve.Cli.Definitions.CommandBuilder.Name">
+    <span dir="auto">Name</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the canonical name or root display label.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddAlias_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddAlias*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddAlias_System_String_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddAlias(System.String)">
+    <span dir="auto">AddAlias(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an alias to this command.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddAlias(string alias)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>alias</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The command alias.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddChild_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddChild*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddChild_Mauve_Cli_Definitions_CommandBuilder_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddChild(Mauve.Cli.Definitions.CommandBuilder)">
+    <span dir="auto">AddChild(CommandBuilder)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a child command.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddChild(CommandBuilder child)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>child</code> <a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>The child builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddConverters_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddConverters*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddConverters_Mauve_Cli_Conversion_ConverterRegistry_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddConverters(Mauve.Cli.Conversion.ConverterRegistry)">
+    <span dir="auto">AddConverters(ConverterRegistry)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an immutable registry to the model root, rejecting duplicates.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddConverters(ConverterRegistry converters)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>converters</code> <a class="xref" href="Mauve.Cli.Conversion.ConverterRegistry.html">ConverterRegistry</a></dt>
+    <dd><p>The model-wide registry.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddCrossValidator_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddCrossValidator*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddCrossValidator_Mauve_Cli_Validation_CrossValueValidator_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddCrossValidator(Mauve.Cli.Validation.CrossValueValidator)">
+    <span dir="auto">AddCrossValidator(CrossValueValidator)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an ordered cross-value validator for this command.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddCrossValidator(CrossValueValidator validator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>validator</code> <a class="xref" href="Mauve.Cli.Validation.CrossValueValidator.html">CrossValueValidator</a></dt>
+    <dd><p>The validator callback.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddDirective_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddDirective*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddDirective_Mauve_Cli_Definitions_DirectiveBuilder_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddDirective(Mauve.Cli.Definitions.DirectiveBuilder)">
+    <span dir="auto">AddDirective(DirectiveBuilder)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a directive available across the command tree.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddDirective(DirectiveBuilder directive)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>directive</code> <a class="xref" href="Mauve.Cli.Definitions.DirectiveBuilder.html">DirectiveBuilder</a></dt>
+    <dd><p>The directive registration.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddExample_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddExample*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddExample_System_String_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddExample(System.String)">
+    <span dir="auto">AddExample(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an ordered, single-line shell invocation example.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddExample(string example)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>example</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Inert example text, optionally containing a standalone executable placeholder <code>$0</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddOption_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddOption*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddOption_Mauve_Cli_Definitions_OptionDefinition_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddOption(Mauve.Cli.Definitions.OptionDefinition)">
+    <span dir="auto">AddOption(OptionDefinition)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an option definition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddOption(OptionDefinition option)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>option</code> <a class="xref" href="Mauve.Cli.Definitions.OptionDefinition.html">OptionDefinition</a></dt>
+    <dd><p>The option definition.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddPack_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddPack*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddPack_System_String_Mauve_Cli_Definitions_OptionPackBuilder_System_String_System_String_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddPack(System.String,Mauve.Cli.Definitions.OptionPackBuilder,System.String,System.String)">
+    <span dir="auto">AddPack(string, OptionPackBuilder, string?, string?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a reusable option pack with an explicit identity key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddPack(string key, OptionPackBuilder pack, string? title = null, string? description = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The inclusion key, unique among this command's packs.</p>
+</dd>
+    <dt><code>pack</code> <a class="xref" href="Mauve.Cli.Definitions.OptionPackBuilder.html">OptionPackBuilder</a></dt>
+    <dd><p>The pack builder.</p>
+</dd>
+    <dt><code>title</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>An optional help-group title.</p>
+</dd>
+    <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>An optional help-group description.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_AddPositional_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddPositional*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_AddPositional_Mauve_Cli_Definitions_PositionalDefinition_" data-uid="Mauve.Cli.Definitions.CommandBuilder.AddPositional(Mauve.Cli.Definitions.PositionalDefinition)">
+    <span dir="auto">AddPositional(PositionalDefinition)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a positional argument definition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder AddPositional(PositionalDefinition positional)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>positional</code> <a class="xref" href="Mauve.Cli.Definitions.PositionalDefinition.html">PositionalDefinition</a></dt>
+    <dd><p>The positional argument definition.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_RegisterConverter_" data-uid="Mauve.Cli.Definitions.CommandBuilder.RegisterConverter*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_RegisterConverter__1_Mauve_Cli_Conversion_ValueConverter___0__System_Boolean_" data-uid="Mauve.Cli.Definitions.CommandBuilder.RegisterConverter``1(Mauve.Cli.Conversion.ValueConverter{``0},System.Boolean)">
+    <span dir="auto">RegisterConverter&lt;T&gt;(ValueConverter&lt;T&gt;, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a model-wide converter on the command root.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder RegisterConverter&lt;T&gt;(ValueConverter&lt;T&gt; converter, bool completionSafe = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>converter</code> <a class="xref" href="Mauve.Cli.Conversion.ValueConverter-1.html">ValueConverter</a>&lt;T&gt;</dt>
+    <dd><p>The application callback.</p>
+</dd>
+    <dt><code>completionSafe</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether completion may invoke this callback.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The converter target type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_RegisterConverter_" data-uid="Mauve.Cli.Definitions.CommandBuilder.RegisterConverter*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_RegisterConverter__2_System_Boolean_" data-uid="Mauve.Cli.Definitions.CommandBuilder.RegisterConverter``2(System.Boolean)">
+    <span dir="auto">RegisterConverter&lt;T, TConverter&gt;(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a statically referenced provider on the model root.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder RegisterConverter&lt;T, TConverter&gt;(bool completionSafe = false) where TConverter : ICliValueConverter&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>completionSafe</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether completion may invoke this provider.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The converter target type.</p>
+</dd>
+    <dt><code>TConverter</code></dt>
+    <dd><p>The provider type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_RegisterUnion_" data-uid="Mauve.Cli.Definitions.CommandBuilder.RegisterUnion*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_RegisterUnion__1_System_Action_Mauve_Cli_Conversion_UnionConverterBuilder___0___" data-uid="Mauve.Cli.Definitions.CommandBuilder.RegisterUnion``1(System.Action{Mauve.Cli.Conversion.UnionConverterBuilder{``0}})">
+    <span dir="auto">RegisterUnion&lt;TUnion&gt;(Action&lt;UnionConverterBuilder&lt;TUnion&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers explicit ordered union case constructors on the model root.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder RegisterUnion&lt;TUnion&gt;(Action&lt;UnionConverterBuilder&lt;TUnion&gt;&gt; configure) where TUnion : IUnion</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Mauve.Cli.Conversion.UnionConverterBuilder-1.html">UnionConverterBuilder</a>&lt;TUnion&gt;&gt;</dt>
+    <dd><p>Declares the ordered cases.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TUnion</code></dt>
+    <dd><p>The union type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_SetHandler_" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetHandler*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_SetHandler_System_Action_Mauve_Cli_Invocation_CommandInvocationContext_System_Threading_CancellationToken__" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetHandler(System.Action{Mauve.Cli.Invocation.CommandInvocationContext,System.Threading.CancellationToken})">
+    <span dir="auto">SetHandler(Action&lt;CommandInvocationContext, CancellationToken&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a synchronous handler with no application exit code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder SetHandler(Action&lt;CommandInvocationContext, CancellationToken&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CommandInvocationContext.html">CommandInvocationContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>&gt;</dt>
+    <dd><p>The handler to invoke after successful validation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_SetHandler_" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetHandler*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_SetHandler_System_Func_Mauve_Cli_Invocation_CommandInvocationContext_System_Threading_CancellationToken_System_Int32__" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetHandler(System.Func{Mauve.Cli.Invocation.CommandInvocationContext,System.Threading.CancellationToken,System.Int32})">
+    <span dir="auto">SetHandler(Func&lt;CommandInvocationContext, CancellationToken, int&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a synchronous handler that returns an application exit code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder SetHandler(Func&lt;CommandInvocationContext, CancellationToken, int&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CommandInvocationContext.html">CommandInvocationContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd><p>The handler to invoke after successful validation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_SetTaskHandler_" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetTaskHandler*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_SetTaskHandler_System_Func_Mauve_Cli_Invocation_CommandInvocationContext_System_Threading_CancellationToken_System_Threading_Tasks_Task__" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetTaskHandler(System.Func{Mauve.Cli.Invocation.CommandInvocationContext,System.Threading.CancellationToken,System.Threading.Tasks.Task})">
+    <span dir="auto">SetTaskHandler(Func&lt;CommandInvocationContext, CancellationToken, Task&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an asynchronous handler with no application exit code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder SetTaskHandler(Func&lt;CommandInvocationContext, CancellationToken, Task&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CommandInvocationContext.html">CommandInvocationContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a>&gt;</dt>
+    <dd><p>The handler to invoke after successful validation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_SetTaskHandlerWithExitCode_" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetTaskHandlerWithExitCode*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_SetTaskHandlerWithExitCode_System_Func_Mauve_Cli_Invocation_CommandInvocationContext_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_Int32___" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetTaskHandlerWithExitCode(System.Func{Mauve.Cli.Invocation.CommandInvocationContext,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.Int32}})">
+    <span dir="auto">SetTaskHandlerWithExitCode(Func&lt;CommandInvocationContext, CancellationToken, Task&lt;int&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an asynchronous task handler that returns an application exit code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder SetTaskHandlerWithExitCode(Func&lt;CommandInvocationContext, CancellationToken, Task&lt;int&gt;&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CommandInvocationContext.html">CommandInvocationContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;&gt;</dt>
+    <dd><p>The handler to invoke after successful validation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_SetValueTaskHandler_" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetValueTaskHandler*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_SetValueTaskHandler_System_Func_Mauve_Cli_Invocation_CommandInvocationContext_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask__" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetValueTaskHandler(System.Func{Mauve.Cli.Invocation.CommandInvocationContext,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask})">
+    <span dir="auto">SetValueTaskHandler(Func&lt;CommandInvocationContext, CancellationToken, ValueTask&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an asynchronous value-task handler with no application exit code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder SetValueTaskHandler(Func&lt;CommandInvocationContext, CancellationToken, ValueTask&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CommandInvocationContext.html">CommandInvocationContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a>&gt;</dt>
+    <dd><p>The handler to invoke after successful validation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_CommandBuilder_SetValueTaskHandlerWithExitCode_" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetValueTaskHandlerWithExitCode*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_CommandBuilder_SetValueTaskHandlerWithExitCode_System_Func_Mauve_Cli_Invocation_CommandInvocationContext_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask_System_Int32___" data-uid="Mauve.Cli.Definitions.CommandBuilder.SetValueTaskHandlerWithExitCode(System.Func{Mauve.Cli.Invocation.CommandInvocationContext,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask{System.Int32}})">
+    <span dir="auto">SetValueTaskHandlerWithExitCode(Func&lt;CommandInvocationContext, CancellationToken, ValueTask&lt;int&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an asynchronous value-task handler that returns an application exit code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CommandBuilder SetValueTaskHandlerWithExitCode(Func&lt;CommandInvocationContext, CancellationToken, ValueTask&lt;int&gt;&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CommandInvocationContext.html">CommandInvocationContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;&gt;</dt>
+    <dd><p>The handler to invoke after successful validation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.CommandBuilder.html">CommandBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

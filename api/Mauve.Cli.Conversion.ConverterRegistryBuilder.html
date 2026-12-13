@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ConverterRegistryBuilder | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ConverterRegistryBuilder | Mauve.Cli ">
+      
+      <meta name="description" content="Builds an immutable registry of explicitly declared converters.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Conversion.ConverterRegistryBuilder.html">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder">
+
+
+
+  <h1 id="Mauve_Cli_Conversion_ConverterRegistryBuilder" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder" class="text-break">
+    <span dir="auto">Class ConverterRegistryBuilder</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Mauve</span>.<span class="xref">Cli</span>.<a class="xref" href="Mauve.Cli.Conversion.html">Conversion</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Mauve.Cli.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Builds an immutable registry of explicitly declared converters.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ConverterRegistryBuilder</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ConverterRegistryBuilder</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder__ctor_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.#ctor*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder__ctor" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.#ctor">
+    <span dir="auto">ConverterRegistryBuilder()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Add_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Add*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Add_Mauve_Cli_Conversion_ConverterRegistry_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Add(Mauve.Cli.Conversion.ConverterRegistry)">
+    <span dir="auto">Add(ConverterRegistry)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds an immutable registry, rejecting duplicate exact target types.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder Add(ConverterRegistry registry)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>registry</code> <a class="xref" href="Mauve.Cli.Conversion.ConverterRegistry.html">ConverterRegistry</a></dt>
+    <dd><p>The registry to include.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistryBuilder.html">ConverterRegistryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Build_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Build*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Build" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Build">
+    <span dir="auto">Build()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an immutable registry snapshot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistry Build()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistry.html">ConverterRegistry</a></dt>
+    <dd><p>A converter registry.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Register_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Register*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Register__1_Mauve_Cli_Conversion_ValueConverter___0__" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Register``1(Mauve.Cli.Conversion.ValueConverter{``0})">
+    <span dir="auto">Register&lt;T&gt;(ValueConverter&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers one converter for an exact target type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder Register&lt;T&gt;(ValueConverter&lt;T&gt; converter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>converter</code> <a class="xref" href="Mauve.Cli.Conversion.ValueConverter-1.html">ValueConverter</a>&lt;T&gt;</dt>
+    <dd><p>The converter callback.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistryBuilder.html">ConverterRegistryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The converter target type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Register_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Register*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_Register__2_System_Boolean_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.Register``2(System.Boolean)">
+    <span dir="auto">Register&lt;T, TConverter&gt;(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a statically referenced converter provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder Register&lt;T, TConverter&gt;(bool completionSafe = false) where TConverter : ICliValueConverter&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>completionSafe</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether completion may execute the provider.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistryBuilder.html">ConverterRegistryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The exact target type.</p>
+</dd>
+    <dt><code>TConverter</code></dt>
+    <dd><p>The converter provider.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterCompletionSafe_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterCompletionSafe*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterCompletionSafe__1_Mauve_Cli_Conversion_ValueConverter___0__" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterCompletionSafe``1(Mauve.Cli.Conversion.ValueConverter{``0})">
+    <span dir="auto">RegisterCompletionSafe&lt;T&gt;(ValueConverter&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a converter whose callback is safe to invoke while resolving completion context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder RegisterCompletionSafe&lt;T&gt;(ValueConverter&lt;T&gt; converter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>converter</code> <a class="xref" href="Mauve.Cli.Conversion.ValueConverter-1.html">ValueConverter</a>&lt;T&gt;</dt>
+    <dd><p>The converter callback.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistryBuilder.html">ConverterRegistryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The converter target type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterEnum_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterEnum*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterEnum__1_System_Collections_Generic_IEnumerable_System_Collections_Generic_KeyValuePair_System_String___0___" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterEnum``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,``0}})">
+    <span dir="auto">RegisterEnum&lt;TEnum&gt;(IEnumerable&lt;KeyValuePair&lt;string, TEnum&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an explicit ordinal name map for an enum type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder RegisterEnum&lt;TEnum&gt;(IEnumerable&lt;KeyValuePair&lt;string, TEnum&gt;&gt; values) where TEnum : struct, Enum</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, TEnum&gt;&gt;</dt>
+    <dd><p>The exact accepted names and values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistryBuilder.html">ConverterRegistryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TEnum</code></dt>
+    <dd><p>The enum type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterNullable_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterNullable*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterNullable__1" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterNullable``1">
+    <span dir="auto">RegisterNullable&lt;T&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a statically typed nullable adapter for an existing value converter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder RegisterNullable&lt;T&gt;() where T : struct</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistryBuilder.html">ConverterRegistryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The underlying value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterUnion_" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterUnion*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Conversion_ConverterRegistryBuilder_RegisterUnion__1_System_Action_Mauve_Cli_Conversion_UnionConverterBuilder___0___" data-uid="Mauve.Cli.Conversion.ConverterRegistryBuilder.RegisterUnion``1(System.Action{Mauve.Cli.Conversion.UnionConverterBuilder{``0}})">
+    <span dir="auto">RegisterUnion&lt;TUnion&gt;(Action&lt;UnionConverterBuilder&lt;TUnion&gt;&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers an ordered union converter without inspecting runtime metadata.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConverterRegistryBuilder RegisterUnion&lt;TUnion&gt;(Action&lt;UnionConverterBuilder&lt;TUnion&gt;&gt; configure) where TUnion : IUnion</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configure</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Mauve.Cli.Conversion.UnionConverterBuilder-1.html">UnionConverterBuilder</a>&lt;TUnion&gt;&gt;</dt>
+    <dd><p>Declares the ordered case constructors.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ConverterRegistryBuilder.html">ConverterRegistryBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TUnion</code></dt>
+    <dd><p>The union type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

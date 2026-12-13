@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>11 - XML documentation and help examples | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="11 - XML documentation and help examples | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="11---xml-documentation-and-help-examples">11 - XML documentation and help examples</h1>
+
+<blockquote>
+<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.1.0/examples/11-XmlDocumentation">examples/11-XmlDocumentation</a></p>
+</blockquote>
+<p>The declarative application derives help metadata from XML comments. The manual
+application builds the equivalent metadata with descriptions and <code>AddExample</code>.
+Neither writes todo data or contacts services.</p>
+<pre><code class="lang-sh">dotnet run --project examples/11-XmlDocumentation/Declarative -- --help
+dotnet run --project examples/11-XmlDocumentation/Declarative -- item add --help
+dotnet run --project examples/11-XmlDocumentation/Manual -- item add --help
+dotnet run --project examples/11-XmlDocumentation/Declarative -- item add --text &quot;Buy milk&quot; work
+</code></pre>
+<p>Command <code>&lt;summary&gt;</code> and <code>&lt;remarks&gt;</code> become short and long descriptions.
+Option and positional <code>&lt;summary&gt;</code> becomes their description. Pack <code>&lt;summary&gt;</code>
+becomes its title and <code>&lt;remarks&gt;</code> its description. Explicit attribute arguments
+win, including empty text or null; <code>--dry-run</code> therefore displays
+<code>Attribute description wins.</code> rather than its XML description.</p>
+<p>One invocation per <code>&lt;example&gt;&lt;code&gt;...&lt;/code&gt;&lt;/example&gt;</code> is a shell example by
+default. <code>language=&quot;shell&quot;</code> states this explicitly. Other languages, including
+the example's <code>language=&quot;csharp&quot;</code> block, stay in XML documentation and do not
+appear in help. Multiline C# blocks are fine; shell blocks contain one
+nonempty line, optionally surrounded by documentation indentation.</p>
+<p>The nested add command's help contains:</p>
+<pre><code class="lang-text">Usage: &lt;actual-executable&gt; item add [OPTIONS] [category]
+
+  Add a todo item.
+
+  Attribute metadata overrides XML text when both are present.
+
+Examples:
+  todo item add --text AAA
+  &lt;actual-executable&gt; item add --text &quot;Buy milk&quot; work
+</code></pre>
+<p>The <code>add</code> prefix acquires the missing canonical ancestors automatically.
+Standalone <code>$0</code> is only the binary name from process argv zero, not a declared
+application command. The second example is authored as
+<code>$0 add --text &quot;Buy milk&quot; work</code>; expansion inserts <code>item</code> between the binary
+and <code>add</code>. The actual executable value depends on the launch method. In
+examples, an executable longer than 30 characters is displayed as <code>.../</code>
+followed by its final path component.
+<code>CliHostOptions(executableName: &quot;todo-cli&quot;)</code> provides an explicit display name;
+direct <code>HelpDocument.Create</code> uses the root label as its fallback.</p>
+<p>Existing OptionPack behavior is unchanged: the Output group appears in root
+help, and its explicitly inherited <code>--verbose</code> option also appears in child
+help. Examples are inert display text, not executable shell scripts.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

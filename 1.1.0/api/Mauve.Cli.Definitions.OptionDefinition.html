@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class OptionDefinition | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class OptionDefinition | Mauve.Cli ">
+      
+      <meta name="description" content="Describes one option independently of any parse invocation.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Definitions.OptionDefinition">
+
+
+
+  <h1 id="Mauve_Cli_Definitions_OptionDefinition" data-uid="Mauve.Cli.Definitions.OptionDefinition" class="text-break">
+    <span dir="auto">Class OptionDefinition</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Mauve</span>.<span class="xref">Cli</span>.<a class="xref" href="Mauve.Cli.Definitions.html">Definitions</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Mauve.Cli.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Describes one option independently of any parse invocation.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class OptionDefinition</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">OptionDefinition</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition__ctor_" data-uid="Mauve.Cli.Definitions.OptionDefinition.#ctor*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition__ctor_System_String_System_Type_Mauve_Cli_Definitions_OptionArity_System_Collections_Generic_IEnumerable_Mauve_Cli_Definitions_OptionAlias__System_Type_System_Boolean_System_Boolean_System_String_System_String_System_Boolean_System_Boolean_Mauve_Cli_Definitions_BareValuePolicy_System_Object_System_Func_System_Object__Mauve_Cli_Definitions_DefaultValuePolicy_System_Object_System_Func_System_Object__System_Collections_Generic_IEnumerable_Mauve_Cli_Validation_IValueValidator__System_String_Mauve_Cli_Definitions_OptionDisplayGroup_Mauve_Cli_Definitions_OptionScope_Mauve_Cli_Conversion_ValueConverterRegistration_System_Nullable_System_Char__System_Collections_Generic_IEnumerable_System_Char__Mauve_Cli_Definitions_EnvironmentVariableBinding_System_String_" data-uid="Mauve.Cli.Definitions.OptionDefinition.#ctor(System.String,System.Type,Mauve.Cli.Definitions.OptionArity,System.Collections.Generic.IEnumerable{Mauve.Cli.Definitions.OptionAlias},System.Type,System.Boolean,System.Boolean,System.String,System.String,System.Boolean,System.Boolean,Mauve.Cli.Definitions.BareValuePolicy,System.Object,System.Func{System.Object},Mauve.Cli.Definitions.DefaultValuePolicy,System.Object,System.Func{System.Object},System.Collections.Generic.IEnumerable{Mauve.Cli.Validation.IValueValidator},System.String,Mauve.Cli.Definitions.OptionDisplayGroup,Mauve.Cli.Definitions.OptionScope,Mauve.Cli.Conversion.ValueConverterRegistration,System.Nullable{System.Char},System.Collections.Generic.IEnumerable{System.Char},Mauve.Cli.Definitions.EnvironmentVariableBinding,System.String)">
+    <span dir="auto">OptionDefinition(string?, Type, OptionArity, IEnumerable&lt;OptionAlias&gt;?, Type?, bool, bool, string?, string?, bool, bool, BareValuePolicy, object?, Func&lt;object?&gt;?, DefaultValuePolicy, object?, Func&lt;object?&gt;?, IEnumerable&lt;IValueValidator&gt;?, string?, OptionDisplayGroup?, OptionScope, ValueConverterRegistration?, char?, IEnumerable&lt;char&gt;?, EnvironmentVariableBinding, string?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an immutable option definition.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OptionDefinition(string? name, Type valueType, OptionArity arity, IEnumerable&lt;OptionAlias&gt;? aliases = null, Type? elementType = null, bool allowsNull = false, bool isRequired = false, string? description = null, string? valueLabel = null, bool isHidden = false, bool isSensitive = false, BareValuePolicy bareValuePolicy = BareValuePolicy.Unspecified, object? bareValue = null, Func&lt;object?&gt;? bareValueFactory = null, DefaultValuePolicy defaultValuePolicy = DefaultValuePolicy.None, object? defaultValue = null, Func&lt;object?&gt;? defaultValueFactory = null, IEnumerable&lt;IValueValidator&gt;? validators = null, string? defaultDisplay = null, OptionDisplayGroup? displayGroup = null, OptionScope scope = OptionScope.Local, ValueConverterRegistration? converter = null, char? shortName = null, IEnumerable&lt;char&gt;? shortAliases = null, EnvironmentVariableBinding environmentVariableBinding = EnvironmentVariableBinding.Inherit, string? environmentVariableName = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The prefix-free canonical long option name, or null for a short-only option.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd><p>The type of the option value.</p>
+</dd>
+    <dt><code>arity</code> <a class="xref" href="Mauve.Cli.Definitions.OptionArity.html">OptionArity</a></dt>
+    <dd><p>The option's token and repetition mode.</p>
+</dd>
+    <dt><code>aliases</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Mauve.Cli.Definitions.OptionAlias.html">OptionAlias</a>&gt;</dt>
+    <dd><p>Optional ordered aliases.</p>
+</dd>
+    <dt><code>elementType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd><p>The element type for collection options.</p>
+</dd>
+    <dt><code>allowsNull</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether this definition permits a null value.</p>
+</dd>
+    <dt><code>isRequired</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether an occurrence is required.</p>
+</dd>
+    <dt><code>description</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional display description.</p>
+</dd>
+    <dt><code>valueLabel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional display label for a value.</p>
+</dd>
+    <dt><code>isHidden</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether ordinary help and completion hide this option.</p>
+</dd>
+    <dt><code>isSensitive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether values must be treated as sensitive.</p>
+</dd>
+    <dt><code>bareValuePolicy</code> <a class="xref" href="Mauve.Cli.Definitions.BareValuePolicy.html">BareValuePolicy</a></dt>
+    <dd><p>The behavior for an optional option used bare.</p>
+</dd>
+    <dt><code>bareValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The constant used by <a class="xref" href="Mauve.Cli.Definitions.BareValuePolicy.html#Mauve_Cli_Definitions_BareValuePolicy_Constant">Constant</a>.</p>
+</dd>
+    <dt><code>bareValueFactory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>The factory used by <a class="xref" href="Mauve.Cli.Definitions.BareValuePolicy.html#Mauve_Cli_Definitions_BareValuePolicy_Factory">Factory</a>.</p>
+</dd>
+    <dt><code>defaultValuePolicy</code> <a class="xref" href="Mauve.Cli.Definitions.DefaultValuePolicy.html">DefaultValuePolicy</a></dt>
+    <dd><p>The behavior when this option is absent.</p>
+</dd>
+    <dt><code>defaultValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The constant used by <a class="xref" href="Mauve.Cli.Definitions.DefaultValuePolicy.html#Mauve_Cli_Definitions_DefaultValuePolicy_Constant">Constant</a>.</p>
+</dd>
+    <dt><code>defaultValueFactory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>The factory used by <a class="xref" href="Mauve.Cli.Definitions.DefaultValuePolicy.html#Mauve_Cli_Definitions_DefaultValuePolicy_Factory">Factory</a>.</p>
+</dd>
+    <dt><code>validators</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Mauve.Cli.Validation.IValueValidator.html">IValueValidator</a>&gt;</dt>
+    <dd><p>Ordered validators for available values.</p>
+</dd>
+    <dt><code>defaultDisplay</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Explicit non-sensitive text allowed in generated help.</p>
+</dd>
+    <dt><code>displayGroup</code> <a class="xref" href="Mauve.Cli.Definitions.OptionDisplayGroup.html">OptionDisplayGroup</a></dt>
+    <dd><p>Optional stable group metadata for generated help.</p>
+</dd>
+    <dt><code>scope</code> <a class="xref" href="Mauve.Cli.Definitions.OptionScope.html">OptionScope</a></dt>
+    <dd><p>Whether descendants can see this option.</p>
+</dd>
+    <dt><code>converter</code> <a class="xref" href="Mauve.Cli.Conversion.ValueConverterRegistration.html">ValueConverterRegistration</a></dt>
+    <dd><p>An exact scalar or collection-element conversion override.</p>
+</dd>
+    <dt><code>shortName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>?</dt>
+    <dd><p>The primary short option character.</p>
+</dd>
+    <dt><code>shortAliases</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</dt>
+    <dd><p>Additional short option characters.</p>
+</dd>
+    <dt><code>environmentVariableBinding</code> <a class="xref" href="Mauve.Cli.Definitions.EnvironmentVariableBinding.html">EnvironmentVariableBinding</a></dt>
+    <dd><p>Whether environment binding is enabled, disabled, or inherited from the host.</p>
+</dd>
+    <dt><code>environmentVariableName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>An optional full environment-variable name override.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_Aliases_" data-uid="Mauve.Cli.Definitions.OptionDefinition.Aliases*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_Aliases" data-uid="Mauve.Cli.Definitions.OptionDefinition.Aliases">
+    <span dir="auto">Aliases</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the ordered aliases.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;OptionAlias&gt; Aliases { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Mauve.Cli.Definitions.OptionAlias.html">OptionAlias</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_AllowedValues_" data-uid="Mauve.Cli.Definitions.OptionDefinition.AllowedValues*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_AllowedValues" data-uid="Mauve.Cli.Definitions.OptionDefinition.AllowedValues">
+    <span dir="auto">AllowedValues</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the allowed string values declared by a built-in validator, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; AllowedValues { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_AllowsNull_" data-uid="Mauve.Cli.Definitions.OptionDefinition.AllowsNull*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_AllowsNull" data-uid="Mauve.Cli.Definitions.OptionDefinition.AllowsNull">
+    <span dir="auto">AllowsNull</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this definition permits a null value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AllowsNull { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_Arity_" data-uid="Mauve.Cli.Definitions.OptionDefinition.Arity*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_Arity" data-uid="Mauve.Cli.Definitions.OptionDefinition.Arity">
+    <span dir="auto">Arity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the option's token and repetition mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OptionArity Arity { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.OptionArity.html">OptionArity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_BareValue_" data-uid="Mauve.Cli.Definitions.OptionDefinition.BareValue*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_BareValue" data-uid="Mauve.Cli.Definitions.OptionDefinition.BareValue">
+    <span dir="auto">BareValue</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the constant used by <a class="xref" href="Mauve.Cli.Definitions.BareValuePolicy.html#Mauve_Cli_Definitions_BareValuePolicy_Constant">Constant</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public object? BareValue { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_BareValueFactory_" data-uid="Mauve.Cli.Definitions.OptionDefinition.BareValueFactory*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_BareValueFactory" data-uid="Mauve.Cli.Definitions.OptionDefinition.BareValueFactory">
+    <span dir="auto">BareValueFactory</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the factory used by <a class="xref" href="Mauve.Cli.Definitions.BareValuePolicy.html#Mauve_Cli_Definitions_BareValuePolicy_Factory">Factory</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;object?&gt;? BareValueFactory { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_BareValuePolicy_" data-uid="Mauve.Cli.Definitions.OptionDefinition.BareValuePolicy*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_BareValuePolicy" data-uid="Mauve.Cli.Definitions.OptionDefinition.BareValuePolicy">
+    <span dir="auto">BareValuePolicy</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the behavior for an optional option used bare.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BareValuePolicy BareValuePolicy { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.BareValuePolicy.html">BareValuePolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_Converter_" data-uid="Mauve.Cli.Definitions.OptionDefinition.Converter*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_Converter" data-uid="Mauve.Cli.Definitions.OptionDefinition.Converter">
+    <span dir="auto">Converter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the definition-local scalar or element converter.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueConverterRegistration? Converter { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Conversion.ValueConverterRegistration.html">ValueConverterRegistration</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_DefaultDisplay_" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultDisplay*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_DefaultDisplay" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultDisplay">
+    <span dir="auto">DefaultDisplay</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets explicit display text for a declared default, when allowed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? DefaultDisplay { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_DefaultValue_" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultValue*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_DefaultValue" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultValue">
+    <span dir="auto">DefaultValue</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the constant used by <a class="xref" href="Mauve.Cli.Definitions.DefaultValuePolicy.html#Mauve_Cli_Definitions_DefaultValuePolicy_Constant">Constant</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public object? DefaultValue { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_DefaultValueFactory_" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultValueFactory*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_DefaultValueFactory" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultValueFactory">
+    <span dir="auto">DefaultValueFactory</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the factory used by <a class="xref" href="Mauve.Cli.Definitions.DefaultValuePolicy.html#Mauve_Cli_Definitions_DefaultValuePolicy_Factory">Factory</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;object?&gt;? DefaultValueFactory { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_DefaultValuePolicy_" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultValuePolicy*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_DefaultValuePolicy" data-uid="Mauve.Cli.Definitions.OptionDefinition.DefaultValuePolicy">
+    <span dir="auto">DefaultValuePolicy</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the behavior when this option is absent.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DefaultValuePolicy DefaultValuePolicy { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.DefaultValuePolicy.html">DefaultValuePolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_Description_" data-uid="Mauve.Cli.Definitions.OptionDefinition.Description*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_Description" data-uid="Mauve.Cli.Definitions.OptionDefinition.Description">
+    <span dir="auto">Description</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the display description.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Description { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_DisplayGroup_" data-uid="Mauve.Cli.Definitions.OptionDefinition.DisplayGroup*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_DisplayGroup" data-uid="Mauve.Cli.Definitions.OptionDefinition.DisplayGroup">
+    <span dir="auto">DisplayGroup</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets optional stable help-group metadata.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OptionDisplayGroup? DisplayGroup { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.OptionDisplayGroup.html">OptionDisplayGroup</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_ElementType_" data-uid="Mauve.Cli.Definitions.OptionDefinition.ElementType*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_ElementType" data-uid="Mauve.Cli.Definitions.OptionDefinition.ElementType">
+    <span dir="auto">ElementType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the collection element type, when applicable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Type? ElementType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_EnvironmentVariableBinding_" data-uid="Mauve.Cli.Definitions.OptionDefinition.EnvironmentVariableBinding*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_EnvironmentVariableBinding" data-uid="Mauve.Cli.Definitions.OptionDefinition.EnvironmentVariableBinding">
+    <span dir="auto">EnvironmentVariableBinding</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether environment-variable binding is enabled, disabled, or inherited from the host.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EnvironmentVariableBinding EnvironmentVariableBinding { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.EnvironmentVariableBinding.html">EnvironmentVariableBinding</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_EnvironmentVariableName_" data-uid="Mauve.Cli.Definitions.OptionDefinition.EnvironmentVariableName*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_EnvironmentVariableName" data-uid="Mauve.Cli.Definitions.OptionDefinition.EnvironmentVariableName">
+    <span dir="auto">EnvironmentVariableName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the optional full environment-variable name override.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? EnvironmentVariableName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_IsHidden_" data-uid="Mauve.Cli.Definitions.OptionDefinition.IsHidden*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_IsHidden" data-uid="Mauve.Cli.Definitions.OptionDefinition.IsHidden">
+    <span dir="auto">IsHidden</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether ordinary help and completion hide this option.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsHidden { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_IsRequired_" data-uid="Mauve.Cli.Definitions.OptionDefinition.IsRequired*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_IsRequired" data-uid="Mauve.Cli.Definitions.OptionDefinition.IsRequired">
+    <span dir="auto">IsRequired</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether an occurrence is required.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsRequired { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_IsSensitive_" data-uid="Mauve.Cli.Definitions.OptionDefinition.IsSensitive*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_IsSensitive" data-uid="Mauve.Cli.Definitions.OptionDefinition.IsSensitive">
+    <span dir="auto">IsSensitive</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether values must be treated as sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSensitive { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_LongName_" data-uid="Mauve.Cli.Definitions.OptionDefinition.LongName*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_LongName" data-uid="Mauve.Cli.Definitions.OptionDefinition.LongName">
+    <span dir="auto">LongName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the prefix-free canonical long name, when one is declared.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? LongName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_Name_" data-uid="Mauve.Cli.Definitions.OptionDefinition.Name*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_Name" data-uid="Mauve.Cli.Definitions.OptionDefinition.Name">
+    <span dir="auto">Name</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the canonical long option name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_Scope_" data-uid="Mauve.Cli.Definitions.OptionDefinition.Scope*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_Scope" data-uid="Mauve.Cli.Definitions.OptionDefinition.Scope">
+    <span dir="auto">Scope</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the option is local to its owner or inherited by descendants.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OptionScope Scope { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Definitions.OptionScope.html">OptionScope</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_ShortAliases_" data-uid="Mauve.Cli.Definitions.OptionDefinition.ShortAliases*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_ShortAliases" data-uid="Mauve.Cli.Definitions.OptionDefinition.ShortAliases">
+    <span dir="auto">ShortAliases</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the ordered short option aliases.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;char&gt; ShortAliases { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_ShortName_" data-uid="Mauve.Cli.Definitions.OptionDefinition.ShortName*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_ShortName" data-uid="Mauve.Cli.Definitions.OptionDefinition.ShortName">
+    <span dir="auto">ShortName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the primary short option character.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public char? ShortName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_Validators_" data-uid="Mauve.Cli.Definitions.OptionDefinition.Validators*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_Validators" data-uid="Mauve.Cli.Definitions.OptionDefinition.Validators">
+    <span dir="auto">Validators</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the ordered validators for available values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;IValueValidator&gt; Validators { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Mauve.Cli.Validation.IValueValidator.html">IValueValidator</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_ValueLabel_" data-uid="Mauve.Cli.Definitions.OptionDefinition.ValueLabel*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_ValueLabel" data-uid="Mauve.Cli.Definitions.OptionDefinition.ValueLabel">
+    <span dir="auto">ValueLabel</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the display label for a value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ValueLabel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Definitions_OptionDefinition_ValueType_" data-uid="Mauve.Cli.Definitions.OptionDefinition.ValueType*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Definitions_OptionDefinition_ValueType" data-uid="Mauve.Cli.Definitions.OptionDefinition.ValueType">
+    <span dir="auto">ValueType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the type of the option value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Type ValueType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

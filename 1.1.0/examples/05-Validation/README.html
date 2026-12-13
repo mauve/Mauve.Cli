@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>05 - Validation | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="05 - Validation | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="05---validation">05 - Validation</h1>
+
+<blockquote>
+<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.1.0/examples/05-Validation">examples/05-Validation</a></p>
+</blockquote>
+<p>The declarative and manual projects build equivalent models. Validation runs
+after conversion and defaults, before the handler. <code>--tag</code> is required;
+<code>--limit</code>, <code>--name</code>, <code>--mode</code>, and <code>--label</code> have defaults.</p>
+<p>Run either project by replacing <code>Declarative</code> with <code>Manual</code> below:</p>
+<pre><code class="lang-sh">dotnet run --project examples/05-Validation/Declarative -- --tag=ok
+dotnet run --project examples/05-Validation/Declarative -- --help
+dotnet run --project examples/05-Validation/Declarative -- --demo-completion
+</code></pre>
+<p>Help lists the allowed <code>--mode</code> values; the completion demonstration suggests
+<code>fast</code> for <code>--mode=f</code> without running validators.</p>
+<table>
+<thead>
+<tr>
+<th>Input after <code>--</code></th>
+<th>Demonstrates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--tag=ok --limit 99</code></td>
+<td>Inclusive numeric range; validation error at argument 3</td>
+</tr>
+<tr>
+<td><code>--tag=ok --start=2027-01-01</code></td>
+<td>Inclusive temporal range on a nullable date</td>
+</tr>
+<tr>
+<td><code>--tag=ok --limit=bad</code></td>
+<td>Conversion error, not a validation error</td>
+</tr>
+<tr>
+<td><code>--tag=ok --name=x</code></td>
+<td>Minimum/maximum UTF-16 string length</td>
+</tr>
+<tr>
+<td><code>--tag=ok --name=&quot;  &quot;</code></td>
+<td>Nonempty/non-whitespace validation</td>
+</tr>
+<tr>
+<td><code>--tag=ok --mode=other</code></td>
+<td>Ordinal allowed-value set</td>
+</tr>
+<tr>
+<td><code>--tag=aa --tag=bb --tag=cc --tag=dd --tag=ee</code></td>
+<td>Collection count</td>
+</tr>
+<tr>
+<td><code>--tag=ok --tag=x</code></td>
+<td>Per-item length; error at argument 2</td>
+</tr>
+<tr>
+<td><code>--tag=ok --tag=xray</code></td>
+<td>Custom per-item <code>CliValidationException</code>; error at argument 2, UTF-16 offset 7</td>
+</tr>
+<tr>
+<td><code>--tag=ok --label=blocked</code></td>
+<td>Custom whole-value validator returning a failure</td>
+</tr>
+<tr>
+<td><code>--tag=ok --mode=fast --limit=21</code></td>
+<td>Cross-value failure targeting <code>--mode</code> at argument 2</td>
+</tr>
+<tr>
+<td><code>--tag=ok &quot;&quot;</code></td>
+<td>Nonempty positional argument</td>
+</tr>
+</tbody>
+</table>
+<p>Expected input rejections return <code>ValidationFailed</code> diagnostics, including
+structured failure identifiers and token coordinates. The default CLI output
+explains the rejected constraint, including a one-based item number for
+item failures. For example, fast mode with a limit of 21 reports
+<code>Fast mode requires --limit to be at most 20.</code>, while a one-character tag
+reports <code>String length in UTF-16 code units must be between 2 and 12 (inclusive).</code>
+Custom validators can return failures or throw <code>CliValidationException</code>;
+other exceptions propagate as application faults rather than being presented
+as invalid input.</p>
+<p>Supply a public reason separately from the machine-readable failure code:</p>
+<pre><code class="lang-csharp">return ValueValidationOutcome.FailureForParameter(
+    &quot;mode.limit&quot;, 1, message: &quot;Fast mode requires --limit to be at most 20.&quot;);
+</code></pre>
+<p>The optional <code>message</code> is also available on <code>Failure</code>, <code>FailureForItem</code> and
+<code>FailureAt</code>, including when the outcome is carried by <code>CliValidationException</code>.
+Messages are bounded and sanitized for terminal display. Do not include
+secrets or raw input; sensitive and hidden targets retain generic diagnostics.
+Exception messages are never displayed automatically.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
