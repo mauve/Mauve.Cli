@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -87,6 +88,7 @@ internal sealed partial class StageCommand
         string versionBase = SiteUrl + Version + "/";
         string llms = File.ReadAllText(Llms.FullName).Replace(SiteUrl + SiteVersion.Latest + "/", versionBase, StringComparison.Ordinal);
         llms = RemoveMissingLinks(llms, versionBase, staged.Values.ToHashSet(StringComparer.Ordinal));
+        llms = ApplyTargetFrameworks(llms);
         Write("llms.txt", llms);
         Write("llms-full.txt", CreateLlmsFull(llms, documents, rewriter, versionBase, apiMetadata));
         Console.WriteLine($"Staged {documents.Count} documents for version {Version} in {Out.FullName}.");
@@ -110,6 +112,39 @@ internal sealed partial class StageCommand
 
         return string.Join('\n', lines);
     }
+
+    /// <summary>
+    /// Replaces the supported .NET versions in the llms.txt summary with the runtime target frameworks of
+    /// the documented source, so a backfilled older release does not claim frameworks it did not support.
+    /// </summary>
+    private string ApplyTargetFrameworks(string llms)
+    {
+        string project = File.ReadAllText(Path.Combine(Source.FullName, "src", "Mauve.Cli", "Mauve.Cli.csproj"));
+        string[] versions = [.. TargetFrameworkPattern().Matches(project)
+            .Select(static match => match.Groups["version"].Value)
+            .Distinct(StringComparer.Ordinal)
+            .Select(static version => System.Version.Parse(version))
+            .Order()
+            .Select(static version => ".NET " + (version.Minor == 0 ? version.Major.ToString(CultureInfo.InvariantCulture) : version.ToString()))];
+        if (versions.Length == 0)
+        {
+            throw new CliExitCodeException(2, "The documented Mauve.Cli project has no netX.Y target framework.");
+        }
+
+        string supported = versions.Length == 1
+            ? versions[0]
+            : string.Join(", ", versions[..^1]) + " and " + versions[^1];
+        Match phrase = SupportedFrameworksPattern().Match(llms);
+        return phrase.Success
+            ? string.Concat(llms.AsSpan(0, phrase.Index), "library for " + supported, llms.AsSpan(phrase.Index + phrase.Length))
+            : throw new CliExitCodeException(2, "The llms.txt summary does not state the supported .NET versions ('library for .NET ...').");
+    }
+
+    [GeneratedRegex(@"\bnet(?<version>\d+\.\d+)\b", RegexOptions.CultureInvariant)]
+    private static partial Regex TargetFrameworkPattern();
+
+    [GeneratedRegex(@"library for \.NET \d+(?:(?:, | and )\.NET \d+)*", RegexOptions.CultureInvariant)]
+    private static partial Regex SupportedFrameworksPattern();
 
     private IEnumerable<string> FindExampleReadmes()
     {

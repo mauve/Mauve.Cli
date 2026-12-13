@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace DocsTool;
@@ -25,7 +24,7 @@ internal static partial class SiteVersion
         string[] rightParts = rightCore.Split('.');
         for (int index = 0; index < 3; index++)
         {
-            int compared = ParseNumber(leftParts[index]).CompareTo(ParseNumber(rightParts[index]));
+            int compared = CompareNumber(leftParts[index], rightParts[index]);
             if (compared != 0)
             {
                 return compared;
@@ -62,13 +61,18 @@ internal static partial class SiteVersion
         bool leftNumeric = IsNumeric(left);
         bool rightNumeric = IsNumeric(right);
         return leftNumeric && rightNumeric
-            ? ParseNumber(left).CompareTo(ParseNumber(right))
+            ? CompareNumber(left, right)
             : leftNumeric != rightNumeric ? (leftNumeric ? -1 : 1) : string.CompareOrdinal(left, right);
     }
 
     private static bool IsNumeric(string value) => value.Length > 0 && value.AsSpan().IndexOfAnyExceptInRange('0', '9') < 0;
 
-    private static ulong ParseNumber(string value) => ulong.Parse(value, NumberStyles.None, CultureInfo.InvariantCulture);
+    // Numeric identifiers have no leading zeros, so a longer digit string is a larger number of any size.
+    private static int CompareNumber(string left, string right)
+    {
+        int compared = left.Length.CompareTo(right.Length);
+        return compared != 0 ? compared : string.CompareOrdinal(left, right);
+    }
 
     [GeneratedRegex(@"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-(0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?$", RegexOptions.CultureInvariant)]
     private static partial Regex SemVerPattern();

@@ -28,6 +28,8 @@ fi
 grep -q '^# Public API summary' "$site/llms-full.txt" || fail "llms-full.txt has no API summary"
 grep -q '^## Class CliInvoker' "$site/llms-full.txt" || fail "llms-full.txt API summary lacks CliInvoker"
 grep -q '^## examples/01-Hello/Declarative/Program.cs' "$site/llms-full.txt" || fail "llms-full.txt lacks example sources"
+grep -qE 'library for \.NET [0-9]+(\.[0-9]+)?( and \.NET [0-9]+(\.[0-9]+)?)?\.' "$site/llms.txt" \
+    || fail "llms.txt does not state the source's target frameworks"
 grep -q 'href="https://github.com/mauve/Mauve.Cli/tree/[^"]*/examples/01-Hello"' "$site/examples/01-Hello/README.html" \
     || fail "example page lacks a link to its source folder"
 
@@ -78,7 +80,8 @@ rm -rf "$prerelease_pages"
 publish main "$prerelease_pages"
 publish 2.0.0-alpha.2 "$prerelease_pages"
 publish 2.0.0-alpha.10 "$prerelease_pages"
-jq -e '.latest == "2.0.0-alpha.10"' "$prerelease_pages/versions.json" >/dev/null \
+publish 2.0.0-alpha.18446744073709551616 "$prerelease_pages"
+jq -e '.latest == "2.0.0-alpha.18446744073709551616"' "$prerelease_pages/versions.json" >/dev/null \
     || fail "prerelease latest selection is incorrect"
 
 if publish latest "$pages" 2>/dev/null; then
