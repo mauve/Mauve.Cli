@@ -31,6 +31,12 @@ merely to replace the honest empty baseline.
 
 Restore the pinned Tool from NuGet.org with `dotnet tool restore`, then run
 `bash scripts/verify.sh`.
+
+[llms.txt](../llms.txt) tells consumers' AI agents how the public API is meant
+to be used. When a change alters intended usage, entry points or common
+pitfalls, update its rules in the same change and run
+`bash scripts/verify-docs.sh`. Keep its links on
+`https://mauve.github.io/Mauve.Cli/latest/`; builds rewrite them per version.
 Use locked restore normally; update central package versions/locks
 intentionally. No global tool installation,
 blanket analyzer suppressions or managed-file edits.

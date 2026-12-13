@@ -1,0 +1,114 @@
+name: Publish documentation
+
+# Publishes the versioned documentation site to the gh-pages branch:
+# - a published GitHub Release publishes /<version>/ (and refreshes /latest/ and the root mirror
+#   when it is the newest stable release);
+# - a push to main publishes the /main/ preview;
+# - a manual run publishes an existing release tag, for example to backfill older versions.
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, for example v1.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.DOCS_HOSTED_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Resolve documented version
+        id: target
+        env:
+          EVENT: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          SHA: ${{ github.sha }}
+        run: |
+          case "$EVENT" in
+            push) ref="$SHA"; version=main ;;
+            release) ref="$RELEASE_TAG"; version="${RELEASE_TAG#v}" ;;
+            workflow_dispatch) ref="$INPUT_TAG"; version="${INPUT_TAG#v}" ;;
+            *) echo "Unsupported event $EVENT" >&2; exit 1 ;;
+          esac
+          if [[ "$version" != main && ! "$ref" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Expected a release tag such as v1.2.3 or v1.2.3-beta.1, got '$ref'." >&2
+            exit 1
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Check out documentation tooling
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: tooling
+      - name: Check out documented source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ steps.target.outputs.ref }}
+          path: source
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: |
+            10.0.404
+            11.0.100
+      - name: Build documentation
+        env:
+          REF: ${{ steps.target.outputs.ref }}
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          bash tooling/scripts/build-docs.sh --source source --ref "$REF" \
+            --version "$VERSION" --out "$RUNNER_TEMP/docs"
+      - name: Check out gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q pages
+          cd pages
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch -q --depth 1 origin gh-pages
+            git checkout -q -b gh-pages FETCH_HEAD
+          else
+            git checkout -q --orphan gh-pages
+          fi
+      - name: Publish version
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          dotnet run --project tooling/eng/docs/DocsTool/DocsTool.csproj -c Release --no-build -- publish \
+            --site "$RUNNER_TEMP/docs/site" --version "$VERSION" --pages pages
+      - name: Push gh-pages
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+          REF: ${{ steps.target.outputs.ref }}
+        run: |
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No documentation changes."
+            exit 0
+          fi
+          git commit -q -m "Publish documentation $VERSION from $REF"
+          git push -q origin gh-pages

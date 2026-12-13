@@ -6,7 +6,7 @@
     <authors>mauve</authors>
     <description>Build-time source generator for Mauve.Cli command-line applications.</description>
     <license type="expression">MIT</license>
-    <projectUrl>https://github.com/mauve/Mauve.Cli</projectUrl>
+    <projectUrl>https://mauve.github.io/Mauve.Cli/</projectUrl>
     <repository type="git" url="https://github.com/mauve/Mauve.Cli" commit="$repositorycommit$" />
     <readme>README.md</readme>
     <tags>cli command-line source-generator</tags>
@@ -21,6 +21,7 @@
     <file src="build/Mauve.Cli.Generators.props" target="buildTransitive" />
     <file src="build/Mauve.Cli.Generators.targets" target="buildTransitive" />
     <file src="../../README.md" target="/" />
+    <file src="$llms$" target="/" />
     <file src="../../LICENSE" target="LICENSE" />
   </files>
 </package>
