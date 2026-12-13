@@ -160,7 +160,7 @@ if (result.Outcome == ParseOutcome.Validated
   Declarative and Manual versions.
 - [XML documentation](https://mauve.github.io/Mauve.Cli/main/docs/xml-documentation.md) — using XML comments for
   generated help.
-- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/adfb5909c815ebdc12627ac084beae1338d1dde7/CONTRIBUTING.md) — repository setup and development
+- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/CONTRIBUTING.md) — repository setup and development
   workflow.
 
 ## Install
@@ -662,12 +662,29 @@ invocation result and does not apply these exception mappings. Direct
 `CliParser.Parse` parses only the supplied argument vector; it does not read
 environment variables.
 
+For application dependencies, pass an `IServiceProvider` to `CliHostOptions`
+or `CliHostOptionsBuilder.WithServices`. A handler receives the same
+per-invocation host configuration through `CommandInvocationContext`, including
+`StandardOutput`, `StandardError`, `CancellationToken`, and typed service
+lookups. Providers and writers are caller-owned; the library does not dispose
+or share them across invocations. This keeps declarative binding, parsing,
+help, and dispatch while avoiding static or ambient invocation state.
+Generated command constructors and `[CliHandler]` methods can receive typed
+services automatically, marked with `[FromService]` or the standard MVC
+`[FromServices]` attribute when preferred. Use the standard
+`FromKeyedServicesAttribute("stdout")` or `("stderr")` parameter form for the
+configured writers, or supply exact custom names for a caller-owned
+`IKeyedServiceProvider`, such as the standard Microsoft DI provider.
+
 ```sh
 dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=missing
+dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
 ```
 
 See the [Exception handling example](https://mauve.github.io/Mauve.Cli/main/examples/16-ExceptionHandling/README.md)
-for direct exit errors, central mappings, and a custom renderer.
+for direct exit errors, central mappings, and a custom renderer. See the
+[Invocation host services example](https://mauve.github.io/Mauve.Cli/main/examples/18-InvocationHostServices/README.md)
+for invocation-local writers, cancellation and application services.
 
 ## Dispatch one executable to multiple commands
 
@@ -708,7 +725,7 @@ bash scripts/verify-aot.sh
 ```
 
 See the [Commands example](https://mauve.github.io/Mauve.Cli/main/examples/02-Commands/README.md) and [AOT feature
-specification](https://github.com/mauve/Mauve.Cli/blob/adfb5909c815ebdc12627ac084beae1338d1dde7/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
+specification](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
 support check.
 
 ## Try a complete sample application
@@ -987,7 +1004,7 @@ rebuilds. The build host, project and intermediate directory must be trusted
 and protected against untrusted writers; hash checks do not make a hostile
 build directory a sandbox. Project references to the generator instead of the package must
 explicitly import its `.props` and `.targets`, as the
-[example project](https://github.com/mauve/Mauve.Cli/blob/adfb5909c815ebdc12627ac084beae1338d1dde7/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
+[example project](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
 does. Snapshots on Unix are owner-only; on Windows they inherit the
 intermediate directory's ACL. Ensure that directory is appropriately protected.
 Linux is tested; Windows and macOS include handling is not yet verified.
@@ -1021,6 +1038,20 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Invocation-local host services in declarative and explicit handlers:
+  `CliHostOptions` and `CliHostOptionsBuilder` can supply a caller-owned
+  `IServiceProvider`, while `CommandInvocationContext` exposes the configured
+  output/error writers, cancellation token, and typed service lookups without
+  static or ambient state. Generated constructors and `[CliHandler]` methods
+  also accept typed services and standard keyed
+  `FromKeyedServicesAttribute` parameters plus Mauve `FromServiceAttribute`
+  and MVC `FromServicesAttribute`; `"stdout"` and `"stderr"` resolve the
+  configured invocation writers, and custom keys use the standard
+  `IKeyedServiceProvider`. The invocation host-services example
+  covers both generated and manual command models.
+- Exact canonical or alias lookup for effective inherited options through
+  `CommandInvocationContext`, with existing owner/definition lookup and
+  provenance preserved.
 - Structured XML documentation metadata for generated and explicit command
   models and sanitized custom help renderers, including lists, code, links,
   member sections, and separate handler documentation.
@@ -1139,6 +1170,7 @@ commands to run both versions.
 | [Option sources](https://mauve.github.io/Mauve.Cli/main/examples/15-OptionSources/README.md) | Inspect whether each option came from a default, environment variable or argv |
 | [Exception handling](https://mauve.github.io/Mauve.Cli/main/examples/16-ExceptionHandling/README.md) | Direct exceptions, central mappings and a custom renderer with fluent host options |
 | [Multicall binary](https://mauve.github.io/Mauve.Cli/main/examples/17-Multicall/README.md) | Symlink-name dispatch to separate roots or an explicitly mapped child command |
+| [Invocation host services](https://mauve.github.io/Mauve.Cli/main/examples/18-InvocationHostServices/README.md) | Invocation-local writers, cancellation and application services |
 
 The focused examples print results without changing files or contacting
 services. **File utilities is the exception:** `copy` writes to the requested
@@ -2049,7 +2081,38 @@ Invalid paths, duplicate normalized executable names, and unmatched invocation
 names throw before any directive or handler runs. There is no fallback root.
 
 The repository gate runs this pair through actual symlinks after trimmed and
-NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/adfb5909c815ebdc12627ac084beae1338d1dde7/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
+NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
+
+---
+
+Source: examples/18-InvocationHostServices/README.md
+
+# 18 - Invocation host services
+
+Two applications show how a handler receives writer and application-service
+dependencies for one invocation. `Declarative` uses generated handler binding;
+`Manual` builds the same command model explicitly. The provider belongs to
+the host options and is not stored in static or ambient state.
+
+```sh
+dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
+dotnet run --project examples/18-InvocationHostServices/Manual -- Ada
+```
+
+Both print `Hello, Ada.` to the configured standard output and do not write
+to standard error. The manual example resolves its host service through
+`CommandInvocationContext.GetRequiredService<T>`. The context also exposes
+`StandardOutput`, `StandardError`, and `CancellationToken`.
+
+The declarative application additionally shows standard keyed DI injection:
+the command constructor receives a `GreetingService` registered under
+`"formal"` in Microsoft DI, and a `[CliHandler]` parameter uses
+`[FromKeyedServices("stdout")] TextWriter` to receive the configured
+invocation writer. `[FromService]` receives the unkeyed registration.
+
+The examples use caller-owned `StringWriter` instances and service providers.
+The library does not create, own, or dispose them, and concurrent invocations
+can receive different instances.
 
 ---
 
@@ -5459,6 +5522,139 @@ internal static class Program
 }
 ```
 
+## examples/18-InvocationHostServices/Declarative/Program.cs
+
+```csharp
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Mauve.Cli.Declarations;
+using Mauve.Cli.Invocation;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace InvocationHostServices.Declarative;
+
+[CliCommand("greet", IsRoot = true, Description = "Greet a name using invocation-local services.")]
+internal sealed partial class GreetCommand([FromKeyedServices("formal")] GreetingService greeting)
+{
+    [CliArgument(Description = "The name to greet.")]
+    public required string Name { get; init; }
+
+    [CliHandler]
+    internal int Run(
+        CommandInvocationContext context,
+        [FromKeyedServices("stdout")] TextWriter output,
+        [FromService] GreetingService handlerGreeting)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(handlerGreeting);
+        output.WriteLine(greeting.Create(Name));
+        return 0;
+    }
+}
+
+internal sealed class GreetingService
+{
+    internal string Create(string name) => $"Hello, {name}.";
+}
+
+internal static class Program
+{
+    private static async Task<int> Main(string[] args)
+    {
+        using StringWriter output = new();
+        using StringWriter error = new();
+        using ServiceProvider services = new ServiceCollection()
+            .AddSingleton(new GreetingService())
+            .AddKeyedSingleton("formal", new GreetingService())
+            .BuildServiceProvider();
+        CliHostOptions options = CliHostOptions.CreateWithServices(
+            standardOutput: output,
+            standardError: error,
+            services: services);
+
+        int exitCode = await CliInvoker.RunAsync<GreetCommand>(
+            args,
+            options,
+            default).ConfigureAwait(false);
+        await Console.Out.WriteAsync(output.ToString()).ConfigureAwait(false);
+        await Console.Error.WriteAsync(error.ToString()).ConfigureAwait(false);
+        return exitCode;
+    }
+}
+```
+
+## examples/18-InvocationHostServices/Manual/Program.cs
+
+```csharp
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Mauve.Cli.Definitions;
+using Mauve.Cli.Invocation;
+
+namespace InvocationHostServices.Manual;
+
+internal sealed class GreetingService
+{
+    internal static string Create(string name) => $"Hello, {name}.";
+}
+
+internal sealed class ExampleServiceProvider : IServiceProvider
+{
+    private readonly GreetingService _greeting = new();
+
+    public object? GetService(Type serviceType) =>
+        serviceType == typeof(GreetingService) ? _greeting : null;
+}
+
+internal static class Program
+{
+    private static async Task<int> Main(string[] args)
+    {
+        PositionalDefinition name = new(
+            "name",
+            typeof(string),
+            minimumValues: 1,
+            maximumValues: 1,
+            description: "The name to greet.");
+        CommandBuilder root = new CommandBuilder("greet")
+        {
+            Description = "Greet a name using invocation-local services."
+        }.AddPositional(name).SetHandler((context, cancellationToken) =>
+        {
+            _ = cancellationToken;
+            if (!context.TryGetPositionalValue(name, out string? value))
+            {
+                throw new InvalidOperationException("The validated name is unavailable.");
+            }
+
+            _ = context.GetRequiredService<GreetingService>();
+            context.StandardOutput.WriteLine(GreetingService.Create(value ?? throw new InvalidOperationException("The validated name is unavailable.")));
+            return 0;
+        });
+        CommandModel model = CommandModel.Create(root, includeStandardHelp: true);
+
+        using StringWriter output = new();
+        using StringWriter error = new();
+        CliHostOptions options = CliHostOptions.CreateWithServices(
+            standardOutput: output,
+            standardError: error,
+            services: new ExampleServiceProvider());
+
+        int exitCode = await CliInvoker.RunAsync(
+            model,
+            args,
+            options,
+            default).ConfigureAwait(false);
+        await Console.Out.WriteAsync(output.ToString()).ConfigureAwait(false);
+        await Console.Error.WriteAsync(error.ToString()).ConfigureAwait(false);
+        return exitCode;
+    }
+}
+```
+
 ---
 
 # Public API summary
@@ -6543,6 +6739,23 @@ Gets or sets whether the provider receives the complete property value or each c
 public CliValidationTarget Target { get; set; }
 ```
 
+## Class FromServiceAttribute
+
+Marks a generated constructor or handler parameter for typed invocation-local service injection.
+
+```csharp
+[AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
+public sealed class FromServiceAttribute : Attribute
+```
+
+### Constructors
+
+#### FromServiceAttribute()
+
+```csharp
+public FromServiceAttribute()
+```
+
 ## Class CliExceptionRenderingContext
 
 Provides mapped failure data to a host-owned exception renderer.
@@ -6686,6 +6899,14 @@ public sealed class CliHostOptions
 ```
 
 ### Constructors
+
+#### CliHostOptions(TextWriter?)
+
+Creates host settings with an explicit standard-output writer.
+
+```csharp
+public CliHostOptions(TextWriter? standardOutput)
+```
 
 #### CliHostOptions(TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
 
@@ -6841,6 +7062,14 @@ Gets the frozen numeric culture used by high-level entry points.
 public CultureInfo NumericCulture { get; }
 ```
 
+#### Services
+
+Gets the optional invocation-local host service provider.
+
+```csharp
+public IServiceProvider? Services { get; }
+```
+
 #### StandardError
 
 Gets the sink for input and invocation diagnostics.
@@ -6863,6 +7092,16 @@ Gets the option prefixes.
 
 ```csharp
 public CliSyntaxOptions Syntax { get; }
+```
+
+### Methods
+
+#### CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
+
+Creates host settings with an invocation-local service provider.
+
+```csharp
+public static CliHostOptions CreateWithServices(IServiceProvider? services, bool includeArgumentTextInDiagnostics = true, TextWriter? standardOutput = null, TextWriter? standardError = null, int helpWidth = 80, Func<HelpDocument, int, string>? helpRenderer = null, int invalidInputExitCode = 2, int noHandlerExitCode = 1, int cancelledExitCode = 130, string? executableName = null, Func<HelpTreeDocument, string>? helpTreeRenderer = null, ConverterRegistry? converters = null, CultureInfo? numericCulture = null, CliSyntaxOptions? syntax = null, bool enableEnvironmentVariables = false, string? environmentVariablePrefix = null, Func<string, string?>? environmentVariableLookup = null, char environmentVariableDelimiter = ',', bool environmentVariablesEnabledByDefault = true, ExceptionMappingRegistry? exceptionMappings = null, Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
 ```
 
 ## Class CliHostOptionsBuilder
@@ -6997,6 +7236,14 @@ Sets the numeric culture, copying it to prevent later caller mutation.
 
 ```csharp
 public CliHostOptionsBuilder WithNumericCulture(CultureInfo culture)
+```
+
+#### WithServices(IServiceProvider?)
+
+Sets the caller-owned invocation-local service provider.
+
+```csharp
+public CliHostOptionsBuilder WithServices(IServiceProvider? services)
 ```
 
 #### WithStandardError(TextWriter)
@@ -7161,6 +7408,14 @@ public sealed class CommandInvocationContext
 
 ### Properties
 
+#### CancellationToken
+
+Gets the caller cancellation token for this invocation.
+
+```csharp
+public CancellationToken CancellationToken { get; }
+```
+
 #### Command
 
 Gets the selected command.
@@ -7177,12 +7432,44 @@ Gets directive occurrences that completed before the command handler.
 public IReadOnlyList<ParsedDirective> Directives { get; }
 ```
 
+#### HostOptions
+
+Gets the host configuration for this invocation.
+
+```csharp
+public CliHostOptions HostOptions { get; }
+```
+
 #### ParseResult
 
 Gets the validated parse result for this invocation.
 
 ```csharp
 public ParseResult ParseResult { get; }
+```
+
+#### Services
+
+Gets the invocation-local service provider, if one was configured.
+
+```csharp
+public IServiceProvider? Services { get; }
+```
+
+#### StandardError
+
+Gets the error writer configured for this invocation.
+
+```csharp
+public TextWriter StandardError { get; }
+```
+
+#### StandardOutput
+
+Gets the output writer configured for this invocation.
+
+```csharp
+public TextWriter StandardOutput { get; }
 ```
 
 ### Methods
@@ -7211,12 +7498,52 @@ Gets a typed option value with its provenance.
 public CliValue<T> GetOptionValue<T>(OptionDefinition option)
 ```
 
+#### GetOptionValue<T>(string)
+
+Gets an effective local or inherited option value with provenance by exact visible spelling.
+
+```csharp
+public CliValue<T> GetOptionValue<T>(string name)
+```
+
 #### GetPositionalValue<T>(PositionalDefinition)
 
 Gets a typed positional value with its provenance.
 
 ```csharp
 public CliValue<T> GetPositionalValue<T>(PositionalDefinition positional)
+```
+
+#### GetRequiredService<T>()
+
+Gets a required host service of the requested type.
+
+```csharp
+public T GetRequiredService<T>()
+```
+
+#### GetRequiredService<T>(string)
+
+Gets a required named host service of the requested type.
+
+```csharp
+public T GetRequiredService<T>(string name)
+```
+
+#### GetService<T>()
+
+Attempts to get a host service of the requested type.
+
+```csharp
+public T? GetService<T>()
+```
+
+#### GetService<T>(string)
+
+Attempts to get a named host service of the requested type.
+
+```csharp
+public T? GetService<T>(string name)
 ```
 
 #### TryGetOptionValue<T>(OptionDefinition, out T?)
@@ -7227,12 +7554,28 @@ Attempts to get a typed option value for the selected command.
 public bool TryGetOptionValue<T>(OptionDefinition option, out T? value)
 ```
 
+#### TryGetOptionValue<T>(string, out T?)
+
+Attempts to get an effective local or inherited option value by exact visible spelling.
+
+```csharp
+public bool TryGetOptionValue<T>(string name, out T? value)
+```
+
 #### TryGetPositionalValue<T>(PositionalDefinition, out T?)
 
 Attempts to get a typed positional value for the selected command.
 
 ```csharp
 public bool TryGetPositionalValue<T>(PositionalDefinition positional, out T? value)
+```
+
+#### TryGetService<T>(out T?)
+
+Attempts to get a host service of the requested type.
+
+```csharp
+public bool TryGetService<T>(out T? service)
 ```
 
 ## Class DirectiveInvocationContext

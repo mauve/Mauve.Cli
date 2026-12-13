@@ -1,6 +1,6 @@
 # 17 - Multicall binary
 
-> Source code: [examples/17-Multicall](https://github.com/mauve/Mauve.Cli/tree/adfb5909c815ebdc12627ac084beae1338d1dde7/examples/17-Multicall)
+> Source code: [examples/17-Multicall](https://github.com/mauve/Mauve.Cli/tree/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/examples/17-Multicall)
 
 Both applications dispatch the same executable through different symlink
 names. `multicall` and its alias `suite` select the ordinary root; `farewell`
@@ -48,4 +48,4 @@ Invalid paths, duplicate normalized executable names, and unmatched invocation
 names throw before any directive or handler runs. There is no fallback root.
 
 The repository gate runs this pair through actual symlinks after trimmed and
-NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/adfb5909c815ebdc12627ac084beae1338d1dde7/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
+NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/docs/Requirements/FEAT-17-Multicall-Dispatch.md).

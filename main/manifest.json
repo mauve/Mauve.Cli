@@ -649,6 +649,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.FromServiceAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.FromServiceAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.FromServiceAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.FromServiceAttribute.yml\" sourcestartlinenumber=\"1\">Marks a generated constructor or handler parameter for typed invocation-local service injection.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/Mauve.Cli.Declarations.yml",
       "output": {
         ".html": {
@@ -1976,6 +1990,16 @@
       "output": {
         ".html": {
           "relative_path": "examples/17-Multicall/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/18-InvocationHostServices/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/18-InvocationHostServices/README.html"
         }
       },
       "version": ""

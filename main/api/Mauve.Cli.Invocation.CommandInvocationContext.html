@@ -157,6 +157,38 @@
 </h2>
 
 
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_CancellationToken_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_CancellationToken" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken">
+    <span dir="auto">CancellationToken</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the caller cancellation token for this invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CancellationToken CancellationToken { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="Mauve_Cli_Invocation_CommandInvocationContext_Command_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.Command*" data-overload></a>
 
   <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_Command" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.Command">
@@ -221,6 +253,38 @@
 
 
 
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_HostOptions_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.HostOptions*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_HostOptions" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.HostOptions">
+    <span dir="auto">HostOptions</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the host configuration for this invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CliHostOptions HostOptions { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Invocation.CliHostOptions.html">CliHostOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="Mauve_Cli_Invocation_CommandInvocationContext_ParseResult_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.ParseResult*" data-overload></a>
 
   <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_ParseResult" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.ParseResult">
@@ -243,6 +307,102 @@
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="Mauve.Cli.Parsing.ParseResult.html">ParseResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_Services_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.Services*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_Services" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.Services">
+    <span dir="auto">Services</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the invocation-local service provider, if one was configured.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IServiceProvider? Services { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iserviceprovider">IServiceProvider</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_StandardError_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.StandardError*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_StandardError" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.StandardError">
+    <span dir="auto">StandardError</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the error writer configured for this invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TextWriter StandardError { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.textwriter">TextWriter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_StandardOutput_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_StandardOutput" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput">
+    <span dir="auto">StandardOutput</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the output writer configured for this invocation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TextWriter StandardOutput { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.textwriter">TextWriter</a></dt>
     <dd></dd>
   </dl>
 
@@ -383,6 +543,51 @@
 
 
 
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_GetOptionValue_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_GetOptionValue__1_System_String_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue``1(System.String)">
+    <span dir="auto">GetOptionValue&lt;T&gt;(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets an effective local or inherited option value with provenance by exact visible spelling.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CliValue&lt;T&gt; GetOptionValue&lt;T&gt;(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The canonical or alias option spelling.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Parsing.CliValue-1.html">CliValue</a>&lt;T&gt;</dt>
+    <dd><p>The value and its metadata, including when unavailable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The expected value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <a id="Mauve_Cli_Invocation_CommandInvocationContext_GetPositionalValue_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetPositionalValue*" data-overload></a>
 
   <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_GetPositionalValue__1_Mauve_Cli_Definitions_PositionalDefinition_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetPositionalValue``1(Mauve.Cli.Definitions.PositionalDefinition)">
@@ -428,6 +633,186 @@
 
 
 
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService__1" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1">
+    <span dir="auto">GetRequiredService&lt;T&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a required host service of the requested type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T GetRequiredService&lt;T&gt;()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The registered service.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The service type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>No matching service is available.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService__1_System_String_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1(System.String)">
+    <span dir="auto">GetRequiredService&lt;T&gt;(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a required named host service of the requested type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T GetRequiredService&lt;T&gt;(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The exact service name.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The registered service.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The service type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>No matching named service is available.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_GetService_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetService*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_GetService__1" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetService``1">
+    <span dir="auto">GetService&lt;T&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Attempts to get a host service of the requested type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T? GetService&lt;T&gt;()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The registered service, or the type default when unavailable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The service type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_GetService_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetService*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_GetService__1_System_String_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.GetService``1(System.String)">
+    <span dir="auto">GetService&lt;T&gt;(string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Attempts to get a named host service of the requested type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T? GetService&lt;T&gt;(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The exact service name.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The registered service, or the type default when unavailable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The service type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <a id="Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue*" data-overload></a>
 
   <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue__1_Mauve_Cli_Definitions_OptionDefinition___0__" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue``1(Mauve.Cli.Definitions.OptionDefinition,``0@)">
@@ -447,6 +832,54 @@
   <dl class="parameters">
     <dt><code>option</code> <a class="xref" href="Mauve.Cli.Definitions.OptionDefinition.html">OptionDefinition</a></dt>
     <dd><p>The option definition.</p>
+</dd>
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value when available.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True when the value is available.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The expected value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue__1_System_String___0__" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue``1(System.String,``0@)">
+    <span dir="auto">TryGetOptionValue&lt;T&gt;(string, out T?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Attempts to get an effective local or inherited option value by exact visible spelling.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetOptionValue&lt;T&gt;(string name, out T? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The canonical or alias option spelling.</p>
 </dd>
     <dt><code>value</code> <span class="xref">T</span></dt>
     <dd><p>The value when available.</p>
@@ -512,6 +945,51 @@
   <dl class="parameters">
     <dt><code>T</code></dt>
     <dd><p>The expected value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CommandInvocationContext_TryGetService_" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.TryGetService*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CommandInvocationContext_TryGetService__1___0__" data-uid="Mauve.Cli.Invocation.CommandInvocationContext.TryGetService``1(``0@)">
+    <span dir="auto">TryGetService&lt;T&gt;(out T?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Attempts to get a host service of the requested type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetService&lt;T&gt;(out T? service)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>service</code> <span class="xref">T</span></dt>
+    <dd><p>The registered service, if available.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True when the provider returned a matching service.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The service type.</p>
 </dd>
   </dl>
 

@@ -2511,6 +2511,30 @@ references:
   fullName.vb: Mauve.Cli.Declarations.CliValidatorAttribute(Of TProvider).Target
   nameWithType: CliValidatorAttribute<TProvider>.Target
   nameWithType.vb: CliValidatorAttribute(Of TProvider).Target
+- uid: Mauve.Cli.Declarations.FromServiceAttribute
+  name: FromServiceAttribute
+  href: api/Mauve.Cli.Declarations.FromServiceAttribute.html
+  commentId: T:Mauve.Cli.Declarations.FromServiceAttribute
+  fullName: Mauve.Cli.Declarations.FromServiceAttribute
+  nameWithType: FromServiceAttribute
+- uid: Mauve.Cli.Declarations.FromServiceAttribute.#ctor
+  name: FromServiceAttribute()
+  href: api/Mauve.Cli.Declarations.FromServiceAttribute.html#Mauve_Cli_Declarations_FromServiceAttribute__ctor
+  commentId: M:Mauve.Cli.Declarations.FromServiceAttribute.#ctor
+  name.vb: New()
+  fullName: Mauve.Cli.Declarations.FromServiceAttribute.FromServiceAttribute()
+  fullName.vb: Mauve.Cli.Declarations.FromServiceAttribute.New()
+  nameWithType: FromServiceAttribute.FromServiceAttribute()
+  nameWithType.vb: FromServiceAttribute.New()
+- uid: Mauve.Cli.Declarations.FromServiceAttribute.#ctor*
+  name: FromServiceAttribute
+  href: api/Mauve.Cli.Declarations.FromServiceAttribute.html#Mauve_Cli_Declarations_FromServiceAttribute__ctor_
+  commentId: Overload:Mauve.Cli.Declarations.FromServiceAttribute.#ctor
+  name.vb: New
+  fullName: Mauve.Cli.Declarations.FromServiceAttribute.FromServiceAttribute
+  fullName.vb: Mauve.Cli.Declarations.FromServiceAttribute.New
+  nameWithType: FromServiceAttribute.FromServiceAttribute
+  nameWithType.vb: FromServiceAttribute.New
 - uid: Mauve.Cli.Definitions
   name: Mauve.Cli.Definitions
   href: api/Mauve.Cli.Definitions.html
@@ -5865,6 +5889,15 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CliHostOptions.New(Boolean, System.IO.TextWriter, System.IO.TextWriter, Integer, System.Func(Of Mauve.Cli.Help.HelpDocument, Integer, String), Integer, Integer, Integer, String, System.Func(Of Mauve.Cli.Help.HelpTreeDocument, String), Mauve.Cli.Conversion.ConverterRegistry, System.Globalization.CultureInfo, Mauve.Cli.Definitions.CliSyntaxOptions, Boolean, String, System.Func(Of String, String), Char, Boolean, Mauve.Cli.Invocation.ExceptionMappingRegistry, System.Func(Of Mauve.Cli.Invocation.CliExceptionRenderingContext, String))
   nameWithType: CliHostOptions.CliHostOptions(bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
   nameWithType.vb: CliHostOptions.New(Boolean, TextWriter, TextWriter, Integer, Func(Of HelpDocument, Integer, String), Integer, Integer, Integer, String, Func(Of HelpTreeDocument, String), ConverterRegistry, CultureInfo, CliSyntaxOptions, Boolean, String, Func(Of String, String), Char, Boolean, ExceptionMappingRegistry, Func(Of CliExceptionRenderingContext, String))
+- uid: Mauve.Cli.Invocation.CliHostOptions.#ctor(System.IO.TextWriter)
+  name: CliHostOptions(TextWriter?)
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions__ctor_System_IO_TextWriter_
+  commentId: M:Mauve.Cli.Invocation.CliHostOptions.#ctor(System.IO.TextWriter)
+  name.vb: New(TextWriter)
+  fullName: Mauve.Cli.Invocation.CliHostOptions.CliHostOptions(System.IO.TextWriter?)
+  fullName.vb: Mauve.Cli.Invocation.CliHostOptions.New(System.IO.TextWriter)
+  nameWithType: CliHostOptions.CliHostOptions(TextWriter?)
+  nameWithType.vb: CliHostOptions.New(TextWriter)
 - uid: Mauve.Cli.Invocation.CliHostOptions.#ctor(System.IO.TextWriter,System.IO.TextWriter,System.Int32,System.Func{Mauve.Cli.Help.HelpDocument,System.Int32,System.String},System.Int32,System.Int32,System.Int32,System.String,System.Func{Mauve.Cli.Help.HelpTreeDocument,System.String},Mauve.Cli.Conversion.ConverterRegistry,System.Globalization.CultureInfo,Mauve.Cli.Definitions.CliSyntaxOptions,System.Boolean,System.String,System.Func{System.String,System.String},System.Char,System.Boolean,Mauve.Cli.Invocation.ExceptionMappingRegistry,System.Func{Mauve.Cli.Invocation.CliExceptionRenderingContext,System.String})
   name: CliHostOptions(TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
   href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions__ctor_System_IO_TextWriter_System_IO_TextWriter_System_Int32_System_Func_Mauve_Cli_Help_HelpDocument_System_Int32_System_String__System_Int32_System_Int32_System_Int32_System_String_System_Func_Mauve_Cli_Help_HelpTreeDocument_System_String__Mauve_Cli_Conversion_ConverterRegistry_System_Globalization_CultureInfo_Mauve_Cli_Definitions_CliSyntaxOptions_System_Boolean_System_String_System_Func_System_String_System_String__System_Char_System_Boolean_Mauve_Cli_Invocation_ExceptionMappingRegistry_System_Func_Mauve_Cli_Invocation_CliExceptionRenderingContext_System_String__
@@ -5907,6 +5940,21 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.Converters
   fullName: Mauve.Cli.Invocation.CliHostOptions.Converters
   nameWithType: CliHostOptions.Converters
+- uid: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider,System.Boolean,System.IO.TextWriter,System.IO.TextWriter,System.Int32,System.Func{Mauve.Cli.Help.HelpDocument,System.Int32,System.String},System.Int32,System.Int32,System.Int32,System.String,System.Func{Mauve.Cli.Help.HelpTreeDocument,System.String},Mauve.Cli.Conversion.ConverterRegistry,System.Globalization.CultureInfo,Mauve.Cli.Definitions.CliSyntaxOptions,System.Boolean,System.String,System.Func{System.String,System.String},System.Char,System.Boolean,Mauve.Cli.Invocation.ExceptionMappingRegistry,System.Func{Mauve.Cli.Invocation.CliExceptionRenderingContext,System.String})
+  name: CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_CreateWithServices_System_IServiceProvider_System_Boolean_System_IO_TextWriter_System_IO_TextWriter_System_Int32_System_Func_Mauve_Cli_Help_HelpDocument_System_Int32_System_String__System_Int32_System_Int32_System_Int32_System_String_System_Func_Mauve_Cli_Help_HelpTreeDocument_System_String__Mauve_Cli_Conversion_ConverterRegistry_System_Globalization_CultureInfo_Mauve_Cli_Definitions_CliSyntaxOptions_System_Boolean_System_String_System_Func_System_String_System_String__System_Char_System_Boolean_Mauve_Cli_Invocation_ExceptionMappingRegistry_System_Func_Mauve_Cli_Invocation_CliExceptionRenderingContext_System_String__
+  commentId: M:Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider,System.Boolean,System.IO.TextWriter,System.IO.TextWriter,System.Int32,System.Func{Mauve.Cli.Help.HelpDocument,System.Int32,System.String},System.Int32,System.Int32,System.Int32,System.String,System.Func{Mauve.Cli.Help.HelpTreeDocument,System.String},Mauve.Cli.Conversion.ConverterRegistry,System.Globalization.CultureInfo,Mauve.Cli.Definitions.CliSyntaxOptions,System.Boolean,System.String,System.Func{System.String,System.String},System.Char,System.Boolean,Mauve.Cli.Invocation.ExceptionMappingRegistry,System.Func{Mauve.Cli.Invocation.CliExceptionRenderingContext,System.String})
+  name.vb: CreateWithServices(IServiceProvider, Boolean, TextWriter, TextWriter, Integer, Func(Of HelpDocument, Integer, String), Integer, Integer, Integer, String, Func(Of HelpTreeDocument, String), ConverterRegistry, CultureInfo, CliSyntaxOptions, Boolean, String, Func(Of String, String), Char, Boolean, ExceptionMappingRegistry, Func(Of CliExceptionRenderingContext, String))
+  fullName: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider?, bool, System.IO.TextWriter?, System.IO.TextWriter?, int, System.Func<Mauve.Cli.Help.HelpDocument, int, string>?, int, int, int, string?, System.Func<Mauve.Cli.Help.HelpTreeDocument, string>?, Mauve.Cli.Conversion.ConverterRegistry?, System.Globalization.CultureInfo?, Mauve.Cli.Definitions.CliSyntaxOptions?, bool, string?, System.Func<string, string?>?, char, bool, Mauve.Cli.Invocation.ExceptionMappingRegistry?, System.Func<Mauve.Cli.Invocation.CliExceptionRenderingContext, string>?)
+  fullName.vb: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider, Boolean, System.IO.TextWriter, System.IO.TextWriter, Integer, System.Func(Of Mauve.Cli.Help.HelpDocument, Integer, String), Integer, Integer, Integer, String, System.Func(Of Mauve.Cli.Help.HelpTreeDocument, String), Mauve.Cli.Conversion.ConverterRegistry, System.Globalization.CultureInfo, Mauve.Cli.Definitions.CliSyntaxOptions, Boolean, String, System.Func(Of String, String), Char, Boolean, Mauve.Cli.Invocation.ExceptionMappingRegistry, System.Func(Of Mauve.Cli.Invocation.CliExceptionRenderingContext, String))
+  nameWithType: CliHostOptions.CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
+  nameWithType.vb: CliHostOptions.CreateWithServices(IServiceProvider, Boolean, TextWriter, TextWriter, Integer, Func(Of HelpDocument, Integer, String), Integer, Integer, Integer, String, Func(Of HelpTreeDocument, String), ConverterRegistry, CultureInfo, CliSyntaxOptions, Boolean, String, Func(Of String, String), Char, Boolean, ExceptionMappingRegistry, Func(Of CliExceptionRenderingContext, String))
+- uid: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices*
+  name: CreateWithServices
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_CreateWithServices_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.CreateWithServices
+  fullName: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices
+  nameWithType: CliHostOptions.CreateWithServices
 - uid: Mauve.Cli.Invocation.CliHostOptions.EnableEnvironmentVariables
   name: EnableEnvironmentVariables
   href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_EnableEnvironmentVariables
@@ -6087,6 +6135,18 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.NumericCulture
   fullName: Mauve.Cli.Invocation.CliHostOptions.NumericCulture
   nameWithType: CliHostOptions.NumericCulture
+- uid: Mauve.Cli.Invocation.CliHostOptions.Services
+  name: Services
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_Services
+  commentId: P:Mauve.Cli.Invocation.CliHostOptions.Services
+  fullName: Mauve.Cli.Invocation.CliHostOptions.Services
+  nameWithType: CliHostOptions.Services
+- uid: Mauve.Cli.Invocation.CliHostOptions.Services*
+  name: Services
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_Services_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.Services
+  fullName: Mauve.Cli.Invocation.CliHostOptions.Services
+  nameWithType: CliHostOptions.Services
 - uid: Mauve.Cli.Invocation.CliHostOptions.StandardError
   name: StandardError
   href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_StandardError
@@ -6339,6 +6399,21 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithNumericCulture
   fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithNumericCulture
   nameWithType: CliHostOptionsBuilder.WithNumericCulture
+- uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider)
+  name: WithServices(IServiceProvider?)
+  href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithServices_System_IServiceProvider_
+  commentId: M:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider)
+  name.vb: WithServices(IServiceProvider)
+  fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider?)
+  fullName.vb: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider)
+  nameWithType: CliHostOptionsBuilder.WithServices(IServiceProvider?)
+  nameWithType.vb: CliHostOptionsBuilder.WithServices(IServiceProvider)
+- uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices*
+  name: WithServices
+  href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithServices_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices
+  fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices
+  nameWithType: CliHostOptionsBuilder.WithServices
 - uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardError(System.IO.TextWriter)
   name: WithStandardError(TextWriter)
   href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithStandardError_System_IO_TextWriter_
@@ -6558,6 +6633,18 @@ references:
   commentId: T:Mauve.Cli.Invocation.CommandInvocationContext
   fullName: Mauve.Cli.Invocation.CommandInvocationContext
   nameWithType: CommandInvocationContext
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  name: CancellationToken
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_CancellationToken
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  nameWithType: CommandInvocationContext.CancellationToken
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken*
+  name: CancellationToken
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_CancellationToken_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  nameWithType: CommandInvocationContext.CancellationToken
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.Command
   name: Command
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_Command
@@ -6621,6 +6708,15 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue(Of T)(Mauve.Cli.Definitions.OptionDefinition)
   nameWithType: CommandInvocationContext.GetOptionValue<T>(OptionDefinition)
   nameWithType.vb: CommandInvocationContext.GetOptionValue(Of T)(OptionDefinition)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue``1(System.String)
+  name: GetOptionValue<T>(string)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetOptionValue__1_System_String_
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue``1(System.String)
+  name.vb: GetOptionValue(Of T)(String)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue<T>(string)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue(Of T)(String)
+  nameWithType: CommandInvocationContext.GetOptionValue<T>(string)
+  nameWithType.vb: CommandInvocationContext.GetOptionValue(Of T)(String)
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.GetPositionalValue*
   name: GetPositionalValue
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetPositionalValue_
@@ -6636,6 +6732,66 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetPositionalValue(Of T)(Mauve.Cli.Definitions.PositionalDefinition)
   nameWithType: CommandInvocationContext.GetPositionalValue<T>(PositionalDefinition)
   nameWithType.vb: CommandInvocationContext.GetPositionalValue(Of T)(PositionalDefinition)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService*
+  name: GetRequiredService
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService
+  nameWithType: CommandInvocationContext.GetRequiredService
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1
+  name: GetRequiredService<T>()
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService__1
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1
+  name.vb: GetRequiredService(Of T)()
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService<T>()
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService(Of T)()
+  nameWithType: CommandInvocationContext.GetRequiredService<T>()
+  nameWithType.vb: CommandInvocationContext.GetRequiredService(Of T)()
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1(System.String)
+  name: GetRequiredService<T>(string)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService__1_System_String_
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1(System.String)
+  name.vb: GetRequiredService(Of T)(String)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService<T>(string)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService(Of T)(String)
+  nameWithType: CommandInvocationContext.GetRequiredService<T>(string)
+  nameWithType.vb: CommandInvocationContext.GetRequiredService(Of T)(String)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetService*
+  name: GetService
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetService_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.GetService
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetService
+  nameWithType: CommandInvocationContext.GetService
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetService``1
+  name: GetService<T>()
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetService__1
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetService``1
+  name.vb: GetService(Of T)()
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetService<T>()
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetService(Of T)()
+  nameWithType: CommandInvocationContext.GetService<T>()
+  nameWithType.vb: CommandInvocationContext.GetService(Of T)()
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetService``1(System.String)
+  name: GetService<T>(string)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetService__1_System_String_
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetService``1(System.String)
+  name.vb: GetService(Of T)(String)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetService<T>(string)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetService(Of T)(String)
+  nameWithType: CommandInvocationContext.GetService<T>(string)
+  nameWithType.vb: CommandInvocationContext.GetService(Of T)(String)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  name: HostOptions
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_HostOptions
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  nameWithType: CommandInvocationContext.HostOptions
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions*
+  name: HostOptions
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_HostOptions_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  nameWithType: CommandInvocationContext.HostOptions
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.ParseResult
   name: ParseResult
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_ParseResult
@@ -6648,6 +6804,42 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.ParseResult
   fullName: Mauve.Cli.Invocation.CommandInvocationContext.ParseResult
   nameWithType: CommandInvocationContext.ParseResult
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.Services
+  name: Services
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_Services
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.Services
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.Services
+  nameWithType: CommandInvocationContext.Services
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.Services*
+  name: Services
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_Services_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.Services
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.Services
+  nameWithType: CommandInvocationContext.Services
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  name: StandardError
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardError
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  nameWithType: CommandInvocationContext.StandardError
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardError*
+  name: StandardError
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardError_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  nameWithType: CommandInvocationContext.StandardError
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  name: StandardOutput
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardOutput
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  nameWithType: CommandInvocationContext.StandardOutput
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput*
+  name: StandardOutput
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardOutput_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  nameWithType: CommandInvocationContext.StandardOutput
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue*
   name: TryGetOptionValue
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue_
@@ -6663,6 +6855,15 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue(Of T)(Mauve.Cli.Definitions.OptionDefinition, T)
   nameWithType: CommandInvocationContext.TryGetOptionValue<T>(OptionDefinition, out T?)
   nameWithType.vb: CommandInvocationContext.TryGetOptionValue(Of T)(OptionDefinition, T)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue``1(System.String,``0@)
+  name: TryGetOptionValue<T>(string, out T?)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue__1_System_String___0__
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue``1(System.String,``0@)
+  name.vb: TryGetOptionValue(Of T)(String, T)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue<T>(string, out T?)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue(Of T)(String, T)
+  nameWithType: CommandInvocationContext.TryGetOptionValue<T>(string, out T?)
+  nameWithType.vb: CommandInvocationContext.TryGetOptionValue(Of T)(String, T)
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetPositionalValue*
   name: TryGetPositionalValue
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetPositionalValue_
@@ -6678,6 +6879,21 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetPositionalValue(Of T)(Mauve.Cli.Definitions.PositionalDefinition, T)
   nameWithType: CommandInvocationContext.TryGetPositionalValue<T>(PositionalDefinition, out T?)
   nameWithType.vb: CommandInvocationContext.TryGetPositionalValue(Of T)(PositionalDefinition, T)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService*
+  name: TryGetService
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetService_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.TryGetService
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService
+  nameWithType: CommandInvocationContext.TryGetService
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService``1(``0@)
+  name: TryGetService<T>(out T?)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetService__1___0__
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.TryGetService``1(``0@)
+  name.vb: TryGetService(Of T)(T)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService<T>(out T?)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService(Of T)(T)
+  nameWithType: CommandInvocationContext.TryGetService<T>(out T?)
+  nameWithType.vb: CommandInvocationContext.TryGetService(Of T)(T)
 - uid: Mauve.Cli.Invocation.DirectiveInvocationContext
   name: DirectiveInvocationContext
   href: api/Mauve.Cli.Invocation.DirectiveInvocationContext.html

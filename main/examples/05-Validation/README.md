@@ -1,6 +1,6 @@
 # 05 - Validation
 
-> Source code: [examples/05-Validation](https://github.com/mauve/Mauve.Cli/tree/adfb5909c815ebdc12627ac084beae1338d1dde7/examples/05-Validation)
+> Source code: [examples/05-Validation](https://github.com/mauve/Mauve.Cli/tree/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/examples/05-Validation)
 
 The declarative and manual projects build equivalent models. Validation runs
 after conversion and defaults, before the handler. `--tag` is required;

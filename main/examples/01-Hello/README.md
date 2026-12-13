@@ -1,6 +1,6 @@
 # 01 - Hello
 
-> Source code: [examples/01-Hello](https://github.com/mauve/Mauve.Cli/tree/adfb5909c815ebdc12627ac084beae1338d1dde7/examples/01-Hello)
+> Source code: [examples/01-Hello](https://github.com/mauve/Mauve.Cli/tree/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/examples/01-Hello)
 
 `Declarative` and `Manual` print the same greeting and keep the CLI minimal.
 

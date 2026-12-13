@@ -85,6 +85,20 @@ versions follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
 <h2 id="unreleased"><a href="https://github.com/mauve/Mauve.Cli/compare/v1.1.0...HEAD">Unreleased</a></h2>
 <h3 id="added">Added</h3>
 <ul>
+<li>Invocation-local host services in declarative and explicit handlers:
+<code>CliHostOptions</code> and <code>CliHostOptionsBuilder</code> can supply a caller-owned
+<code>IServiceProvider</code>, while <code>CommandInvocationContext</code> exposes the configured
+output/error writers, cancellation token, and typed service lookups without
+static or ambient state. Generated constructors and <code>[CliHandler]</code> methods
+also accept typed services and standard keyed
+<code>FromKeyedServicesAttribute</code> parameters plus Mauve <code>FromServiceAttribute</code>
+and MVC <code>FromServicesAttribute</code>; <code>&quot;stdout&quot;</code> and <code>&quot;stderr&quot;</code> resolve the
+configured invocation writers, and custom keys use the standard
+<code>IKeyedServiceProvider</code>. The invocation host-services example
+covers both generated and manual command models.</li>
+<li>Exact canonical or alias lookup for effective inherited options through
+<code>CommandInvocationContext</code>, with existing owner/definition lookup and
+provenance preserved.</li>
 <li>Structured XML documentation metadata for generated and explicit command
 models and sanitized custom help renderers, including lists, code, links,
 member sections, and separate handler documentation.</li>
