@@ -151,8 +151,8 @@ One-time setup:
    `llms.txt` use the current one from the workflow's branch.
 3. In **Settings → Pages**, deploy from the `gh-pages` branch root.
 
-The workflow serializes publishes. GitHub keeps at most one pending run per
-concurrency group, so if several releases are published while a docs run is
-in progress, check that each version appears in `versions.json` and rerun the
-workflow manually for any missing tag. After publishing a release, confirm
-that `https://mauve.github.io/Mauve.Cli/<version>/llms.txt` exists.
+A newer `main` preview run supersedes an older one. Release and tag publishes
+each run independently; if two runs push at the same time, the rejected run
+rebuilds the tree on top of the other run's result and retries. After
+publishing a release, confirm that
+`https://mauve.github.io/Mauve.Cli/<version>/llms.txt` exists.
