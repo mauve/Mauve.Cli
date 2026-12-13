@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using Mauve.Cli.Definitions;
 using Mauve.Cli.Parsing;
 
@@ -7,7 +8,12 @@ namespace Mauve.Cli.Invocation;
 /// <summary>Provides the validated values and selected command for one directive occurrence.</summary>
 public sealed class DirectiveInvocationContext
 {
-    internal DirectiveInvocationContext(CommandModel model, ParsedDirective directive, ParseResult parseResult, CliHostOptions hostOptions)
+    internal DirectiveInvocationContext(
+        CommandModel model,
+        ParsedDirective directive,
+        ParseResult parseResult,
+        CliHostOptions hostOptions,
+        CancellationToken cancellationToken)
     {
         Model = model;
         HostOptions = hostOptions;
@@ -16,7 +22,9 @@ public sealed class DirectiveInvocationContext
         CommandContext = new CommandInvocationContext(
             parseResult.SelectedCommand
                 ?? throw new InvalidOperationException("The directive parse has no selected command."),
-            parseResult);
+            parseResult,
+            hostOptions,
+            cancellationToken);
     }
 
     /// <summary>Gets the model being invoked.</summary>

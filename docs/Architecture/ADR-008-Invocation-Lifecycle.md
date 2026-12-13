@@ -55,6 +55,14 @@ the library.
   shared parser pipeline under
   [ADR-016](ADR-016-Environment-Option-Binding.md); do not introduce
   process-wide configuration state.
+- Attach `CliHostOptions` and the caller cancellation token to each
+  `CommandInvocationContext`. `CliHostOptions` may carry an optional
+  caller-owned `IServiceProvider`; context service lookup supports required
+  lookup and standard `IKeyedServiceProvider` for named services. The reserved
+  writer names `stdout` and `stderr` use the invocation's configured writers.
+  No library-owned provider or ambient state is created; writers and providers
+  remain caller-owned and are not disposed. The runtime depends on the
+  Microsoft DI abstractions package, not the DI container.
 - Require the synchronous generated-root capability for `Run<TCommand>` and
   the general generated-root capability for `RunAsync<TCommand>`. FEAT-11
   owns deterministic whole-tree capability generation.

@@ -31,6 +31,7 @@ public sealed class CliHostOptionsBuilder
     private bool _environmentVariablesEnabledByDefault = true;
     private readonly ExceptionMappingRegistryBuilder _exceptionMappings = new();
     private Func<CliExceptionRenderingContext, string>? _exceptionRenderer;
+    private IServiceProvider? _services;
 
     /// <summary>Sets the help-output writer.</summary>
     /// <param name="writer">The caller-owned output writer.</param>
@@ -208,6 +209,15 @@ public sealed class CliHostOptionsBuilder
         return this;
     }
 
+    /// <summary>Sets the caller-owned invocation-local service provider.</summary>
+    /// <param name="services">The provider used by invocation contexts. Null removes a previously configured provider.</param>
+    /// <returns>This builder.</returns>
+    public CliHostOptionsBuilder WithServices(IServiceProvider? services)
+    {
+        _services = services;
+        return this;
+    }
+
     /// <summary>Validates configuration and creates a fresh immutable snapshot without consuming the builder.</summary>
     /// <returns>The host options; subsequent builder changes do not modify these settings.</returns>
     public CliHostOptions Build() => new(
@@ -230,5 +240,6 @@ public sealed class CliHostOptionsBuilder
         environmentVariableDelimiter: _environmentVariableDelimiter,
         environmentVariablesEnabledByDefault: _environmentVariablesEnabledByDefault,
         exceptionMappings: _exceptionMappings.Build(),
-        exceptionRenderer: _exceptionRenderer);
+        exceptionRenderer: _exceptionRenderer,
+        services: _services);
 }

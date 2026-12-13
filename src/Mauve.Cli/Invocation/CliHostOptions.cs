@@ -30,6 +30,7 @@ public sealed class CliHostOptions
     /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
     /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
     /// <param name="exceptionRenderer">A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</param>
+    /// <param name="services">An optional caller-owned invocation-local service provider.</param>
     public CliHostOptions(
         TextWriter? standardOutput = null,
         TextWriter? standardError = null,
@@ -49,13 +50,14 @@ public sealed class CliHostOptions
         char environmentVariableDelimiter = ',',
         bool environmentVariablesEnabledByDefault = true,
         ExceptionMappingRegistry? exceptionMappings = null,
-        Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
+        Func<CliExceptionRenderingContext, string>? exceptionRenderer = null,
+        IServiceProvider? services = null)
         : this(
             true, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
             noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer, converters,
             numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
             environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
-            exceptionMappings, exceptionRenderer)
+            exceptionMappings, exceptionRenderer, services)
     {
     }
 
@@ -80,6 +82,7 @@ public sealed class CliHostOptions
     /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
     /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
     /// <param name="exceptionRenderer">A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</param>
+    /// <param name="services">An optional caller-owned invocation-local service provider.</param>
     public CliHostOptions(
         bool includeArgumentTextInDiagnostics,
         TextWriter? standardOutput = null,
@@ -100,7 +103,8 @@ public sealed class CliHostOptions
         char environmentVariableDelimiter = ',',
         bool environmentVariablesEnabledByDefault = true,
         ExceptionMappingRegistry? exceptionMappings = null,
-        Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
+        Func<CliExceptionRenderingContext, string>? exceptionRenderer = null,
+        IServiceProvider? services = null)
     {
         HelpTextRenderer.ValidateWidth(helpWidth);
         if (executableName is not null)
@@ -143,6 +147,7 @@ public sealed class CliHostOptions
         EnvironmentVariableDelimiter = environmentVariableDelimiter;
         ExceptionMappings = exceptionMappings ?? ExceptionMappingRegistry.Empty();
         ExceptionRenderer = exceptionRenderer ?? (static context => context.Result.SafeMessage);
+        Services = services;
     }
 
     /// <summary>Gets the sink for rendered help.</summary>
@@ -206,4 +211,8 @@ public sealed class CliHostOptions
     /// <summary>Gets the mapped-exception renderer; custom renderers own redaction of original exception details.</summary>
     /// <remarks>An empty result suppresses output. Null results and renderer faults propagate without remapping.</remarks>
     public Func<CliExceptionRenderingContext, string> ExceptionRenderer { get; }
+
+    /// <summary>Gets the optional invocation-local host service provider.</summary>
+    /// <remarks>The provider remains caller-owned; invocation hosting does not dispose or share it automatically.</remarks>
+    public IServiceProvider? Services { get; }
 }

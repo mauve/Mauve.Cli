@@ -8,6 +8,20 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Invocation-local host services in declarative and explicit handlers:
+  `CliHostOptions` and `CliHostOptionsBuilder` can supply a caller-owned
+  `IServiceProvider`, while `CommandInvocationContext` exposes the configured
+  output/error writers, cancellation token, and typed service lookups without
+  static or ambient state. Generated constructors and `[CliHandler]` methods
+  also accept typed services and standard keyed
+  `FromKeyedServicesAttribute` parameters plus Mauve `FromServiceAttribute`
+  and MVC `FromServicesAttribute`; `"stdout"` and `"stderr"` resolve the
+  configured invocation writers, and custom keys use the standard
+  `IKeyedServiceProvider`. The invocation host-services example
+  covers both generated and manual command models.
+- Exact canonical or alias lookup for effective inherited options through
+  `CommandInvocationContext`, with existing owner/definition lookup and
+  provenance preserved.
 - Structured XML documentation metadata for generated and explicit command
   models and sanitized custom help renderers, including lists, code, links,
   member sections, and separate handler documentation.

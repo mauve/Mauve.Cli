@@ -187,8 +187,13 @@ method directive still requires a parameterless constructor and cannot have
 C# required members: directives can execute before command input is valid.
 Standalone directive declarations do not impose that restriction on the root.
 
-Handlers may accept no parameter, a `CancellationToken`, or a
-`CommandInvocationContext`. Completion providers are not inferred.
+Handlers may accept no parameter, `CancellationToken`,
+`CommandInvocationContext`, typed invocation services, or standard
+`Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute`,
+Mauve `Mauve.Cli.Declarations.FromServiceAttribute`, or MVC
+`Microsoft.AspNetCore.Mvc.FromServicesAttribute` parameters. Generated
+command constructors may include option-pack dependencies and the same typed
+or keyed invocation services. Completion providers are not inferred.
 `CliConverter<TProvider>`
 on a custom value type automatically registers its static
 `ICliValueConverter<T>` provider in reachable roots. On an option, positional

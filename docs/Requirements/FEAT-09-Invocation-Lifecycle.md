@@ -60,6 +60,11 @@ Provide a reusable CliHostOptionsBuilder covering all constructor settings, type
 **Acceptance:** Equivalent constructor and builder settings produce equivalent help, diagnostics, conversion, environment binding and exception handling. Each Build creates a fresh snapshot isolated from later builder registrations and settings changes; validation uses the constructor's rules.
 **Security:** Immutable snapshots do not own or dispose caller writers or callback state. Duplicate mapping composition fails atomically. Builder configuration is not process-global or thread-safe.
 
+### FEAT-09-009 - Invocation-local host services
+Declarative and explicit handlers may access the host-provided output and error writers, caller cancellation and an invocation-local service provider through the same validated invocation context.
+**Acceptance:** An asynchronous handler reads distinct per-invocation writers and required services, and observes the caller cancellation token; parallel invocations do not observe another invocation's service or writer state. Generated constructors and handlers receive typed services automatically or through `FromService`/`FromServices`, and standard `FromKeyedServices` parameters receive exact named services through `IKeyedServiceProvider`. The reserved `stdout` and `stderr` writer names resolve from host options.
+**Security:** The library adds no static, ambient or process-global service bridge. Host providers and writers remain caller-owned and are not disposed or shared by the library.
+
 ## Design
 #### Dispatch contract
 

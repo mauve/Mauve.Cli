@@ -37,6 +37,8 @@
     <Project Path="examples/16-ExceptionHandling/Manual/ExceptionHandling.Manual.csproj" />
     <Project Path="examples/17-Multicall/Declarative/Multicall.Declarative.csproj" />
     <Project Path="examples/17-Multicall/Manual/Multicall.Manual.csproj" />
+    <Project Path="examples/18-InvocationHostServices/Declarative/InvocationHostServices.Declarative.csproj" />
+    <Project Path="examples/18-InvocationHostServices/Manual/InvocationHostServices.Manual.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Mauve.Cli.Generators/Mauve.Cli.Generators.csproj" />

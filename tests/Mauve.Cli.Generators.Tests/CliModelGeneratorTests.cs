@@ -21,6 +21,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Emit;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MSTestMetadata = Mauve.Governance.Testing.MSTest.Metadata;
 
@@ -1864,6 +1865,76 @@ public sealed class CliModelGeneratorTests
         Assert.AreEqual(explicitResult.ExitCode, generatedResult.ExitCode);
         Assert.AreEqual("tool copy", string.Join(" ", generatedResult.ParseResult!.SelectedCommand!.Path));
         Assert.AreEqual(11, generatedResult.ExitCode);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    public async Task Generate_InjectsTypedAndKeyedServicesIntoConstructorsAndHandlers()
+    {
+        const string declaration = """
+            using System;
+            using System.IO;
+            using Mauve.Cli.Declarations;
+            using Mauve.Cli.Invocation;
+            using Microsoft.Extensions.DependencyInjection;
+
+            namespace InjectionFixture;
+
+            public sealed class GreetingService
+            {
+                public GreetingService(string prefix) => Prefix = prefix;
+                public string Prefix { get; }
+                public string Create(string name) => Prefix + name + ".";
+            }
+
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root([FromKeyedServices("constructor")] GreetingService greeting)
+            {
+                [CliOption]
+                public string Name { get; init; } = "Ada";
+
+                [CliHandler]
+                private int Run(
+                    [FromKeyedServices("stdout")] TextWriter output,
+                    [FromKeyedServices("handler")] GreetingService handlerGreeting,
+                    [FromService] GreetingService unkeyed)
+                {
+                    if (handlerGreeting.Prefix != "handler" || unkeyed.Prefix != "unkeyed")
+                    {
+                        throw new InvalidOperationException("The wrong service was injected.");
+                    }
+
+                    output.WriteLine(greeting.Create(Name));
+                    return 0;
+                }
+            }
+            """;
+
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        Type rootType = fixture.GetType("InjectionFixture.Root", throwOnError: true)!;
+        Type greetingType = fixture.GetType("InjectionFixture.GreetingService", throwOnError: true)!;
+        object constructorGreeting = Activator.CreateInstance(greetingType, ["Hello, "])!;
+        object handlerGreeting = Activator.CreateInstance(greetingType, ["handler"])!;
+        object unkeyedGreeting = Activator.CreateInstance(greetingType, ["unkeyed"])!;
+        using ServiceProvider provider =
+            new ServiceCollection()
+                .AddSingleton(greetingType, unkeyedGreeting)
+                .AddKeyedSingleton(greetingType, "constructor", constructorGreeting)
+                .AddKeyedSingleton(greetingType, "handler", handlerGreeting)
+                .BuildServiceProvider();
+        CommandModel model = (CommandModel)rootType.GetMethod("CreateModel")!.Invoke(null, [null, true])!;
+        using StringWriter output = new();
+        CliHostOptions options = new(output, output, services: provider);
+
+        InvocationResult result = await new CliInvoker()
+            .InvokeAsync(model, [], options, TestContext.CancellationToken)
+            .ConfigureAwait(false);
+
+        Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
+        Assert.AreEqual("Hello, Ada." + Environment.NewLine, output.ToString());
     }
 
     [TestMethod]
