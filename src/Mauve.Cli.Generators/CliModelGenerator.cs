@@ -578,7 +578,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                     || parameter.IsOptional
                     || parameter.IsParams
                     || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
-                    || parameter.Type is INamedTypeSymbol { IsRefLikeType: true })
+                    || IsUnsupportedServiceType(parameter.Type))
                 {
                     Report(context, _invalidMember, parameter.Locations.FirstOrDefault() ?? Location.None,
                         "FromService constructor parameters must be non-nullable, non-optional services passed by value.");
@@ -599,7 +599,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                     || parameter.IsOptional
                     || parameter.IsParams
                     || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
-                    || parameter.Type is INamedTypeSymbol { IsRefLikeType: true }
+                    || IsUnsupportedServiceType(parameter.Type)
                     || key is null)
                 {
                     Report(context, _invalidMember, parameter.Locations.FirstOrDefault() ?? Location.None,
@@ -621,7 +621,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                     && !parameter.IsOptional
                     && !parameter.IsParams
                     && parameter.Type.NullableAnnotation != NullableAnnotation.Annotated
-                    && parameter.Type is not INamedTypeSymbol { IsRefLikeType: true })
+                    && !IsUnsupportedServiceType(parameter.Type))
                 {
                     commandInfo!.ConstructorParameters.Add(parameter);
                     if (parameter.Type is INamedTypeSymbol typedPack
@@ -1255,10 +1255,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         foreach (IParameterSymbol parameter in handler.Parameters)
         {
             if (parameter.RefKind != RefKind.None
-                || parameter.IsOptional
                 || parameter.IsParams
-                || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
-                || parameter.Type is INamedTypeSymbol { IsRefLikeType: true })
+                || IsUnsupportedServiceType(parameter.Type))
             {
                 supportedParameters = false;
                 break;
@@ -1288,6 +1286,12 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 continue;
             }
 
+            if (parameter.IsOptional || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated)
+            {
+                supportedParameters = false;
+                break;
+            }
+
             if (IsFromServiceParameter(parameter))
             {
                 continue;
@@ -1296,7 +1300,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             AttributeData? keyed = FindAttribute(parameter, _keyedServiceAttributeName);
             if (keyed is not null)
             {
-                if (GetKeyedServiceName(keyed) is null)
+                if (string.IsNullOrWhiteSpace(GetKeyedServiceName(keyed)))
                 {
                     supportedParameters = false;
                     break;
@@ -2301,7 +2305,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
                 SymbolEqualityComparer.Default.Equals(candidate.Parameter, parameter))
                 ?? throw new InvalidOperationException("A generated command constructor parameter was neither a pack nor a service.");
 
-            string type = parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            string type = FormatServiceType(parameter.Type);
             _ = builder.Append(context).Append(".GetRequiredService<").Append(type).Append('>');
             _ = service.Key is not null
                 ? builder.Append('(').Append(Literal(service.Key)).Append(')')
@@ -3210,7 +3214,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             {
                 AttributeData? keyed = FindAttribute(parameter, _keyedServiceAttributeName);
                 string? key = keyed is null ? null : GetKeyedServiceName(keyed);
-                string type = parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+                string type = FormatServiceType(parameter.Type);
                 handlerArguments.Add(key is null
                     ? $"context.GetRequiredService<{type}>()"
                     : $"context.GetRequiredService<{type}>({Literal(key)})");
@@ -3455,9 +3459,21 @@ public sealed class CliModelGenerator : IIncrementalGenerator
     }
 
     private static string? GetKeyedServiceName(AttributeData attribute)
-        => attribute.ConstructorArguments.Length > 0
+    {
+        string? name = attribute.ConstructorArguments.Length > 0
             ? attribute.ConstructorArguments[0].Value as string
             : null;
+        return string.IsNullOrWhiteSpace(name) ? null : name;
+    }
+
+    private static bool IsUnsupportedServiceType(ITypeSymbol type) =>
+        type.TypeKind is TypeKind.Pointer or TypeKind.FunctionPointer
+        || type is INamedTypeSymbol { IsRefLikeType: true };
+
+    private static string FormatServiceType(ITypeSymbol type) =>
+        type.TypeKind == TypeKind.Dynamic
+            ? "global::System.Object"
+            : type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
 
     private static ITypeSymbol? GetAttributeTypeArgument(AttributeData attribute)
     {

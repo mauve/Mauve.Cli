@@ -28,12 +28,6 @@
         "resolved": "0.15.0",
         "contentHash": "Ot8g7SFm+0yj0ZXSuDOPIMmcP901EFHk9c2zn/0BsSq7WnJBsQZ0CxfdAw10r87C4vK2E5WywYpT3cV6u/QiRw=="
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions": {
-        "type": "Direct",
-        "requested": "[10.0.0, )",
-        "resolved": "10.0.0",
-        "contentHash": "L3AdmZ1WOK4XXT5YFPEwyt0ep6l8lGIPs7F5OOBZc77Zqeo01Of7XXICy47628sdVl0v/owxYJTe86DTgFwKCA=="
-      },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
         "requested": "[11.0.0, )",

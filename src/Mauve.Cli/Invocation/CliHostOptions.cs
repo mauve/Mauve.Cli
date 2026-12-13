@@ -58,7 +58,7 @@ public sealed class CliHostOptions
         ExceptionMappingRegistry? exceptionMappings = null,
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
         : this(
-            null, true, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
+            true, null, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
             noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer, converters,
             numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
             environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
@@ -88,7 +88,7 @@ public sealed class CliHostOptions
     /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
     /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
     /// <param name="exceptionRenderer">A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</param>
-    public CliHostOptions(
+    public static CliHostOptions CreateWithServices(
         IServiceProvider? services,
         bool includeArgumentTextInDiagnostics = true,
         TextWriter? standardOutput = null,
@@ -110,13 +110,13 @@ public sealed class CliHostOptions
         bool environmentVariablesEnabledByDefault = true,
         ExceptionMappingRegistry? exceptionMappings = null,
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
-        : this(
-            includeArgumentTextInDiagnostics, services, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
-            noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer, converters,
-            numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
-            environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
-            exceptionMappings, exceptionRenderer)
     {
+        return new CliHostOptions(
+            includeArgumentTextInDiagnostics, services, standardOutput, standardError, helpWidth, helpRenderer,
+            invalidInputExitCode, noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer,
+            converters, numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
+            environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
+            exceptionMappings, exceptionRenderer);
     }
 
     /// <summary>Creates host settings with an explicit policy for unexpected positional text in diagnostics.</summary>
@@ -162,7 +162,7 @@ public sealed class CliHostOptions
         ExceptionMappingRegistry? exceptionMappings = null,
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
         : this(
-            null, includeArgumentTextInDiagnostics, standardOutput, standardError, helpWidth,
+            includeArgumentTextInDiagnostics, null, standardOutput, standardError, helpWidth,
             helpRenderer, invalidInputExitCode, noHandlerExitCode, cancelledExitCode, executableName,
             helpTreeRenderer, converters, numericCulture, syntax, enableEnvironmentVariables,
             environmentVariablePrefix, environmentVariableLookup, environmentVariableDelimiter,
@@ -170,7 +170,7 @@ public sealed class CliHostOptions
     {
     }
 
-    private CliHostOptions(
+    internal CliHostOptions(
         bool includeArgumentTextInDiagnostics,
         IServiceProvider? services,
         TextWriter? standardOutput,

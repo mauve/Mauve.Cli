@@ -42,7 +42,7 @@ internal static class Program
             .AddSingleton(new GreetingService())
             .AddKeyedSingleton("formal", new GreetingService())
             .BuildServiceProvider();
-        CliHostOptions options = new(
+        CliHostOptions options = CliHostOptions.CreateWithServices(
             standardOutput: output,
             standardError: error,
             services: services);

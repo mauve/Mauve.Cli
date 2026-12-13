@@ -55,6 +55,7 @@ public sealed class CliInvokerTests
         Assert.IsNotNull(typeof(CliHostOptions).GetConstructor(legacyParameters));
         Assert.IsNotNull(typeof(CliHostOptions).GetConstructor([typeof(bool), .. legacyParameters]));
         _ = new CliHostOptions(null);
+        Assert.AreEqual(100, new CliHostOptions(null, helpWidth: 100).HelpWidth);
     }
 
     [TestMethod]
@@ -506,7 +507,7 @@ public sealed class CliInvokerTests
                 typeof(InvocationService),
                 new InvocationService("first")))
             .Build();
-        CliHostOptions second = new(services: new MapServiceProvider(
+        CliHostOptions second = CliHostOptions.CreateWithServices(services: new MapServiceProvider(
             typeof(InvocationService),
             new InvocationService("second")), standardOutput: secondOutput, standardError: secondError);
         using CancellationTokenSource firstCancellation = new();
@@ -540,7 +541,7 @@ public sealed class CliInvokerTests
     {
         using StringWriter output = new();
         using StringWriter errors = new();
-        CliHostOptions options = new(
+        CliHostOptions options = CliHostOptions.CreateWithServices(
             services: new MapServiceProvider(
                 typeof(InvocationService),
                 new InvocationService("generated")),
@@ -590,7 +591,7 @@ public sealed class CliInvokerTests
             }));
 
         InvocationResult result = await new CliInvoker()
-            .InvokeAsync(model, [], new CliHostOptions(
+            .InvokeAsync(model, [], CliHostOptions.CreateWithServices(
                 services: provider, standardOutput: output, standardError: error), TestContext.CancellationToken)
             .ConfigureAwait(false);
 
@@ -610,7 +611,7 @@ public sealed class CliInvokerTests
                     () => context.GetRequiredService<InvocationService>("first"));
                 return 0;
             }));
-        CliHostOptions options = new(services: new MapServiceProvider(
+        CliHostOptions options = CliHostOptions.CreateWithServices(services: new MapServiceProvider(
             typeof(InvocationService), new InvocationService("unkeyed")));
 
         InvocationResult result = await new CliInvoker()
@@ -629,27 +630,39 @@ public sealed class CliInvokerTests
             "--region",
             typeof(string),
             OptionArity.RequiredScalar,
+            aliases: [new OptionAlias("area")],
+            shortName: 'r',
+            shortAliases: ['q'],
             scope: OptionScope.Inherited);
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
             .AddOption(region)
             .AddChild(new CommandBuilder("copy")
                 .SetHandler((context, _) =>
                 {
-                    Assert.IsTrue(context.TryGetOptionValue("--region", out string? value));
+                    Assert.IsTrue(context.TryGetOptionValue("++region", out string? value));
                     Assert.AreEqual("west", value);
-                    Assert.AreEqual("west", context.GetOptionValue<string>("--region").Value);
+                    Assert.AreEqual("west", context.GetOptionValue<string>("++region").Value);
                     return 0;
                 })));
+        CliHostOptions options = new(syntax: new CliSyntaxOptions("++", "+"));
 
         InvocationResult before = await new CliInvoker()
-            .InvokeAsync(model, ["--region", "west", "copy"], TestContext.CancellationToken)
+            .InvokeAsync(model, ["++region", "west", "copy"], options, TestContext.CancellationToken)
             .ConfigureAwait(false);
         InvocationResult after = await new CliInvoker()
-            .InvokeAsync(model, ["copy", "--region", "west"], TestContext.CancellationToken)
+            .InvokeAsync(model, ["copy", "++area", "west"], options, TestContext.CancellationToken)
+            .ConfigureAwait(false);
+        InvocationResult shortName = await new CliInvoker()
+            .InvokeAsync(model, ["copy", "+r", "west"], options, TestContext.CancellationToken)
+            .ConfigureAwait(false);
+        InvocationResult shortAlias = await new CliInvoker()
+            .InvokeAsync(model, ["copy", "+q", "west"], options, TestContext.CancellationToken)
             .ConfigureAwait(false);
 
         Assert.AreEqual(InvocationOutcome.Completed, before.Outcome);
         Assert.AreEqual(InvocationOutcome.Completed, after.Outcome);
+        Assert.AreEqual(InvocationOutcome.Completed, shortName.Outcome);
+        Assert.AreEqual(InvocationOutcome.Completed, shortAlias.Outcome);
     }
 
     [TestMethod]

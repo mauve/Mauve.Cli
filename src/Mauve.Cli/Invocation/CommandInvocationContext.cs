@@ -182,7 +182,8 @@ public sealed class CommandInvocationContext
         {
             CommandDefinition owner = ParseResult.SelectedPath[index];
             bool isSelected = index == ParseResult.SelectedPath.Count - 1;
-            if (!owner.TryGetOption(name, out OptionDefinition? candidate))
+            if (!TryGetVisibleOption(owner, name, out OptionDefinition? candidate)
+                || candidate is null)
             {
                 continue;
             }
@@ -203,6 +204,30 @@ public sealed class CommandInvocationContext
         return resolved is null
             ? throw new ArgumentException("The option spelling is not visible for the selected command.", nameof(name))
             : resolved;
+    }
+
+    private bool TryGetVisibleOption(CommandDefinition owner, string name, out OptionDefinition? option)
+    {
+        if (owner.TryGetOption(name, out option))
+        {
+            return true;
+        }
+
+        CliSyntaxOptions syntax = HostOptions.Syntax;
+        foreach (OptionDefinition candidate in owner.Options)
+        {
+            if ((candidate.LongName is string longName && syntax.FormatLong(longName) == name)
+                || (candidate.ShortName is char shortName && syntax.FormatShort(shortName) == name)
+                || candidate.ShortAliases.Any(alias => syntax.FormatShort(alias) == name)
+                || candidate.Aliases.Any(alias => syntax.FormatLong(alias.Name) == name))
+            {
+                option = candidate;
+                return true;
+            }
+        }
+
+        option = null;
+        return false;
     }
 
     /// <summary>Attempts to get a typed positional value for the selected command.</summary>

@@ -48,7 +48,7 @@ internal static class Program
 
         using StringWriter output = new();
         using StringWriter error = new();
-        CliHostOptions options = new(
+        CliHostOptions options = CliHostOptions.CreateWithServices(
             standardOutput: output,
             standardError: error,
             services: new ExampleServiceProvider());
