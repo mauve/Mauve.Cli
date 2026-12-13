@@ -35,6 +35,11 @@ Expose the same visible definition and value provenance to downstream help, resu
 **Acceptance:** A leaf's help and parse result identify an inherited option once; a nested handler receives its explicitly supplied value.
 **Security:** Visibility must not result in duplicate binding, state leakage or unintended disclosure of hidden metadata.
 
+### FEAT-12-005 - Invocation-context inherited lookup
+Expose effective inherited option values through `CommandInvocationContext` by exact canonical or alias spelling as well as by owner/definition handle.
+**Acceptance:** A descendant handler resolves the same inherited value when supplied before or after the subcommand and receives matching provenance metadata.
+**Security:** Only effective local and inherited definitions are resolvable. Unrelated owners and ambiguous spellings fail explicitly rather than falling back to parse text.
+
 ## Design
 #### Scope and option order
 

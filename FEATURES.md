@@ -466,12 +466,29 @@ invocation result and does not apply these exception mappings. Direct
 `CliParser.Parse` parses only the supplied argument vector; it does not read
 environment variables.
 
+For application dependencies, pass an `IServiceProvider` to `CliHostOptions`
+or `CliHostOptionsBuilder.WithServices`. A handler receives the same
+per-invocation host configuration through `CommandInvocationContext`, including
+`StandardOutput`, `StandardError`, `CancellationToken`, and typed service
+lookups. Providers and writers are caller-owned; the library does not dispose
+or share them across invocations. This keeps declarative binding, parsing,
+help, and dispatch while avoiding static or ambient invocation state.
+Generated command constructors and `[CliHandler]` methods can receive typed
+services automatically, marked with `[FromService]` or the standard MVC
+`[FromServices]` attribute when preferred. Use the standard
+`FromKeyedServicesAttribute("stdout")` or `("stderr")` parameter form for the
+configured writers, or supply exact custom names for a caller-owned
+`IKeyedServiceProvider`, such as the standard Microsoft DI provider.
+
 ```sh
 dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=missing
+dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
 ```
 
 See the [Exception handling example](examples/16-ExceptionHandling/README.md)
-for direct exit errors, central mappings, and a custom renderer.
+for direct exit errors, central mappings, and a custom renderer. See the
+[Invocation host services example](examples/18-InvocationHostServices/README.md)
+for invocation-local writers, cancellation and application services.
 
 ## Dispatch one executable to multiple commands
 

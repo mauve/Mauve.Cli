@@ -21,6 +21,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Emit;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MSTestMetadata = Mauve.Governance.Testing.MSTest.Metadata;
 
@@ -1864,6 +1865,287 @@ public sealed class CliModelGeneratorTests
         Assert.AreEqual(explicitResult.ExitCode, generatedResult.ExitCode);
         Assert.AreEqual("tool copy", string.Join(" ", generatedResult.ParseResult!.SelectedCommand!.Path));
         Assert.AreEqual(11, generatedResult.ExitCode);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    public async Task Generate_InjectsTypedAndKeyedServicesIntoConstructorsAndHandlers()
+    {
+        const string declaration = """
+            using System;
+            using System.IO;
+            using Mauve.Cli.Declarations;
+            using Mauve.Cli.Invocation;
+            using Microsoft.Extensions.DependencyInjection;
+
+            namespace InjectionFixture;
+
+            public sealed class GreetingService
+            {
+                public GreetingService(string prefix) => Prefix = prefix;
+                public string Prefix { get; }
+                public string Create(string name) => Prefix + name + ".";
+            }
+
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root([FromKeyedServices("constructor")] GreetingService greeting)
+            {
+                [CliOption]
+                public string Name { get; init; } = "Ada";
+
+                [CliHandler]
+                private int Run(
+                    [FromKeyedServices("stdout")] TextWriter output,
+                    [FromKeyedServices("handler")] GreetingService handlerGreeting,
+                    [FromService] GreetingService unkeyed)
+                {
+                    if (handlerGreeting.Prefix != "handler" || unkeyed.Prefix != "unkeyed")
+                    {
+                        throw new InvalidOperationException("The wrong service was injected.");
+                    }
+
+                    output.WriteLine(greeting.Create(Name));
+                    return 0;
+                }
+            }
+            """;
+
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        Type rootType = fixture.GetType("InjectionFixture.Root", throwOnError: true)!;
+        Type greetingType = fixture.GetType("InjectionFixture.GreetingService", throwOnError: true)!;
+        object constructorGreeting = Activator.CreateInstance(greetingType, ["Hello, "])!;
+        object handlerGreeting = Activator.CreateInstance(greetingType, ["handler"])!;
+        object unkeyedGreeting = Activator.CreateInstance(greetingType, ["unkeyed"])!;
+        using ServiceProvider provider =
+            new ServiceCollection()
+                .AddSingleton(greetingType, unkeyedGreeting)
+                .AddKeyedSingleton(greetingType, "constructor", constructorGreeting)
+                .AddKeyedSingleton(greetingType, "handler", handlerGreeting)
+                .BuildServiceProvider();
+        CommandModel model = (CommandModel)rootType.GetMethod("CreateModel")!.Invoke(null, [null, true])!;
+        using StringWriter output = new();
+        CliHostOptions options = CliHostOptions.CreateWithServices(
+            services: provider, standardOutput: output, standardError: output);
+
+        InvocationResult result = await new CliInvoker()
+            .InvokeAsync(model, [], options, TestContext.CancellationToken)
+            .ConfigureAwait(false);
+
+        Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
+        Assert.AreEqual("Hello, Ada." + Environment.NewLine, output.ToString());
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    public async Task Generate_PreservesBuiltInHandlerParametersAndStaticDynamicDispatch()
+    {
+        const string declaration = """
+            using System.Threading;
+            using Mauve.Cli.Declarations;
+            using Mauve.Cli.Invocation;
+
+            namespace HandlerBindingFixture;
+
+            [CliCommand("tool", IsRoot = true)]
+            [CliChild<OptionalTokenCommand>]
+            [CliChild<NullableContextCommand>]
+            [CliChild<DynamicCommand>]
+            public partial class Root { }
+
+            [CliCommand("token")]
+            public partial class OptionalTokenCommand
+            {
+                [CliHandler]
+                private int Run(CancellationToken cancellationToken = default) => 1;
+            }
+
+            [CliCommand("context")]
+            public partial class NullableContextCommand
+            {
+                [CliHandler]
+                private int Run(CommandInvocationContext? context) => context is not null ? 1 : -1;
+            }
+
+            [CliCommand("dynamic")]
+            public partial class DynamicCommand
+            {
+                [CliHandler]
+                private int Run([FromService] dynamic value) => 1;
+
+                private int Run(string value) => 2;
+            }
+            """;
+
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        Type rootType = fixture.GetType("HandlerBindingFixture.Root", throwOnError: true)!;
+        CommandModel model = (CommandModel)rootType.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        using ServiceProvider provider = new ServiceCollection()
+            .AddSingleton<object>("service")
+            .BuildServiceProvider();
+        CliHostOptions options = CliHostOptions.CreateWithServices(provider);
+        CliInvoker invoker = new();
+
+        InvocationResult optionalToken = await invoker.InvokeAsync(
+            model, ["token"], options, TestContext.CancellationToken).ConfigureAwait(false);
+        InvocationResult nullableContext = await invoker.InvokeAsync(
+            model, ["context"], options, TestContext.CancellationToken).ConfigureAwait(false);
+        InvocationResult dynamicService = await invoker.InvokeAsync(
+            model, ["dynamic"], options, TestContext.CancellationToken).ConfigureAwait(false);
+
+        Assert.AreEqual(InvocationOutcome.Completed, optionalToken.Outcome);
+        Assert.AreEqual(1, optionalToken.ExitCode);
+        Assert.AreEqual(InvocationOutcome.Completed, nullableContext.Outcome);
+        Assert.AreEqual(1, nullableContext.ExitCode);
+        Assert.AreEqual(InvocationOutcome.Completed, dynamicService.Outcome);
+        Assert.AreEqual(1, dynamicService.ExitCode);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    public async Task Generate_InjectsExplicitPackServiceSeparatelyFromIncludedOptionsPack()
+    {
+        const string declaration = """
+            using Mauve.Cli.Declarations;
+
+            namespace SamePackServiceFixture;
+
+            [CliCommand("tool", IsRoot = true)]
+            public partial class Root(Pack options, [FromService] Pack hostPack)
+            {
+                [CliHandler]
+                private int Run() => options.Value == "parsed" && hostPack.Value == "host" ? 1 : -1;
+            }
+
+            [CliOptionPack]
+            public partial class Pack
+            {
+                [CliOption]
+                public string Value { get; init; } = "default";
+            }
+            """;
+
+        GeneratorResult generated = Generate(declaration);
+        AssertNoErrors(generated);
+        Assembly fixture = EmitAndLoad(generated.OutputCompilation);
+        Type rootType = fixture.GetType("SamePackServiceFixture.Root", throwOnError: true)!;
+        Type packType = fixture.GetType("SamePackServiceFixture.Pack", throwOnError: true)!;
+        object hostPack = Activator.CreateInstance(packType)!;
+        packType.GetProperty("Value")!.SetValue(hostPack, "host");
+        using ServiceProvider provider = new ServiceCollection()
+            .AddSingleton(packType, hostPack)
+            .BuildServiceProvider();
+        CommandModel model = (CommandModel)rootType.GetMethod("CreateModel")!.Invoke(null, [null, false])!;
+        InvocationResult result = await new CliInvoker().InvokeAsync(
+            model, ["--value=parsed"], CliHostOptions.CreateWithServices(provider), TestContext.CancellationToken)
+            .ConfigureAwait(false);
+
+        Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
+        Assert.AreEqual(1, result.ExitCode);
+    }
+
+    [TestMethod]
+    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    public void Generate_RejectsUnsupportedServiceParameterTypes()
+    {
+        string[] declarations =
+        [
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root([FromService] System.Span<byte> value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeInferredConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root(System.Span<byte> value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeKeyedConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root([FromKeyedServices("buffer")] System.Span<byte> value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace RefLikeHandlerFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root
+            {
+                [CliHandler]
+                private int Run([FromService] System.Span<byte> value) => value.Length;
+            }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace PointerConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public unsafe partial class Root([FromService] int* value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            using Microsoft.Extensions.DependencyInjection;
+            namespace FunctionPointerKeyedConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public unsafe partial class Root([FromKeyedServices("callback")] delegate*<void> value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace PointerHandlerFixture;
+            [CliCommand(IsRoot = true)]
+            public unsafe partial class Root
+            {
+                [CliHandler]
+                private int Run(int* value) => 0;
+            }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            namespace FunctionPointerHandlerFixture;
+            [CliCommand(IsRoot = true)]
+            public unsafe partial class Root
+            {
+                [CliHandler]
+                private int Run(delegate*<void> callback) => 0;
+            }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            using Microsoft.Extensions.DependencyInjection;
+            namespace EmptyKeyConstructorFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root([FromKeyedServices("")] string value) { }
+            """,
+            """
+            using Mauve.Cli.Declarations;
+            using Microsoft.Extensions.DependencyInjection;
+            namespace WhitespaceKeyHandlerFixture;
+            [CliCommand(IsRoot = true)]
+            public partial class Root
+            {
+                [CliHandler]
+                private int Run([FromKeyedServices("  ")] string value) => 0;
+            }
+            """
+        ];
+
+        foreach (string declaration in declarations)
+        {
+            GeneratorResult generated = Generate(declaration);
+            Assert.IsTrue(generated.GeneratorDiagnostics.Any(static diagnostic => diagnostic.Id == "MCLI002"));
+            Diagnostic[] invalidTypeArguments = [.. generated.OutputCompilation.GetDiagnostics(TestContext.CancellationToken)
+                .Where(static diagnostic => diagnostic.Id == "CS0306")];
+            Assert.IsEmpty(invalidTypeArguments, string.Join(Environment.NewLine, invalidTypeArguments));
+        }
     }
 
     [TestMethod]
@@ -3753,6 +4035,7 @@ public sealed class CliModelGeneratorTests
             GetReferences(),
             new CSharpCompilationOptions(
                 OutputKind.DynamicallyLinkedLibrary,
+                allowUnsafe: true,
                 nullableContextOptions: NullableContextOptions.Enable));
     }
 

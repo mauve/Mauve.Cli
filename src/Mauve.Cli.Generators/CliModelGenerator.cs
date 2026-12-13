@@ -38,6 +38,9 @@ public sealed class CliModelGenerator : IIncrementalGenerator
     private const string _notEmptyAttributeName = "Mauve.Cli.Declarations.CliNotEmptyAttribute";
     private const string _validatorAttributeName = "Mauve.Cli.Declarations.CliValidatorAttribute`1";
     private const string _crossValidatorAttributeName = "Mauve.Cli.Declarations.CliCrossValidatorAttribute";
+    private const string _keyedServiceAttributeName = "Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute";
+    private const string _fromServiceAttributeName = "Mauve.Cli.Declarations.FromServiceAttribute";
+    private const string _fromServicesAttributeName = "Microsoft.AspNetCore.Mvc.FromServicesAttribute";
     private const string _contextType = "global::Mauve.Cli.Invocation.CommandInvocationContext";
     private const string _packContextType = "global::Mauve.Cli.Invocation.OptionPackContext";
 
@@ -175,7 +178,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             item.Symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), StringComparer.Ordinal))
         {
             ReadCommandEdges(context, command, commands, syntaxTreeOrder);
-            command.IsValid &= ReadPackInclusions(context, command.Symbol, command.Packs, packs);
+            command.IsValid &= ReadPackInclusions(context, command.Symbol, command.Packs, packs,
+                allowServices: true, commandInfo: command);
             command.IsValid &= ReadCrossValidators(context, command, syntaxTreeOrder);
             ReadCommandDirectives(context, command, directives, syntaxTreeOrder);
         }
@@ -527,7 +531,9 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         SourceProductionContext context,
         INamedTypeSymbol owner,
         List<PackInclusionInfo> inclusions,
-        Dictionary<INamedTypeSymbol, PackInfo> packs)
+        Dictionary<INamedTypeSymbol, PackInfo> packs,
+        bool allowServices = false,
+        CommandInfo? commandInfo = null)
     {
         ImmutableArray<IMethodSymbol> constructors = owner.InstanceConstructors;
         if (constructors.Length != 1 || owner.IsAbstract)
@@ -566,6 +572,86 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         HashSet<INamedTypeSymbol> includedTypes = [with(SymbolEqualityComparer.Default)];
         foreach (IParameterSymbol parameter in constructors[0].Parameters)
         {
+            if (allowServices && IsFromServiceParameter(parameter))
+            {
+                if (parameter.RefKind != RefKind.None
+                    || parameter.IsOptional
+                    || parameter.IsParams
+                    || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
+                    || IsUnsupportedServiceType(parameter.Type))
+                {
+                    Report(context, _invalidMember, parameter.Locations.FirstOrDefault() ?? Location.None,
+                        "FromService constructor parameters must be non-nullable, non-optional services passed by value.");
+                    valid = false;
+                    continue;
+                }
+
+                commandInfo!.ConstructorParameters.Add(parameter);
+                commandInfo.ConstructorServices.Add(new ServiceInjectionInfo(parameter, null));
+                continue;
+            }
+
+            if (allowServices && FindAttribute(parameter, _keyedServiceAttributeName) is not null)
+            {
+                AttributeData keyed = FindAttribute(parameter, _keyedServiceAttributeName)!;
+                string? key = GetKeyedServiceName(keyed);
+                if (parameter.RefKind != RefKind.None
+                    || parameter.IsOptional
+                    || parameter.IsParams
+                    || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated
+                    || IsUnsupportedServiceType(parameter.Type)
+                    || key is null)
+                {
+                    Report(context, _invalidMember, parameter.Locations.FirstOrDefault() ?? Location.None,
+                        "Named service constructor parameters must be non-nullable, non-optional string-keyed services passed by value.");
+                    valid = false;
+                    continue;
+                }
+
+                commandInfo!.ConstructorParameters.Add(parameter);
+                commandInfo.ConstructorServices.Add(new ServiceInjectionInfo(parameter, key));
+                continue;
+            }
+
+            if (allowServices)
+            {
+                AttributeData? keyed = FindAttribute(parameter, _keyedServiceAttributeName);
+                if (keyed is null
+                    && parameter.RefKind == RefKind.None
+                    && !parameter.IsOptional
+                    && !parameter.IsParams
+                    && parameter.Type.NullableAnnotation != NullableAnnotation.Annotated
+                    && !IsUnsupportedServiceType(parameter.Type))
+                {
+                    commandInfo!.ConstructorParameters.Add(parameter);
+                    if (parameter.Type is INamedTypeSymbol typedPack
+                        && packs.TryGetValue(typedPack, out PackInfo? packCandidate))
+                    {
+                        if (!includedTypes.Add(typedPack))
+                        {
+                            Report(context, _invalidHierarchy, parameter.Locations.FirstOrDefault() ?? Location.None,
+                                "A constructor cannot include the same option-pack type more than once.");
+                            valid = false;
+                            continue;
+                        }
+
+                        inclusions.Add(new PackInclusionInfo(packCandidate, parameter));
+                        continue;
+                    }
+
+                    if (parameter.Type is not INamedTypeSymbol)
+                    {
+                        Report(context, _invalidMember, parameter.Locations.FirstOrDefault() ?? Location.None,
+                            "Service constructor parameters must use FromKeyedServices; unkeyed object services are not inferred.");
+                        valid = false;
+                        continue;
+                    }
+
+                    commandInfo.ConstructorServices.Add(new ServiceInjectionInfo(parameter, null));
+                    continue;
+                }
+            }
+
             if (parameter.RefKind != RefKind.None
                 || parameter.IsOptional
                 || parameter.IsParams
@@ -1163,11 +1249,66 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         IMethodSymbol handler)
     {
         bool supportedReturn = IsSupportedReturnType(handler.ReturnType);
-        bool supportedParameters = handler.Parameters.Length == 0
-            || (handler.Parameters.Length == 1
-                && handler.Parameters[0].RefKind == RefKind.None
-                && (IsNamedType(handler.Parameters[0].Type, "System.Threading", "CancellationToken")
-                    || IsNamedType(handler.Parameters[0].Type, "Mauve.Cli.Invocation", "CommandInvocationContext")));
+        bool sawContext = false;
+        bool sawCancellation = false;
+        bool supportedParameters = true;
+        foreach (IParameterSymbol parameter in handler.Parameters)
+        {
+            if (parameter.RefKind != RefKind.None
+                || parameter.IsParams
+                || IsUnsupportedServiceType(parameter.Type))
+            {
+                supportedParameters = false;
+                break;
+            }
+
+            if (IsNamedType(parameter.Type, "System.Threading", "CancellationToken"))
+            {
+                if (sawCancellation)
+                {
+                    supportedParameters = false;
+                    break;
+                }
+
+                sawCancellation = true;
+                continue;
+            }
+
+            if (IsNamedType(parameter.Type, "Mauve.Cli.Invocation", "CommandInvocationContext"))
+            {
+                if (sawContext)
+                {
+                    supportedParameters = false;
+                    break;
+                }
+
+                sawContext = true;
+                continue;
+            }
+
+            if (parameter.IsOptional || parameter.Type.NullableAnnotation == NullableAnnotation.Annotated)
+            {
+                supportedParameters = false;
+                break;
+            }
+
+            if (IsFromServiceParameter(parameter))
+            {
+                continue;
+            }
+
+            AttributeData? keyed = FindAttribute(parameter, _keyedServiceAttributeName);
+            if (keyed is not null)
+            {
+                if (string.IsNullOrWhiteSpace(GetKeyedServiceName(keyed)))
+                {
+                    supportedParameters = false;
+                    break;
+                }
+
+                continue;
+            }
+        }
         if (handler.IsStatic
             || handler.IsGenericMethod
             || (handler.IsAsync && handler.ReturnsVoid)
@@ -1175,7 +1316,8 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             || !supportedParameters
             || command.Symbol.IsAbstract)
         {
-            Report(context, _invalidMember, GetLocation(FindAttribute(handler, _handlerAttributeName), handler), "Handlers must be instance methods with no parameters or one CancellationToken or CommandInvocationContext and a supported return type.");
+            Report(context, _invalidMember, GetLocation(FindAttribute(handler, _handlerAttributeName), handler),
+                "Handlers must be instance methods with supported CancellationToken, CommandInvocationContext, typed service or FromKeyedServices parameters and a supported return type.");
             return false;
         }
 
@@ -2135,6 +2277,42 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         }
     }
 
+    private static void EmitCommandConstructorArguments(
+        StringBuilder builder,
+        CommandInfo command,
+        string context)
+    {
+        for (int index = 0; index < command.ConstructorParameters.Count; index++)
+        {
+            if (index > 0)
+            {
+                _ = builder.Append(", ");
+            }
+
+            IParameterSymbol parameter = command.ConstructorParameters[index];
+            PackInclusionInfo? pack = command.Packs.FirstOrDefault(candidate =>
+                SymbolEqualityComparer.Default.Equals(candidate.Parameter, parameter));
+            if (pack is not null)
+            {
+                _ = builder.Append(pack.Pack.Symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
+                    .Append(".__MauveCreatePack_").Append(GetStableSuffix(pack.Pack.Symbol))
+                    .Append('(').Append(context).Append(".GetOptionPack(")
+                    .Append(Literal(pack.Key)).Append("))");
+                continue;
+            }
+
+            ServiceInjectionInfo service = command.ConstructorServices.FirstOrDefault(candidate =>
+                SymbolEqualityComparer.Default.Equals(candidate.Parameter, parameter))
+                ?? throw new InvalidOperationException("A generated command constructor parameter was neither a pack nor a service.");
+
+            string type = FormatServiceType(parameter.Type);
+            _ = builder.Append(context).Append(".GetRequiredService<").Append(type).Append('>');
+            _ = service.Key is not null
+                ? builder.Append('(').Append(Literal(service.Key)).Append(')')
+                : builder.Append("()");
+        }
+    }
+
     private static string GenerateOption(OptionInfo option, string documentationField)
         => string.Concat(GenerateOption(option.Attribute, GetValueType(option.Property.Type), option.Property.Name,
             GenerateDisplayExpression(option.Attribute, "Description", documentationField, "Summary", "Value"),
@@ -3021,10 +3199,29 @@ public sealed class CliModelGenerator : IIncrementalGenerator
     {
         IMethodSymbol handler = command.Handler!;
         string handlerName = EscapeIdentifier(handler.Name);
-        bool takesToken = handler.Parameters.Length == 1
-            && IsNamedType(handler.Parameters[0].Type, "System.Threading", "CancellationToken");
-        bool takesContext = handler.Parameters.Length == 1 && !takesToken;
-        string arguments = takesToken ? "cancellationToken" : takesContext ? "context" : string.Empty;
+        List<string> handlerArguments = [];
+        foreach (IParameterSymbol parameter in handler.Parameters)
+        {
+            if (IsNamedType(parameter.Type, "System.Threading", "CancellationToken"))
+            {
+                handlerArguments.Add("cancellationToken");
+            }
+            else if (IsNamedType(parameter.Type, "Mauve.Cli.Invocation", "CommandInvocationContext"))
+            {
+                handlerArguments.Add("context");
+            }
+            else
+            {
+                AttributeData? keyed = FindAttribute(parameter, _keyedServiceAttributeName);
+                string? key = keyed is null ? null : GetKeyedServiceName(keyed);
+                string type = FormatServiceType(parameter.Type);
+                handlerArguments.Add(key is null
+                    ? $"context.GetRequiredService<{type}>()"
+                    : $"context.GetRequiredService<{type}>({Literal(key)})");
+            }
+        }
+
+        string arguments = string.Join(", ", handlerArguments);
         string invocation = string.Concat("instance.", handlerName, "(", arguments, ")");
         string fullyQualifiedTypeName = command.Symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         string returnType = handler.ReturnType.ToDisplayString();
@@ -3039,7 +3236,7 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             .Append(suffix).Append('(').Append(_contextType).AppendLine(" context, global::System.Threading.CancellationToken cancellationToken)");
         _ = builder.AppendLine("    {");
         _ = builder.Append("        ").Append(fullyQualifiedTypeName).Append(" instance = new(");
-        EmitPackConstructorArguments(builder, command.Packs, "context", nested: false);
+        EmitCommandConstructorArguments(builder, command, "context");
         _ = builder.AppendLine(")");
         EmitObjectInitializers(builder, command.Options, command.Arguments, suffix);
         if (returnType == "void")
@@ -3226,6 +3423,10 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
     private static AttributeData? FindAttribute(ISymbol symbol, string metadataName) => symbol.GetAttributes().FirstOrDefault(attribute => IsAttribute(attribute, metadataName));
 
+    private static bool IsFromServiceParameter(IParameterSymbol parameter) =>
+        FindAttribute(parameter, _fromServiceAttributeName) is not null
+        || FindAttribute(parameter, _fromServicesAttributeName) is not null;
+
     private static bool IsAttribute(AttributeData attribute, string metadataName)
     {
         INamedTypeSymbol? attributeClass = attribute.AttributeClass?.OriginalDefinition;
@@ -3256,6 +3457,23 @@ public sealed class CliModelGenerator : IIncrementalGenerator
             ? attribute.ConstructorArguments[index].Value as string
             : null;
     }
+
+    private static string? GetKeyedServiceName(AttributeData attribute)
+    {
+        string? name = attribute.ConstructorArguments.Length > 0
+            ? attribute.ConstructorArguments[0].Value as string
+            : null;
+        return string.IsNullOrWhiteSpace(name) ? null : name;
+    }
+
+    private static bool IsUnsupportedServiceType(ITypeSymbol type) =>
+        type.TypeKind is TypeKind.Pointer or TypeKind.FunctionPointer
+        || type is INamedTypeSymbol { IsRefLikeType: true };
+
+    private static string FormatServiceType(ITypeSymbol type) =>
+        type.TypeKind == TypeKind.Dynamic
+            ? "global::System.Object"
+            : type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
 
     private static ITypeSymbol? GetAttributeTypeArgument(AttributeData attribute)
     {
@@ -3459,6 +3677,10 @@ public sealed class CliModelGenerator : IIncrementalGenerator
 
         public List<PackInclusionInfo> Packs { get; } = [];
 
+        public List<IParameterSymbol> ConstructorParameters { get; } = [];
+
+        public List<ServiceInjectionInfo> ConstructorServices { get; } = [];
+
         public List<DirectiveRegistrationInfo> Directives { get; } = [];
 
         public List<ITypeSymbol> ConversionTypes { get; } = [];
@@ -3470,6 +3692,13 @@ public sealed class CliModelGenerator : IIncrementalGenerator
         public IMethodSymbol? Handler { get; set; }
 
         public bool IsValid { get; set; } = true;
+    }
+
+    private sealed class ServiceInjectionInfo(IParameterSymbol parameter, string? key)
+    {
+        public IParameterSymbol Parameter { get; } = parameter;
+
+        public string? Key { get; } = key;
     }
 
     private sealed class CrossParameterInfo(IPropertySymbol property, string field, bool isOption)

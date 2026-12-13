@@ -24,6 +24,7 @@ commands to run both versions.
 | [Option sources](15-OptionSources/) | Inspect whether each option came from a default, environment variable or argv |
 | [Exception handling](16-ExceptionHandling/) | Direct exceptions, central mappings and a custom renderer with fluent host options |
 | [Multicall binary](17-Multicall/) | Symlink-name dispatch to separate roots or an explicitly mapped child command |
+| [Invocation host services](18-InvocationHostServices/) | Invocation-local writers, cancellation and application services |
 
 The focused examples print results without changing files or contacting
 services. **File utilities is the exception:** `copy` writes to the requested

@@ -358,7 +358,7 @@ public sealed class CliInvoker(CliParser? parser = null)
 
             DirectiveHandler directiveHandler = directive.Definition.Handler
                 ?? throw new InvalidOperationException("A validated directive has no handler.");
-            DirectiveInvocationContext directiveContext = new(model, directive, parseResult, hostOptions);
+            DirectiveInvocationContext directiveContext = new(model, directive, parseResult, hostOptions, cancellationToken);
             try
             {
                 DirectiveResult directiveResult = await directiveHandler(directiveContext, cancellationToken).ConfigureAwait(false);
@@ -406,7 +406,7 @@ public sealed class CliInvoker(CliParser? parser = null)
             return InvocationResult.Cancelled(parseResult);
         }
 
-        CommandInvocationContext context = new(selectedCommand, parseResult);
+        CommandInvocationContext context = new(selectedCommand, parseResult, hostOptions, cancellationToken);
         try
         {
             int exitCode = await handler(context, cancellationToken).ConfigureAwait(false);

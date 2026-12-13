@@ -10,6 +10,13 @@ namespace Mauve.Cli.Invocation;
 /// <summary>Configures host output, parsing and high-level exception/exit-code policy.</summary>
 public sealed class CliHostOptions
 {
+    /// <summary>Creates host settings with an explicit standard-output writer.</summary>
+    /// <param name="standardOutput">The sink for rendered help.</param>
+    public CliHostOptions(TextWriter? standardOutput)
+        : this(standardOutput, null)
+    {
+    }
+
     /// <summary>Creates host settings, defaulting to console output and conventional exit codes.</summary>
     /// <param name="standardOutput">The sink for rendered help.</param>
     /// <param name="standardError">The sink for input and invocation diagnostics.</param>
@@ -51,12 +58,65 @@ public sealed class CliHostOptions
         ExceptionMappingRegistry? exceptionMappings = null,
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
         : this(
-            true, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
+            true, null, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
             noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer, converters,
             numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
             environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
             exceptionMappings, exceptionRenderer)
     {
+    }
+
+    /// <summary>Creates host settings with an invocation-local service provider.</summary>
+    /// <param name="services">The optional caller-owned invocation-local service provider.</param>
+    /// <param name="includeArgumentTextInDiagnostics">Whether host diagnostics include escaped, bounded unexpected positional text.</param>
+    /// <param name="standardOutput">The sink for rendered help.</param>
+    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
+    /// <param name="helpWidth">The preferred width passed to the help renderer.</param>
+    /// <param name="helpRenderer">An optional custom renderer for sanitized help documents.</param>
+    /// <param name="invalidInputExitCode">The returned code for malformed command input.</param>
+    /// <param name="noHandlerExitCode">The returned code when the selected command has no handler.</param>
+    /// <param name="cancelledExitCode">The returned code for caller cancellation.</param>
+    /// <param name="executableName">The executable name used for help and multicall route selection, defaulting to process argv zero.</param>
+    /// <param name="helpTreeRenderer">An optional custom renderer for sanitized help trees.</param>
+    /// <param name="converters">Additional host converters; exact model/host conflicts are rejected.</param>
+    /// <param name="numericCulture">The optional explicit numeric decimal-separator culture.</param>
+    /// <param name="syntax">The option prefixes.</param>
+    /// <param name="enableEnvironmentVariables">Whether environment-variable option binding is enabled.</param>
+    /// <param name="environmentVariablePrefix">The environment-variable prefix, defaulting to the normalized root command name.</param>
+    /// <param name="environmentVariableLookup">An optional environment-variable lookup; defaults to the process environment.</param>
+    /// <param name="environmentVariableDelimiter">The delimiter used by CSV-encoded collection values.</param>
+    /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
+    /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
+    /// <param name="exceptionRenderer">A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</param>
+    public static CliHostOptions CreateWithServices(
+        IServiceProvider? services,
+        bool includeArgumentTextInDiagnostics = true,
+        TextWriter? standardOutput = null,
+        TextWriter? standardError = null,
+        int helpWidth = 80,
+        Func<HelpDocument, int, string>? helpRenderer = null,
+        int invalidInputExitCode = 2,
+        int noHandlerExitCode = 1,
+        int cancelledExitCode = 130,
+        string? executableName = null,
+        Func<HelpTreeDocument, string>? helpTreeRenderer = null,
+        ConverterRegistry? converters = null,
+        CultureInfo? numericCulture = null,
+        CliSyntaxOptions? syntax = null,
+        bool enableEnvironmentVariables = false,
+        string? environmentVariablePrefix = null,
+        Func<string, string?>? environmentVariableLookup = null,
+        char environmentVariableDelimiter = ',',
+        bool environmentVariablesEnabledByDefault = true,
+        ExceptionMappingRegistry? exceptionMappings = null,
+        Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
+    {
+        return new CliHostOptions(
+            includeArgumentTextInDiagnostics, services, standardOutput, standardError, helpWidth, helpRenderer,
+            invalidInputExitCode, noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer,
+            converters, numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
+            environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
+            exceptionMappings, exceptionRenderer);
     }
 
     /// <summary>Creates host settings with an explicit policy for unexpected positional text in diagnostics.</summary>
@@ -101,6 +161,37 @@ public sealed class CliHostOptions
         bool environmentVariablesEnabledByDefault = true,
         ExceptionMappingRegistry? exceptionMappings = null,
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
+        : this(
+            includeArgumentTextInDiagnostics, null, standardOutput, standardError, helpWidth,
+            helpRenderer, invalidInputExitCode, noHandlerExitCode, cancelledExitCode, executableName,
+            helpTreeRenderer, converters, numericCulture, syntax, enableEnvironmentVariables,
+            environmentVariablePrefix, environmentVariableLookup, environmentVariableDelimiter,
+            environmentVariablesEnabledByDefault, exceptionMappings, exceptionRenderer)
+    {
+    }
+
+    internal CliHostOptions(
+        bool includeArgumentTextInDiagnostics,
+        IServiceProvider? services,
+        TextWriter? standardOutput,
+        TextWriter? standardError,
+        int helpWidth,
+        Func<HelpDocument, int, string>? helpRenderer,
+        int invalidInputExitCode,
+        int noHandlerExitCode,
+        int cancelledExitCode,
+        string? executableName,
+        Func<HelpTreeDocument, string>? helpTreeRenderer,
+        ConverterRegistry? converters,
+        CultureInfo? numericCulture,
+        CliSyntaxOptions? syntax,
+        bool enableEnvironmentVariables,
+        string? environmentVariablePrefix,
+        Func<string, string?>? environmentVariableLookup,
+        char environmentVariableDelimiter,
+        bool environmentVariablesEnabledByDefault,
+        ExceptionMappingRegistry? exceptionMappings,
+        Func<CliExceptionRenderingContext, string>? exceptionRenderer)
     {
         HelpTextRenderer.ValidateWidth(helpWidth);
         if (executableName is not null)
@@ -143,6 +234,7 @@ public sealed class CliHostOptions
         EnvironmentVariableDelimiter = environmentVariableDelimiter;
         ExceptionMappings = exceptionMappings ?? ExceptionMappingRegistry.Empty();
         ExceptionRenderer = exceptionRenderer ?? (static context => context.Result.SafeMessage);
+        Services = services;
     }
 
     /// <summary>Gets the sink for rendered help.</summary>
@@ -206,4 +298,8 @@ public sealed class CliHostOptions
     /// <summary>Gets the mapped-exception renderer; custom renderers own redaction of original exception details.</summary>
     /// <remarks>An empty result suppresses output. Null results and renderer faults propagate without remapping.</remarks>
     public Func<CliExceptionRenderingContext, string> ExceptionRenderer { get; }
+
+    /// <summary>Gets the optional invocation-local host service provider.</summary>
+    /// <remarks>The provider remains caller-owned; invocation hosting does not dispose or share it automatically.</remarks>
+    public IServiceProvider? Services { get; }
 }

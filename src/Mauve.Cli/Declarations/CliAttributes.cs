@@ -3,6 +3,12 @@ using Mauve.Cli.Definitions;
 
 namespace Mauve.Cli.Declarations;
 
+/// <summary>Marks a generated constructor or handler parameter for typed invocation-local service injection.</summary>
+[AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
+public sealed class FromServiceAttribute : Attribute
+{
+}
+
 /// <summary>Chooses how command-line text is converted into a property value.</summary>
 /// <typeparam name="TConverter">
 /// A type implementing <c>ICliValueConverter&lt;T&gt;</c>, where <c>T</c> is the value
