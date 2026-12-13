@@ -12,9 +12,10 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
   </ItemGroup>
-  <Target Name="SetGeneratorNuspecProperties" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec">
+  <Import Project="../../eng/docs/Llms.targets" />
+  <Target Name="SetGeneratorNuspecProperties" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec" DependsOnTargets="GenerateMauveCliLlmsTxt">
     <PropertyGroup>
-      <NuspecProperties>version=$(PackageVersion);configuration=$(Configuration);repositorycommit=$(SourceRevisionId)</NuspecProperties>
+      <NuspecProperties>version=$(PackageVersion);configuration=$(Configuration);repositorycommit=$(SourceRevisionId);llms=$(MauveCliLlmsTxtPath)</NuspecProperties>
     </PropertyGroup>
   </Target>
 </Project>

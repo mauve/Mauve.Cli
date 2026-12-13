@@ -1,0 +1,18 @@
+<Project>
+  <!--
+    Packs llms.txt at the package root with its documentation links pinned to the package version
+    (https://mauve.github.io/Mauve.Cli/latest/ becomes .../<PackageVersion>/).
+  -->
+  <PropertyGroup>
+    <MauveCliLlmsTxtSource>$(MSBuildThisFileDirectory)../../llms.txt</MauveCliLlmsTxtSource>
+    <MauveCliLlmsTxtPath>$(BaseIntermediateOutputPath)llms/llms.txt</MauveCliLlmsTxtPath>
+  </PropertyGroup>
+
+  <Target Name="GenerateMauveCliLlmsTxt">
+    <PropertyGroup>
+      <_MauveCliLlmsTxt>$([System.IO.File]::ReadAllText('$(MauveCliLlmsTxtSource)').Replace('https://mauve.github.io/Mauve.Cli/latest/', 'https://mauve.github.io/Mauve.Cli/$(PackageVersion)/').TrimEnd())</_MauveCliLlmsTxt>
+    </PropertyGroup>
+    <!-- Escape so that semicolons in the text are not treated as item separators. -->
+    <WriteLinesToFile File="$(MauveCliLlmsTxtPath)" Lines="$([MSBuild]::Escape('$(_MauveCliLlmsTxt)'))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+</Project>

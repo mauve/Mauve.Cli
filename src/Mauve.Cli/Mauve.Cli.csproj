@@ -7,7 +7,7 @@
     <Description>A typed, NativeAOT-compatible command-line parsing library.</Description>
     <Authors>mauve</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/mauve/Mauve.Cli</PackageProjectUrl>
+    <PackageProjectUrl>https://mauve.github.io/Mauve.Cli/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/mauve/Mauve.Cli</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>cli;command-line;parser;aot</PackageTags>
@@ -22,4 +22,10 @@
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <None Include="../../LICENSE" Pack="true" PackagePath="/" />
   </ItemGroup>
+  <Import Project="../../eng/docs/Llms.targets" />
+  <Target Name="AddMauveCliLlmsTxtToPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="GenerateMauveCliLlmsTxt">
+    <ItemGroup>
+      <None Include="$(MauveCliLlmsTxtPath)" Pack="true" PackagePath="/" />
+    </ItemGroup>
+  </Target>
 </Project>
