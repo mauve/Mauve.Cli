@@ -5,9 +5,9 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 
 dotnet tool restore --configfile NuGet.Config
-dotnet tool run governance -- doctor --root .
-dotnet tool run governance -- validate --root . --strict-planned
-dotnet tool run governance -- generate --root . --output artifacts/traceability.json
+dotnet tool run governance -- repo doctor .
+dotnet tool run governance -- repo validate . --strict-planned
+dotnet tool run governance -- evidence source generate . artifacts/traceability.json
 dotnet restore Mauve.Cli.slnx --locked-mode
 dotnet build Mauve.Cli.slnx -c Release --no-restore
 bash scripts/replay-fuzz-corpus.sh all
@@ -39,17 +39,17 @@ if [[ -n "${RELEASE_TEST_RESULTS:-}" ]]; then
     fi
     trx_args=()
     for file in "${trx_files[@]}"; do trx_args+=(--trx "$file"); done
-    dotnet tool run governance -- test-results "${trx_args[@]}" \
+    bash scripts/import-mtp-evidence.sh "${trx_args[@]}" \
         --output "$RELEASE_TEST_RESULTS/test-evidence.json"
     bash scripts/requirement-evidence.sh "$RELEASE_TEST_RESULTS/test-evidence.json" \
         docs/validation-gaps.md "$RELEASE_TEST_RESULTS/requirements-evidence.json"
 fi
 if [[ -n "${PACKAGE_OUTPUT:-}" ]]; then
-    bash scripts/verify-packages.sh "${PACKAGE_VERSION:-1.0.0-local.1}" "$PACKAGE_OUTPUT"
+    bash scripts/verify-packages.sh "${PACKAGE_VERSION:-1.1.0}" "$PACKAGE_OUTPUT"
 else
-    bash scripts/verify-packages.sh "${PACKAGE_VERSION:-1.0.0-local.1}"
+    bash scripts/verify-packages.sh "${PACKAGE_VERSION:-1.1.0}"
 fi
 
-dotnet tool run governance -- update --root . --check
-dotnet tool run governance -- validate --root . --strict-planned
+dotnet tool run governance -- repo update . --check
+dotnet tool run governance -- repo validate . --strict-planned
 echo "Repository verification complete."

@@ -17,8 +17,11 @@ attempt to stage the original bundle without rebuilding or moving the tag.
 ## Prerequisites
 
 - Both packages use the MIT license expression and include `LICENSE`.
-- Release checks use the pinned, published Governance 0.15.0 Tool from
-  NuGet.org. The hosted runner also needs .NET 10, .NET 11 and a native
+- Release checks use the pinned Governance 0.21.0 Tool from NuGet.org.
+  MTP and NativeAOT TRX reports still use the separately pinned 0.15.0
+  importer: the 0.21.0 importer requires VSTest Governance-logger identity,
+  which those runners do not emit. These are legacy reports, not schema-3
+  target-scoped evidence. The runner needs .NET 10, .NET 11 and a native
   toolchain.
 - Product and release workflows are opt-in via repository variables
   `PRODUCT_HOSTED_ENABLED` and `RELEASE_HOSTED_ENABLED` respectively. Enable
@@ -65,7 +68,12 @@ Recheck these settings before release.
 The workflow accepts SemVer tags with an optional prerelease suffix but no
 build metadata, requires a matching nonempty dated changelog section, verifies
 the tag is annotated and points to a commit on `main`, and derives both
-package versions from the tag. Use an expendable prerelease, not `1.0.0`,
+package versions from the tag. Both NuGet packages derive their release notes
+from the matching changelog section and, by default, earlier versions in the
+same minor series. Packing fails if the matching section is missing or empty.
+Local package verification defaults to the existing `1.1.0` section; pass
+another version only after adding its dated changelog section.
+Use an expendable prerelease, not `1.0.0`,
 for an end-to-end rehearsal; publish it only if intended to be public.
 
 ## Review and stage

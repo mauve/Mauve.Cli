@@ -37,7 +37,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           mkdir -p artifacts/release
-          version="$(dotnet tool run governance -- release-notes --root . --tag "$TAG" --output artifacts/release/release-notes.md)"
+          version="$(dotnet tool run governance -- maintainer release notes . "$TAG" --output artifacts/release/release-notes.md)"
           git merge-base --is-ancestor HEAD origin/main
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Require a protected staging environment
@@ -63,9 +63,9 @@ jobs:
         run: |
           dotnet package list --project Mauve.Cli.slnx --no-restore --include-transitive --format json > artifacts/release/dependencies.json
           dotnet package list --project Mauve.Cli.slnx --no-restore --include-transitive --vulnerable --format json > artifacts/release/vulnerabilities.json
-          dotnet tool run governance -- release-evidence \
-            --version "$VERSION" --directory artifacts/release \
-            --package-cache artifacts/nuget --manifest eng/package-manifest.json \
+          dotnet tool run governance -- maintainer release evidence artifacts/release \
+            --version "$VERSION" \
+            --cache artifacts/nuget --manifest eng/package-manifest.json \
             --name Mauve.Cli --repository "https://github.com/$GITHUB_REPOSITORY"
           cd artifacts/release
           sha256sum ./*.nupkg ./*.snupkg ./*.json ./*.trx ./*.tar.gz ./validation-gaps.md ./release-notes.md > SHA256SUMS

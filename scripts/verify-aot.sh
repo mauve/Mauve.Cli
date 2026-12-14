@@ -313,7 +313,7 @@ for mode in managed native; do
         exit 1
     fi
 
-    dotnet tool run governance -- test-results --trx "${reports[0]}" \
+    bash scripts/import-mtp-evidence.sh --trx "${reports[0]}" \
         --output "$evidence/$test_name-$mode-evidence.json"
     jq -e '
         (.Tests | length == 7)

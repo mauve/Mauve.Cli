@@ -1,14 +1,16 @@
 # Source and documentation style guide
 
-> **Managed file: do not edit directly.** Governance updates replace this
-> guide. Propose framework-wide changes to the
-> [original Mauve.Governance Policy](https://github.com/mauve/Mauve.Governance/blob/main/src/templates/docs/governance.md);
-> put repository-specific style guidance outside managed paths.
+> **Customizable managed file.** Edit this guide inline for your repository.
+> Governance updates merge changes using the stored upstream base; do not edit
+> base snapshots or the ownership manifest. Propose framework-wide changes to the
+> [original Mauve.Governance Policy](https://github.com/mauve/Mauve.Governance/blob/main/src/Mauve.Governance.Templates/templates/docs/governance.md);
+> keep local style consistent with the policy authority below.
 
 This guide describes human-facing source and documentation style, not product
 behavior, repository policy, analyzer severities, or validation evidence.
-The root `.editorconfig` owns formatting and diagnostic severities; the
-[installed policy](governance.md) owns governance obligations. Follow
+The root `.editorconfig` controls formatting and IDE-specific settings; the
+managed `.globalconfig` supplies required Governance analyzer severities.
+The [installed policy](governance.md) owns governance obligations. Follow
 the applicable repository requirements, architecture decisions, and
 contribution instructions if they exist. When this guide conflicts with an
 enforced setting or owning requirement, follow the owner and correct the guide.

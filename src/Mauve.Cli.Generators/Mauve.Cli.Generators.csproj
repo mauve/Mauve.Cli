@@ -8,14 +8,20 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <MauveGovernanceChangelogPath>$(MSBuildThisFileDirectory)../../CHANGELOG.md</MauveGovernanceChangelogPath>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Mauve.Governance.Build" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
   </ItemGroup>
   <Import Project="../../eng/docs/Llms.targets" />
-  <Target Name="SetGeneratorNuspecProperties" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec" DependsOnTargets="GenerateMauveCliLlmsTxt">
+  <Target Name="RequireGovernanceReleaseNotesBuildAsset" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec" Condition="!Exists('$(NuGetPackageRoot)/mauve.governance.build/$(MauveGovernanceBuildVersion)/build/Mauve.Governance.Build.targets')">
+    <Error Text="Restore Mauve.Governance.Build before packaging." />
+  </Target>
+  <Target Name="SetGeneratorNuspecProperties" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec" DependsOnTargets="GenerateMauveCliLlmsTxt;SetPackageReleaseNotes">
     <PropertyGroup>
-      <NuspecProperties>version=$(PackageVersion);configuration=$(Configuration);repositorycommit=$(SourceRevisionId);llms=$(MauveCliLlmsTxtPath)</NuspecProperties>
+      <_EscapedReleaseNotes>$([MSBuild]::Escape($([System.String]::Copy('$(PackageReleaseNotes)').Replace('&amp;', '&amp;amp;').Replace('&lt;', '&amp;lt;').Replace('&gt;', '&amp;gt;'))))</_EscapedReleaseNotes>
+      <NuspecProperties>version=$(PackageVersion);configuration=$(Configuration);repositorycommit=$(SourceRevisionId);llms=$(MauveCliLlmsTxtPath);releasenotes=$(_EscapedReleaseNotes)</NuspecProperties>
     </PropertyGroup>
   </Target>
 </Project>
