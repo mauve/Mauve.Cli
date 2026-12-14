@@ -19,8 +19,7 @@ public sealed class MulticallDispatchTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-17")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-001 Immutable routes and valid configuration")]
     public void Route_SnapshotsPathsAndRejectsMalformedConfiguration()
     {
         string[] path = ["tool", "copy"];
@@ -38,8 +37,7 @@ public sealed class MulticallDispatchTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-17")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-002 Executable-name selection")]
     public async Task Dispatch_SelectsImplicitRootsAndPlatformNormalizedExecutableNames()
     {
         CommandModel first = CommandModel.Create(new CommandBuilder("first")
@@ -73,8 +71,7 @@ public sealed class MulticallDispatchTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-17")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-003 Selected-path host semantics")]
     public async Task Dispatch_PreservesCanonicalAncestryArgumentsDirectivesAndOptionScope()
     {
         List<string> calls = [];
@@ -139,8 +136,7 @@ public sealed class MulticallDispatchTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-17")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-003 Selected-path host semantics")]
     public async Task Dispatch_RendersMappedHelpWithoutRepeatingItsCommandPrefix()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -164,8 +160,7 @@ public sealed class MulticallDispatchTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-17")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-003 Selected-path host semantics")]
     public async Task Dispatch_PreservesCancellationExceptionsAndInvalidInputCoordinates()
     {
         int calls = 0;
@@ -200,9 +195,8 @@ public sealed class MulticallDispatchTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-17")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-001")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-001 Immutable routes and valid configuration")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-002 Executable-name selection")]
     public async Task Dispatch_RejectsInvalidOrConflictingRoutesBeforeCallbacks()
     {
         int calls = 0;

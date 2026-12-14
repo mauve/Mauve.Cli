@@ -14,8 +14,7 @@ public sealed class RunnerTests
 
     /// <summary>Checks runner injection while emitting native Governance traits.</summary>
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-Infrastructure")]
-    [TestProperty(Metadata.Requirement, "FEAT-Infrastructure-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-Infrastructure/FEAT-Infrastructure-001 Runner observation")]
     public void RunnerInjectsTestContext()
     {
         Assert.IsNotNull(TestContext);

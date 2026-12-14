@@ -12,6 +12,12 @@ cp scripts/probes/Probe.csproj.in "$probe/Probe.csproj"
 cp scripts/probes/Directory.Build.props.in "$probe/Directory.Build.props"
 cp scripts/probes/RunnerTests.cs.in "$probe/RunnerTests.cs"
 cp tests/.editorconfig "$probe/.editorconfig"
+# Enroll a disposable fixture inventory so probe IDs never resolve against product requirements.
+inventory="$root/artifacts/obj/governance-probe-inventory"
+rm -rf -- "$inventory"
+mkdir -p "$inventory/docs/Requirements"
+cp scripts/probes/FEAT-Infrastructure-Probe.md.in "$inventory/docs/Requirements/FEAT-Infrastructure-Probe.md"
+dotnet tool run governance -- repo init "$inventory" --profile core --bundle-version 0.33.0
 trap 'rm -f -- "$probe/MissingMetadata.cs" "$probe/StyleViolation.cs"' EXIT
 rm -f -- "$probe/MissingMetadata.cs" "$probe/StyleViolation.cs"
 results="$(mktemp -d "$probe/results.XXXXXX")"
@@ -26,8 +32,8 @@ if (( ${#reports[@]} != 1 )); then
     exit 1
 fi
 report="${reports[0]}"
-bash scripts/import-mtp-evidence.sh --trx "$report" \
-    --output "$probe/test-evidence.json"
+dotnet tool run governance -- evidence test import "$report" \
+    --validation-target portable --root "$inventory" --output "$probe/test-evidence.json"
 jq -e '
     (.Runs | length == 1)
     and (.Tests | length == 1)

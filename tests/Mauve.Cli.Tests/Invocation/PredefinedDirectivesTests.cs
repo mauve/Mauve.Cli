@@ -13,8 +13,7 @@ public sealed class PredefinedDirectivesTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-006 Debugger wait directive")]
     public async Task Debug_WaitsForAttachmentBeforeContinuing()
     {
         int polls = 0;
@@ -39,8 +38,7 @@ public sealed class PredefinedDirectivesTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-006 Debugger wait directive")]
     public async Task Debug_CancellationStopsWaitingAndLaterHandlers()
     {
         int handlers = 0;

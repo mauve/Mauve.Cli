@@ -17,8 +17,7 @@ public sealed class HelpTreeTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-006 Command tree help")]
     public async Task RunAsync_HelpTreeDoesNotInvokeApplicationCallbacks()
     {
         int converterCalls = 0;
@@ -72,8 +71,7 @@ public sealed class HelpTreeTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-006 Command tree help")]
     public void Render_ProjectsVisibleFullAndSelectedTreesSafely()
     {
         CommandBuilder hidden = new("hidden") { IsHidden = true };
@@ -104,8 +102,7 @@ public sealed class HelpTreeTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-006 Command tree help")]
     public void Write_UsesSanitizedProjectionAndPropagatesOutputFaults()
     {
         HelpTreeDocument document = HelpTreeDocument.Create(CommandModel.Create(

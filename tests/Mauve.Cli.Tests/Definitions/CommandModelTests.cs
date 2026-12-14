@@ -12,8 +12,7 @@ namespace Mauve.Cli.Tests.Definitions;
 public sealed class CommandModelTests
 {
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-003 Deterministic path selection")]
     public void MatchesName_UsesOrdinalCanonicalNamesAndAliases()
     {
         CommandDefinition command = CommandModel.Create(new CommandBuilder("tool")
@@ -30,8 +29,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-003 Deterministic path selection")]
     public void TryGetChild_FindsDirectChildrenByOrdinalNameOrAlias()
     {
         CommandBuilder hidden = new("copy") { IsHidden = true };
@@ -53,8 +51,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-001 Hierarchy and metadata")]
     public void GetPath_ReturnsModelDefinitionsAndRejectsForeignCommands()
     {
         CommandBuilder builder = new CommandBuilder("tool")
@@ -72,8 +69,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-001 Hierarchy and metadata")]
     public void Contains_UsesSnapshotIdentityForRootAndDescendants()
     {
         CommandBuilder builder = new CommandBuilder("tool")
@@ -91,8 +87,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-03")]
-    [TestProperty(Metadata.Requirement, "FEAT-03-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-03/FEAT-03-002 Option forms and values")]
     public void FormatOptionNames_UsesConfiguredPrefixesWithoutNormalizing()
     {
         CliSyntaxOptions custom = new("++", "+");
@@ -106,8 +101,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-006 Command tree help")]
     public void Create_InstallsHelpTreeAndAccountsForItsLimitsAndCollisions()
     {
         CommandModel model = CommandModel.Create(
@@ -124,8 +118,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-001 Hierarchy and metadata")]
     public void Create_PreservesOrderedHierarchyMetadataAndCanonicalPaths()
     {
         CommandBuilder root = new("Mauve.Cli")
@@ -162,8 +155,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-001 Hierarchy and metadata")]
     public void Create_AllowsACommandWithoutChildren()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool"));
@@ -172,8 +164,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-001 Root directive registration")]
     public void TryGetDirective_UsesOrdinalNamesIncludingHiddenDirectives()
     {
         DirectiveBuilder hidden = new("debug") { IsHidden = true };
@@ -190,8 +181,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-001 Root directive registration")]
     public void Create_PreservesRootDirectiveOrderAndRejectsDuplicateNames()
     {
         DirectiveBuilder debug = new DirectiveBuilder("debug")
@@ -215,8 +205,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-001 Root directive registration")]
     public void Create_RejectsDirectiveRegistrationOnChildCommand()
     {
         CommandBuilder child = new CommandBuilder("copy")
@@ -228,8 +217,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-002 Definition integrity")]
     public void Create_RejectsSiblingNameAndAliasCollisions()
     {
         CommandBuilder root = new CommandBuilder("tool")
@@ -240,8 +228,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-12")]
-    [TestProperty(Metadata.Requirement, "FEAT-12-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-12/FEAT-12-003 Scope conflicts")]
     public void Create_RejectsInheritedOptionCollisionsButAllowsDisjointScopes()
     {
         CommandBuilder collision = new CommandBuilder("tool")
@@ -284,8 +271,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-002 Definition integrity")]
     public void Create_AllowsSameNamesOnDisjointBranches()
     {
         CommandBuilder distinctBranches = new CommandBuilder("tool")
@@ -298,8 +284,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-002 Definition integrity")]
     public void Create_RejectsEmptyOrMalformedCommandNames()
     {
         Assert.ThrowsExactly<ArgumentException>(() => CommandModel.Create(new CommandBuilder(string.Empty)));
@@ -310,8 +295,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-002 Definition integrity")]
     public void Create_RejectsCommandCycles()
     {
         CommandBuilder root = new("tool");
@@ -327,8 +311,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-002 Definition integrity")]
     public void Create_RejectsCommandNodesWithMultipleParents()
     {
         CommandBuilder sharedRoot = new("tool");
@@ -340,8 +323,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-02")]
-    [TestProperty(Metadata.Requirement, "FEAT-02-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-02/FEAT-02-001 Option definitions")]
     public void Create_PreservesOptionAliasesVisibilityAndTypeMetadata()
     {
         OptionDefinition output = new(
@@ -380,9 +362,8 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-02")]
-    [TestProperty(Metadata.Requirement, "FEAT-02-001")]
-    [TestProperty(Metadata.Requirement, "FEAT-02-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-02/FEAT-02-001 Option definitions")]
+    [TestProperty(Metadata.Requirement, "FEAT-02/FEAT-02-002 Positional definitions")]
     public void Create_PreservesOmittedAndExplicitEmptyDisplayMetadata()
     {
         CommandBuilder root = new("tool");
@@ -416,8 +397,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-02")]
-    [TestProperty(Metadata.Requirement, "FEAT-02-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-02/FEAT-02-002 Positional definitions")]
     public void Create_PreservesPositionalDeclarationOrder()
     {
         CommandBuilder root = new CommandBuilder("tool")
@@ -434,8 +414,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-02")]
-    [TestProperty(Metadata.Requirement, "FEAT-02-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-02/FEAT-02-002 Positional definitions")]
     public void Create_RejectsDuplicatePositionalNames()
     {
         CommandBuilder duplicateNames = new CommandBuilder("tool")
@@ -448,8 +427,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-02")]
-    [TestProperty(Metadata.Requirement, "FEAT-02-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-02/FEAT-02-003 Local alias integrity")]
     public void Create_RejectsDuplicateOptionSpellingsButAllowsCaseDifferences()
     {
         CommandBuilder invalid = new CommandBuilder("tool")
@@ -474,8 +452,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-02")]
-    [TestProperty(Metadata.Requirement, "FEAT-02-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-02/FEAT-02-004 Declaration consistency")]
     public void Create_ValidatesArityAndOptionalBarePolicies()
     {
         CommandBuilder invalidOption = new CommandBuilder("tool")
@@ -526,8 +503,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-002 Structured errors")]
     public void Create_EnforcesConfiguredModelLimits()
     {
         CommandBuilder tooDeep = new CommandBuilder("tool")
@@ -553,8 +529,7 @@ public sealed class CommandModelTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-004 Help precedence")]
     public void Create_RejectsStandardHelpOptionCollisions()
     {
         CommandBuilder root = new CommandBuilder("tool")

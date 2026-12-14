@@ -12,8 +12,7 @@ namespace Mauve.Cli.Tests.Completion;
 public sealed class CompletionCommandLineTests
 {
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-005 Shell completion input")]
     public void ParseCommandLine_MapsQuotedEscapedAndWhitespacePositions()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool"));
@@ -39,8 +38,7 @@ public sealed class CompletionCommandLineTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-005 Shell completion input")]
     public void ParseCommandLine_TreatsPayloadAsTextAndRejectsInvalidCoordinates()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool"));
@@ -60,8 +58,7 @@ public sealed class CompletionCommandLineTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-005 Shell completion input")]
     public void ParseCommandLine_UsesUtf16OffsetsAndModelLimits()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool"));
@@ -90,8 +87,7 @@ public sealed class CompletionCommandLineTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-005 Shell completion input")]
     public void ParseCommandLine_MapsEveryCursorInGeneratedSupportedEncodings()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool"));
@@ -124,8 +120,7 @@ public sealed class CompletionCommandLineTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-005 Shell completion input")]
     public void ParseCommandLine_FixedGrammarExamplesPreserveFragmentsAndBackslashes()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool"));
@@ -163,8 +158,7 @@ public sealed class CompletionCommandLineTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-005 Shell completion input")]
     public void ParseCommandLine_EquivalentEncodingsMapToSameLogicalTokenAndRetainSuffix()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool"));
@@ -208,8 +202,7 @@ public sealed class CompletionCommandLineTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-005 Shell completion input")]
     public void ParseCommandLine_AcceptsExactInputLimitsAndRejectsOutOfRangeCursors()
     {
         CommandModel totalLimitModel = CommandModel.Create(

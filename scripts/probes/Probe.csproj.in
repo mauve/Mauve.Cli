@@ -2,5 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>InfrastructureProbe</RootNamespace>
+    <!-- Check probe metadata against its fixture inventory, not product requirements. -->
+    <MauveGovernanceRepositoryRoot>$(MSBuildProjectDirectory)/../governance-probe-inventory</MauveGovernanceRepositoryRoot>
   </PropertyGroup>
 </Project>

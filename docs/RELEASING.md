@@ -17,11 +17,10 @@ attempt to stage the original bundle without rebuilding or moving the tag.
 ## Prerequisites
 
 - Both packages use the MIT license expression and include `LICENSE`.
-- Release checks use the pinned Governance 0.21.0 Tool from NuGet.org.
-  MTP and NativeAOT TRX reports still use the separately pinned 0.15.0
-  importer: the 0.21.0 importer requires VSTest Governance-logger identity,
-  which those runners do not emit. These are legacy reports, not schema-3
-  target-scoped evidence. The runner needs .NET 10, .NET 11 and a native
+- Release checks use the pinned Governance 0.22.0 Tool from NuGet.org.
+  Managed MTP and NativeAOT `--report-trx` reports are imported by that Tool
+  as schema-3 evidence for the `portable` validation target; no separate
+  importer is pinned. The runner needs .NET 10, .NET 11 and a native
   toolchain.
 - Product and release workflows are opt-in via repository variables
   `PRODUCT_HOSTED_ENABLED` and `RELEASE_HOSTED_ENABLED` respectively. Enable

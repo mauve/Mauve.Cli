@@ -19,8 +19,7 @@ public sealed class DirectiveAuditTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_StopSuppressesLaterDirectivesAndCommandHandler()
     {
         int laterDirectiveCalls = 0;
@@ -53,8 +52,7 @@ public sealed class DirectiveAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_CancellationSuppressesLaterDirectivesAndCommandHandler()
     {
         int laterDirectiveCalls = 0;
@@ -96,8 +94,7 @@ public sealed class DirectiveAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_DirectiveFaultPropagatesWithoutRunningLaterCallbacks()
     {
         InvalidOperationException expected = new("directive failure");
@@ -131,8 +128,7 @@ public sealed class DirectiveAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-002 Directive span parsing")]
     public async Task InvokeAsync_MissingExcessAndUnconvertibleValuesDiscardEarlierValidDirective()
     {
         (string Name, string[] Arguments)[] cases =
@@ -187,8 +183,7 @@ public sealed class DirectiveAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-005 Directive projections and compatibility")]
     public async Task ProjectDirectives_HidesHiddenAndSensitiveMetadataWithoutInvokingCallbacks()
     {
         int callbackCalls = 0;

@@ -20,8 +20,7 @@ public sealed class ConverterRegistrationTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
     public void Parse_UsesDefinitionModelAndHostConvertersWithoutMutatingSnapshots()
     {
         OptionDefinition ordinary = new("--ordinary", typeof(Code), OptionArity.RequiredScalar);
@@ -52,8 +51,7 @@ public sealed class ConverterRegistrationTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "This test compares synchronous and asynchronous host entry points.")]
     public async Task Run_UsesHostConfigurationAndRejectsConflictingRegistriesBeforeCallbacks()
     {
@@ -82,8 +80,7 @@ public sealed class ConverterRegistrationTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-001 Built-in types")]
     public void Parse_RejectsUnknownEnumNamesAndNumericAliases()
     {
         OptionDefinition mode = new("--mode", typeof(Mode), OptionArity.RequiredScalar);
@@ -109,9 +106,8 @@ public sealed class ConverterRegistrationTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-004 Conversion failure")]
     public void Parse_ReportsRegisteredFailuresSafelyWithStableCoordinates()
     {
         const string secret = "sentinel-secret-value";
@@ -149,8 +145,7 @@ public sealed class ConverterRegistrationTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
     public void Create_RejectsMismatchedConvertersAndChildRegistrations()
     {
         Assert.ThrowsExactly<ArgumentException>(() => CommandModel.Create(new CommandBuilder("tool")
@@ -165,9 +160,8 @@ public sealed class ConverterRegistrationTests
 
 #if NET11_0_OR_GREATER
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-004 Conversion failure")]
     public void Parse_UnionCasesUseFirstSuccessAndSupportNestedNullableCollections()
     {
         ConverterRegistry converters = new ConverterRegistryBuilder()
@@ -198,8 +192,7 @@ public sealed class ConverterRegistrationTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
     public void Parse_UnionFaultsPropagateAndInvalidDependenciesAreRejected()
     {
         int nextCaseCalls = 0;
@@ -224,8 +217,7 @@ public sealed class ConverterRegistrationTests
 #endif
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-004 Declarative directive binding")]
     public async Task Invoke_UsesDefinitionConvertersForDirectiveValues()
     {
         DirectiveValueDefinition value = new("code", typeof(Code), converter: ValueConverterRegistration.Create<Code, CodeConverter>());
@@ -240,8 +232,7 @@ public sealed class ConverterRegistrationTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-003 Failures and bounds")]
     public async Task Complete_UsesOnlyApprovedDefinitionConverters()
     {
         int calls = 0;
@@ -280,8 +271,7 @@ public sealed class ConverterRegistrationTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task Complete_DoesNotUseEnumNamesFromAnOverriddenConverter()
     {
         OptionDefinition local = new("--local", typeof(Mode), OptionArity.RequiredScalar,

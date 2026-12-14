@@ -19,8 +19,7 @@ public sealed class HelpDocumentTests
     public TestContext TestContext { get; set; } = null!;
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-002 Visibility and defaults")]
     public void Create_SanitizesStructuredDocumentationAndSuppressesSensitiveEntries()
     {
         List<DocumentationNode> nodes =
@@ -51,8 +50,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-002 Visibility and defaults")]
     public void Create_RetainsOnlySafeStructuredLinkTargets()
     {
         string[] links =
@@ -75,8 +73,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-003 Grouping and customization")]
     public void Render_SeparatesAndIndentsOptionsAndPlacesDirectivesLast()
     {
         OptionDefinition tag = new("tag", typeof(IReadOnlyList<string>),
@@ -111,8 +108,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-005 Command invocation examples")]
     public void Create_AbbreviatesLongExecutableOnlyInExampleSubstitutions()
     {
         CommandBuilder child = new CommandBuilder("show").AddExample("$0 show --help");
@@ -132,8 +128,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-001 Usage metadata")]
     public void Create_DisplaysSanitizedAllowedValuesExceptForSensitiveOptions()
     {
         OptionDefinition mode = new("mode", typeof(string), OptionArity.RequiredScalar,
@@ -149,8 +144,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-005 Command invocation examples")]
     public void Create_ExpandsCanonicalExamplesWithoutReplacingDeclaredCommandNames()
     {
         CommandBuilder add = new CommandBuilder("add")
@@ -190,8 +184,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-005 Command invocation examples")]
     public void Create_SnapshotsExamplesAndRejectsInvalidExampleInputs()
     {
         CommandBuilder builder = new CommandBuilder("tool").AddExample("  $0 --help  ");
@@ -207,8 +200,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-001 Usage metadata")]
     public void Create_ProjectsVisibleCommandsPositionalsAndOptionAliases()
     {
         CommandBuilder copy = new("copy")
@@ -270,8 +262,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-001 Usage metadata")]
     public void Create_FormatsOptionSpellingsWithConfiguredPrefixes()
     {
         OptionDefinition output = new(
@@ -289,8 +280,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task Run_HelpPrintsEnvironmentNamesInlineOnlyWhenEnabled()
     {
         OptionDefinition logLevel = new("--log-level", typeof(string), OptionArity.RequiredScalar);
@@ -338,8 +328,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-12")]
-    [TestProperty(Metadata.Requirement, "FEAT-12-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-12/FEAT-12-004 Descendant consistency")]
     public void Create_ProjectsInheritedOptionsWithTheirDeclaringOwner()
     {
         OptionDefinition inherited = new(
@@ -371,8 +360,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-002 Visibility and defaults")]
     public void Create_SanitizesMetadataAndSuppressesHiddenOrSensitiveDefaults()
     {
         int factoryCalls = 0;
@@ -451,8 +439,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-003 Grouping and customization")]
     public void Render_SeparatesTwoPackGroupsInDeclarationOrder()
     {
         CommandBuilder root = new CommandBuilder("tool")
@@ -471,8 +458,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-003 Grouping and customization")]
     public void Write_PreservesGroupOrderAndUsesCustomRendererAndSink()
     {
         CommandBuilder root = new CommandBuilder("tool")
@@ -526,8 +512,7 @@ public sealed class HelpDocumentTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-005 Directive projections and compatibility")]
     public void Create_ProjectsDirectivesBeforeTheFirstCommandWithoutSensitiveValueNames()
     {
         int handlerCalls = 0;

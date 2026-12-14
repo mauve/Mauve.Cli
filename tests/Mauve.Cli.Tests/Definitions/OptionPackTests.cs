@@ -17,8 +17,7 @@ public sealed class OptionPackTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-004 Help integration")]
     public async Task InvokeAsync_PreservesOmittedAndExplicitEmptyPackMetadata()
     {
         OptionPackBuilder omitted = new();
@@ -44,9 +43,8 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-001")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-001 Typed composition")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-004 Help integration")]
     public async Task InvokeAsync_BindsNestedPackValuesAndGroupsHelpByNearestTitle()
     {
         OptionDefinition endpoint = new("--endpoint", typeof(string), OptionArity.RequiredScalar, isRequired: true);
@@ -81,8 +79,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-001 Typed composition")]
     public async Task InvokeAsync_RejectsHandlesAndNestedKeysOutsidePackView()
     {
         OptionDefinition nestedValue = new("--nested", typeof(int), OptionArity.RequiredScalar);
@@ -112,8 +109,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-004 Help integration")]
     public void Create_InheritsNearestPackTitleAndSanitizesGroupMetadataWithoutMutatingOptions()
     {
         OptionDefinition nested = new("--nested", typeof(string), OptionArity.RequiredScalar, description: "Nested description");
@@ -148,8 +144,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
     public void Create_RejectsPackCyclesAndVisibleAliasCollisions()
     {
         OptionPackBuilder cycle = new();
@@ -171,8 +166,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
     public void Create_RejectsDuplicateSiblingPackKeysAtEachLevel()
     {
         CommandBuilder duplicateRoot = new CommandBuilder("tool")
@@ -193,8 +187,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
     public void Create_EnforcesPackDepthAndModelNodeBoundaries()
     {
         OptionPackBuilder nested = new OptionPackBuilder()
@@ -211,8 +204,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-12")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-12-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-12/FEAT-12-001 Explicit scope")]
     public void Parse_PackOptionsRequireExplicitInheritedScopeOnDescendants()
     {
         OptionDefinition local = new("--local", typeof(string), OptionArity.RequiredScalar);
@@ -239,8 +231,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-12")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-12-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-12/FEAT-12-004 Descendant consistency")]
     public void Create_ExcludesHiddenInheritedPackOptionsFromDescendantHelp()
     {
         OptionDefinition visible = new("--visible", typeof(bool), OptionArity.BooleanFlag, scope: OptionScope.Inherited);
@@ -266,9 +257,8 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-005")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-005 Per-invocation isolation")]
     public void Parse_AllowsPackReuseOnDisjointCommandsWithoutSharingValues()
     {
         OptionDefinition value = new("--value", typeof(string), OptionArity.RequiredScalar, isRequired: true);
@@ -289,8 +279,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-005")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-005 Per-invocation isolation")]
     public void Parse_CreatesIndependentCollectionValuesForEachPackParse()
     {
         OptionDefinition items = new(
@@ -313,8 +302,7 @@ public sealed class OptionPackTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-005")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-005 Per-invocation isolation")]
     public async Task InvokeAsync_KeepsPackValuesIsolatedAcrossConcurrentInvocations()
     {
         OptionDefinition value = new("--value", typeof(int), OptionArity.RequiredScalar, isRequired: true);

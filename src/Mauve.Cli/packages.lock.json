@@ -4,15 +4,15 @@
     "net10.0": {
       "Mauve.Governance.Build": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "RA99WUU/ugExoBTsL8op6zmQbfi+zyqhocOBP6hn1Wf4AzvBDmuVkCWI9M0Qf8+nqnBWVSeXDXDgztryYmmDoA=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "2AVzzswGNtXHkr6kRJ21PsH1anN/6UH/deJTN8Gk435JMr5d4GPttDgaFEPg27iyTQVOe4FgXUxsO6IoIUKJsA=="
       },
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "E7tq8Jhm6BSfjIgn6tORrGDBVs+03wCTEkRVfowyqFWdji7+8aZ+8vN7bbzU08SHg5vOrmv57Mhv1NEgAAGXpg=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "8yx1+HJW471nWAWqyEWix9c+onZ7ae9j8GIwg6fd+yLMEGYncPEWN5YyOCmuYMfkEnCr9A5U8KgGpcpQYSXsDw=="
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
         "type": "Direct",
@@ -30,15 +30,15 @@
     "net11.0": {
       "Mauve.Governance.Build": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "RA99WUU/ugExoBTsL8op6zmQbfi+zyqhocOBP6hn1Wf4AzvBDmuVkCWI9M0Qf8+nqnBWVSeXDXDgztryYmmDoA=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "2AVzzswGNtXHkr6kRJ21PsH1anN/6UH/deJTN8Gk435JMr5d4GPttDgaFEPg27iyTQVOe4FgXUxsO6IoIUKJsA=="
       },
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "E7tq8Jhm6BSfjIgn6tORrGDBVs+03wCTEkRVfowyqFWdji7+8aZ+8vN7bbzU08SHg5vOrmv57Mhv1NEgAAGXpg=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "8yx1+HJW471nWAWqyEWix9c+onZ7ae9j8GIwg6fd+yLMEGYncPEWN5YyOCmuYMfkEnCr9A5U8KgGpcpQYSXsDw=="
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
