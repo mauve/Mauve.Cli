@@ -12,20 +12,26 @@
     <RepositoryType>git</RepositoryType>
     <PackageTags>cli;command-line;parser;aot</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>https://github.com/mauve/Mauve.Cli/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <MauveGovernanceChangelogPath>$(MSBuildThisFileDirectory)../../CHANGELOG.md</MauveGovernanceChangelogPath>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Mauve.Governance.Build" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Condition="'$(TargetFramework)' == 'net10.0'" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <None Include="../../LICENSE" Pack="true" PackagePath="/" />
   </ItemGroup>
+  <Import Project="$(NuGetPackageRoot)/mauve.governance.build/$(MauveGovernanceBuildVersion)/build/Mauve.Governance.Build.props" Condition="'$(TargetFramework)' == '' and Exists('$(NuGetPackageRoot)/mauve.governance.build/$(MauveGovernanceBuildVersion)/build/Mauve.Governance.Build.props')" />
+  <Import Project="$(NuGetPackageRoot)/mauve.governance.build/$(MauveGovernanceBuildVersion)/build/Mauve.Governance.Build.targets" Condition="'$(TargetFramework)' == '' and Exists('$(NuGetPackageRoot)/mauve.governance.build/$(MauveGovernanceBuildVersion)/build/Mauve.Governance.Build.targets')" />
   <Import Project="../../eng/docs/Llms.targets" />
+  <Target Name="RequireGovernanceReleaseNotesBuildAsset" BeforeTargets="GenerateNuspec" Condition="!Exists('$(NuGetPackageRoot)/mauve.governance.build/$(MauveGovernanceBuildVersion)/build/Mauve.Governance.Build.targets')">
+    <Error Text="Restore Mauve.Governance.Build before packaging." />
+  </Target>
   <Target Name="AddMauveCliLlmsTxtToPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="GenerateMauveCliLlmsTxt">
     <ItemGroup>
       <None Include="$(MauveCliLlmsTxtPath)" Pack="true" PackagePath="/" />

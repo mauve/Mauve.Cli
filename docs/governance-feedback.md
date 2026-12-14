@@ -1,5 +1,24 @@
 # Mauve.Governance consumer feedback
 
+## GF-007: 0.21.0 release notes and MTP evidence integration
+
+**State:** observed locally with Governance 0.21.0. Owner/proposal:
+Governance build and evidence integration.
+
+The Build package supplies `build/` assets, but a multi-targeted project's
+outer pack build does not import them. Mauve.Cli explicitly imports those
+assets for the outer build and checks that they exist. A custom nuspec also
+needs XML-escaped, MSBuild-escaped release notes passed through its own
+substitution property. A `buildCrossTargeting` asset and custom-nuspec
+guidance would avoid consumer-specific wiring.
+
+The 0.21.0 evidence importer rejected this repository's MTP `--report-trx`
+output with `Identified evidence requires a governance-logger TRX`. Its VSTest
+logger is not a NativeAOT MTP logger. The repository retains the pinned 0.15.0
+importer for these reports; it does not claim schema-3 identity or
+target-scoped evidence for them. An identity-bearing MTP logger would allow
+that compatibility dependency to be retired.
+
 ## Context and evidence boundaries
 
 Consumer: Mauve.Cli bootstrap, Linux ARM64, SDK 11.0.100/C# 15, with SDK

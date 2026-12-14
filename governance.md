@@ -2,7 +2,7 @@
 
 > **Managed file: do not edit directly.** Mauve.Governance replaces this
 > document on a bundle update. Propose framework-wide changes to the
-> [canonical Mauve.Governance Policy](https://github.com/mauve/Mauve.Governance/blob/main/src/templates/docs/governance.md).
+> [canonical Mauve.Governance Policy](https://github.com/mauve/Mauve.Governance/blob/main/src/Mauve.Governance.Templates/templates/docs/governance.md).
 > Put repository-specific additions in documents outside
 > `.mauve-governance/manifest.json`.
 
@@ -12,10 +12,20 @@ This repository is enrolled in the Mauve.Governance profile recorded by
 `.mauve-governance/manifest.json`. That manifest specifies the selected profile
 (`core` or `core-requirements`), bundle version, managed paths and
 content hashes; it does not make this copy the original policy. The
-[canonical policy](https://github.com/mauve/Mauve.Governance/blob/main/src/templates/docs/governance.md)
+[canonical policy](https://github.com/mauve/Mauve.Governance/blob/main/src/Mauve.Governance.Templates/templates/docs/governance.md)
 owns framework-wide rules, while this document describes how a consumer
-applies them. Review proposed managed-file updates rather than editing
-their installed copies.
+applies them. Review proposed managed-file updates.
+The create-once `docs/AGENT_INSTRUCTIONS.md` scaffold is not rewritten by
+updates; existing repositories must manually change its policy link to
+`../governance.md`.
+Only entries with a catalog-authorized `BasePath` permit inline edits:
+`style-guide.md`. Updates merge these edits with new upstream text. The
+`.editorconfig` is a consumer-owned scaffold, created when missing and
+preserved by updates; edit it directly for formatting and IDE quick-fixes.
+`.globalconfig` is an exact-managed Governance analyzer baseline and must not
+be edited. Matching `.editorconfig` settings take precedence, but required
+Governance diagnostic severities must not be lowered. Never edit snapshots or
+manifest hashes; other managed files remain exact copies.
 
 The installed `core` gate checks managed-file integrity and the structure
 of feature documents *when present*. `core-requirements` additionally
@@ -25,7 +35,7 @@ is not a passing CI check unless its validator and required gate exist.
 
 ### Testability and agent instruction
 
-**Automatically testable:** `governance validate --root .` checks the selected
+**Automatically testable:** `governance repo validate .` checks the selected
 profile, manifest and managed-file hashes. `init` and `update` reject
 unmanaged path collisions; the installed read-only workflow runs `validate`
 when its pinned Tool is available. These checks do not prove that every
@@ -33,7 +43,7 @@ policy rule has a required gate.
 
 **Agent instruction:** Inspect the manifest and CI configuration before
 describing a rule as enforced; propose changes to managed files through a
-reviewable update, not by editing an installed copy.
+reviewable update. Direct edits are allowed only for catalog-customizable targets.
 
 ## MGOV-POL-002 - Features, planned work and architecture decisions
 
@@ -51,6 +61,11 @@ diagrams in active feature documents. A partial feature retains its
 remaining drafts in
 `Planned/`.
 
+Write feature documents in simple, precise English and use the BCP 14 key
+words as defined in the canonical policy's
+[requirement language](https://github.com/mauve/Mauve.Governance/blob/main/src/Mauve.Governance.Templates/templates/docs/governance.md#requirement-language).
+Review prose by hand; structural validation does not check language quality.
+
 Record material architecture choices and tradeoffs in
 `docs/Architecture/ADR-ZZZ-*.md`, where `ZZZ` is a numeric decision ID.
 Link an ADR from the owning feature and link affected requirements from
@@ -63,7 +78,7 @@ Governance does not overwrite features, decisions or that README.
 
 ### Testability and agent instruction
 
-**Automatically testable:** `governance validate --root .` checks the
+**Automatically testable:** `governance repo validate .` checks the
 structure, feature IDs, requirement IDs and required Security/Acceptance
 lines of present active and planned feature documents. With
 `core-requirements`, it also requires both lifecycle READMEs. It does
@@ -87,6 +102,13 @@ mean it ran. A missing test is an explicit testing gap, not a skipped
 test. A waiver requires a recorded approver, owner, reason and expiry,
 and never counts as a passing test.
 
+Maintain `docs/validation-targets.md` as the editable catalog of required
+targets, including `portable`. A feature's optional `**Validation targets:**`
+Status line names a subset; omission means every configured target.
+Repeatable test `ValidationTarget` metadata restricts the targets where a
+test applies; omission means all targets applicable to the feature.
+Ledger rows identify applicable targets separately from prerequisites.
+
 For example, a ledger can link `FEAT-Checkout-001` to a portable unit
 test and a separate gated integration test, and identify
 `FEAT-Checkout-002` as missing with an owner and next action. Aim for
@@ -98,28 +120,28 @@ metadata-bearing automated run reports describe actual outcomes.
 Stock TRX loggers may omit feature and requirement metadata; missing
 metadata is an error, not evidence of a successful run.
 
-At release time, the **planned** validation-gap report merges the
+At release time, the validation-gap report merges the
 checked-in ledger, manual-run reports and automated-run reports by
 requirement. A manual report must identify the requirement,
-procedure/version, operator, time, environment, artifact identity and
+procedure/version, operator, time, validation target, artifact identity and
 actual outcome. Retain provenance and distinguish Passed, Failed,
 Skipped, NotExecuted, unavailable, and missing or unobserved evidence;
 one result must not erase a conflicting failure. An unavailable gated
 environment or missing manual report must not appear as a pass. This
-merged report is **not implemented** by the current Tool or profiles;
-it is report-only, not a release-blocking gap gate. Today
-`governance test-results` imports metadata-bearing TRX only and cannot
+merged report is report-only, not a release-blocking gap gate.
+`governance evidence test import` imports metadata-bearing TRX only and cannot
 invent a missing test or ingest a manual run.
 
 ### Testability and agent instruction
 
-**Automatically testable:** `governance validate --root .` checks active
+**Automatically testable:** `governance repo validate .` checks active
 requirement method declarations against source links and the editable
 ledger. Both profiles run this check and generate a fresh source-only
-index in required CI without committing it. `governance test-results
---trx <run.trx> --output <report.json>` separately validates
-metadata-bearing TRX and reports observed outcomes; manual reports
-and the merged release-gap report are not implemented.
+index in required CI without committing it. `governance evidence test import
+<run.trx> --validation-target <target> --output <report.json>` separately
+validates metadata-bearing TRX and reports observed outcomes by target.
+`governance evidence matrix` merges the ledger with automated and manual
+reports; it is not a release gate.
 See the [source-only traceability guide](https://github.com/mauve/Mauve.Governance/blob/main/docs/traceability.md)
 for generation and CI examples; the index ignores source line shifts and
 comment-only edits.
@@ -141,6 +163,11 @@ whether each local rule has a required gate or is not yet enforced.
 Annotations add context; they do not weaken mandatory framework rules
 or change the managed copy. When no extension documents exist, do not
 imply that repository-specific values have been configured.
+
+Apply the canonical policy's
+[requirement language](https://github.com/mauve/Mauve.Governance/blob/main/src/Mauve.Governance.Templates/templates/docs/governance.md#requirement-language)
+to extension policies as well as feature documents. Review their language and
+keyword strength by hand; the Tool does not enforce those rules.
 
 ### Testability and agent instruction
 
@@ -171,7 +198,7 @@ that the installed profile currently checks every failure path.
 
 ### Testability and agent instruction
 
-**Automatically testable:** Partly. `governance validate` fails on invalid
+**Automatically testable:** Partly. `governance repo validate` fails on invalid
 managed assets and feature-document inputs within its scope. The Tool
 cannot establish that application authorization, dependencies, builds
 or release paths all fail closed.
@@ -219,7 +246,7 @@ enforce dependency inventory, SBOM, license review or attestations.**
 ### Testability and agent instruction
 
 **Automatically testable:** Partly. The Tool checks its pinned local
-manifest and `update-release` verifies Governance release package digests
+manifest and `repo upgrade` verifies Governance release package digests
 before installation. It does not check a consumer's MSBuild settings,
 package locks, dependency inventory, SBOM, licenses or attestations.
 
@@ -261,9 +288,10 @@ build is actually a required gate before claiming logging compliance.
 
 The read-only `.github/workflows/governance-policy.yml` validates managed
 assets and present feature documents. The framework repository builds
-its Tool from source. Consumer hosted validation is disabled by default
+its Tool from source and does not pin a packaged local Tool. Consumer hosted
+validation is disabled by default
 for local-only adoption; consumers MUST run the version-pinned Tool from
-a local package feed and execute `governance validate` before accepting
+a local package feed and execute `governance repo validate` before accepting
 changes. A disabled hosted job is not passing execution evidence.
 Set `GOVERNANCE_HOSTED_ENABLED` to `true` only after the pinned Tool is
 available from an approved feed and require the corresponding branch
@@ -273,7 +301,7 @@ After enrollment, the scheduled update workflow checks the trusted
 Mauve.Governance release, verifies package digests, reconciles owned
 assets and proposes a reviewable PR. This workflow is disabled until
 `GOVERNANCE_RELEASE_UPDATES_ENABLED` is set to `true`; keep it disabled
-in local-only mode and review `governance update --check` and `--apply`
+in local-only mode and review `governance repo update <repository> --check` and `--apply`
 changes locally instead. Before enabling it, provision a repository-installed
 GitHub App with Contents and Pull requests write permissions, its ID
 as Actions variable `GOVERNANCE_APP_ID` and its private key as Actions
@@ -284,8 +312,8 @@ release cannot trigger an update.
 
 ### Testability and agent instruction
 
-**Automatically testable:** Partly. `governance validate` checks the
-managed workflow files against the bundle; `update-release` verifies
+**Automatically testable:** Partly. `governance repo validate` checks the
+managed workflow files against the bundle; `repo upgrade` verifies
 release digests, reconciles owned paths and stages changes. Neither
 command proves that hosted checks are required, App credentials work
 or update PRs have actually run.

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-version="${1:-1.0.0-local.1}"
+version="${1:-1.1.0}"
 if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$ ]]; then
     echo "Expected a package version such as 1.0.0 or 1.0.0-preview.1." >&2
     exit 1
@@ -26,11 +26,80 @@ for project in Mauve.Cli Mauve.Cli.Generators; do
         -p:ContinuousIntegrationBuild=true
 done
 
+python3 - "$output" "$version" "$root/CHANGELOG.md" <<'PY'
+import pathlib
+import re
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+
+output, version, changelog = sys.argv[1:]
+text = pathlib.Path(changelog).read_text(encoding="utf-8")
+heading = re.search(r"(?m)^## \[" + re.escape(version) + r"\] - \d{4}-\d{2}-\d{2}\s*$", text)
+if heading is None:
+    raise SystemExit(f"Changelog section missing for {version}")
+end = re.search(r"(?m)^## ", text[heading.end():])
+body = text[heading.end():heading.end() + end.start() if end else None].strip()
+notes = []
+for package in ("Mauve.Cli", "Mauve.Cli.Generators"):
+    with zipfile.ZipFile(pathlib.Path(output) / f"{package}.{version}.nupkg") as archive:
+        nuspec = next(name for name in archive.namelist() if name.endswith(".nuspec"))
+        metadata = ET.fromstring(archive.read(nuspec))
+        value = next((element.text for element in metadata.iter() if element.tag.endswith("}releaseNotes")), None)
+    if not body or not value or body not in value:
+        raise SystemExit(f"{package} is missing the current changelog section")
+    notes.append(value)
+if notes[0] != notes[1]:
+    raise SystemExit("Package release notes differ")
+PY
+
+cat >"$work/changelog.md" <<'EOF'
+## [1.1.0] - 2026-12-05
+
+### Fixed
+
+- Quotes "x" and 'y', ampersands &, XML <tag>, percent %, equals = and semicolon ; are preserved.
+EOF
+printf '## [1.1.0] - 2026-12-05\n' >"$work/changelog-empty.md"
+for project in Mauve.Cli Mauve.Cli.Generators; do
+    dotnet pack "src/$project/$project.csproj" -c Release --no-build --no-restore -o "$work/special" \
+        -p:PackageVersion=1.1.0 "-p:MauveGovernanceChangelogPath=$work/changelog.md" --verbosity quiet
+    if dotnet pack "src/$project/$project.csproj" -c Release --no-build --no-restore -o "$work/missing" \
+        -p:PackageVersion=9.9.9 "-p:MauveGovernanceChangelogPath=$work/changelog.md" --verbosity quiet >"$work/missing.log" 2>&1; then
+        echo "$project unexpectedly accepted a missing changelog version." >&2
+        exit 1
+    fi
+    grep -q "does not match a changelog heading" "$work/missing.log"
+    if dotnet pack "src/$project/$project.csproj" -c Release --no-build --no-restore -o "$work/empty" \
+        -p:PackageVersion=1.1.0 "-p:MauveGovernanceChangelogPath=$work/changelog-empty.md" --verbosity quiet >"$work/empty.log" 2>&1; then
+        echo "$project unexpectedly accepted an empty changelog section." >&2
+        exit 1
+    fi
+    grep -q "is empty" "$work/empty.log"
+done
+python3 - "$work/special" <<'PY'
+import pathlib
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+
+expected = """### Fixed
+
+- Quotes "x" and 'y', ampersands &, XML <tag>, percent %, equals = and semicolon ; are preserved."""
+for package in ("Mauve.Cli", "Mauve.Cli.Generators"):
+    with zipfile.ZipFile(pathlib.Path(sys.argv[1]) / f"{package}.1.1.0.nupkg") as archive:
+        nuspec = next(name for name in archive.namelist() if name.endswith(".nuspec"))
+        metadata = ET.fromstring(archive.read(nuspec))
+        value = next((element.text for element in metadata.iter() if element.tag.endswith("}releaseNotes")), None)
+    if value != expected:
+        raise SystemExit(f"{package} did not preserve release notes punctuation")
+PY
+
 jq --arg version "$version" \
     '(.packages[].dependencies[]? | select(.version == "[$VERSION]") | .version) = ("[" + $version + "]")' \
     eng/package-manifest.json > "$work/package-manifest.json"
-dotnet tool run governance -- verify-packages --directory "$output" \
-    --version "$version" --manifest "$work/package-manifest.json"
+dotnet tool run governance -- maintainer packages verify "$output" \
+    "$version" "$work/package-manifest.json"
 
 cat >"$work/NuGet.Config" <<EOF
 <?xml version="1.0" encoding="utf-8"?>

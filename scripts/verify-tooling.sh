@@ -26,7 +26,7 @@ if (( ${#reports[@]} != 1 )); then
     exit 1
 fi
 report="${reports[0]}"
-dotnet tool run governance -- test-results --trx "$report" \
+bash scripts/import-mtp-evidence.sh --trx "$report" \
     --output "$probe/test-evidence.json"
 jq -e '
     (.Runs | length == 1)

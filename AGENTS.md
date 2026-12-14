@@ -2,7 +2,7 @@
 
 > **Managed file: do not edit directly.** Governance updates replace this
 > document. Propose framework-wide changes to the
-> [original Mauve.Governance Policy](https://github.com/mauve/Mauve.Governance/blob/main/src/templates/docs/governance.md);
+> [original Mauve.Governance Policy](https://github.com/mauve/Mauve.Governance/blob/main/src/Mauve.Governance.Templates/templates/docs/governance.md);
 > keep repository-specific guidance outside managed paths.
 
 Follow the installed [Mauve.Governance Policy](governance.md)
@@ -13,8 +13,14 @@ follow the lifecycle under `docs/Requirements/`; the `core` profile does not
 require that directory to exist.
 
 Files listed in `.mauve-governance/manifest.json` are managed. Review
-Governance update proposals rather than editing installed copies; keep
-repository-specific guidance outside managed paths. Do not treat planned
+Governance update proposals. Entries with `BasePath` are customizable:
+edit `style-guide.md` inline; updates merge local and upstream changes.
+`.editorconfig` is a consumer-owned scaffold and can be edited directly.
+`.globalconfig` is an exact-managed Governance analyzer baseline. Never edit
+base snapshots or manifest hashes; keep local additions outside managed paths.
+Required Governance diagnostic severities must not be lowered in
+`.editorconfig` or nested configuration files.
+Do not treat planned
 requirements, skipped tests, or source-only traceability as passing test-run
 evidence. A documented rule is not an enforced check until its validator
 and required gate exist.

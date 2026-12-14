@@ -40,6 +40,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Upgrade Mauve.Governance and derive NuGet package release notes from the
+  versioned changelog.
 - Render structured summaries and remarks with nested list and code layout;
   preserve existing description APIs and explicit metadata overrides.
 - The package project URL now points to the documentation site.

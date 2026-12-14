@@ -42,8 +42,8 @@ intentionally. No global tool installation,
 blanket analyzer suppressions or managed-file edits.
 
 Paths in `.mauve-governance/manifest.json` belong to Governance. Put local
-rules in unmanaged documents and nested configs, never the managed root
-`.editorconfig`. Record usage findings in [governance-feedback.md](governance-feedback.md),
+rules in unmanaged documents and configs, never the managed `.globalconfig`.
+Record usage findings in [governance-feedback.md](governance-feedback.md),
 including reproductions and verification limits. Do not modify the sibling
 Governance checkout as part of parser work.
 
