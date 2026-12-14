@@ -1,6 +1,6 @@
 # 09 - Completion
 
-> Source code: [examples/09-Completion](https://github.com/mauve/Mauve.Cli/tree/7694ba0315bcc5ca9f1983fa17a709f51040e249/examples/09-Completion)
+> Source code: [examples/09-Completion](https://github.com/mauve/Mauve.Cli/tree/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/examples/09-Completion)
 
 Both projects demonstrate command, option and async value completion with
 logical-token requests. The ordinary command only prints a search action.

@@ -1,6 +1,6 @@
 # 00 - File utilities
 
-> Source code: [examples/00-FileUtilities](https://github.com/mauve/Mauve.Cli/tree/7694ba0315bcc5ca9f1983fa17a709f51040e249/examples/00-FileUtilities)
+> Source code: [examples/00-FileUtilities](https://github.com/mauve/Mauve.Cli/tree/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/examples/00-FileUtilities)
 
 This comprehensive application brings together the CLI features that fit a
 small file utility. It is implemented twice: `Declarative` uses generated

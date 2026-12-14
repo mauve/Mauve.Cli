@@ -1,6 +1,6 @@
 # 11 - XML documentation and help examples
 
-> Source code: [examples/11-XmlDocumentation](https://github.com/mauve/Mauve.Cli/tree/7694ba0315bcc5ca9f1983fa17a709f51040e249/examples/11-XmlDocumentation)
+> Source code: [examples/11-XmlDocumentation](https://github.com/mauve/Mauve.Cli/tree/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/examples/11-XmlDocumentation)
 
 The declarative application derives help metadata from XML comments. The manual
 application builds equivalent descriptions, structured nodes, handler metadata,

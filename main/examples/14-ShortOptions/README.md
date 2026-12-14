@@ -1,6 +1,6 @@
 # 14 - Short options
 
-> Source code: [examples/14-ShortOptions](https://github.com/mauve/Mauve.Cli/tree/7694ba0315bcc5ca9f1983fa17a709f51040e249/examples/14-ShortOptions)
+> Source code: [examples/14-ShortOptions](https://github.com/mauve/Mauve.Cli/tree/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/examples/14-ShortOptions)
 
 Both applications define a counting `--verbose`/`-v` option and two boolean
 flags, `--all`/`-a` and `--force`/`-f`. Zero-value short options can be
