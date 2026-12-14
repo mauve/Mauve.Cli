@@ -160,7 +160,7 @@ if (result.Outcome == ParseOutcome.Validated
   Declarative and Manual versions.
 - [XML documentation](https://mauve.github.io/Mauve.Cli/main/docs/xml-documentation.md) — using XML comments for
   generated help.
-- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/CONTRIBUTING.md) — repository setup and development
+- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/7694ba0315bcc5ca9f1983fa17a709f51040e249/CONTRIBUTING.md) — repository setup and development
   workflow.
 
 ## Install
@@ -725,7 +725,7 @@ bash scripts/verify-aot.sh
 ```
 
 See the [Commands example](https://mauve.github.io/Mauve.Cli/main/examples/02-Commands/README.md) and [AOT feature
-specification](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
+specification](https://github.com/mauve/Mauve.Cli/blob/7694ba0315bcc5ca9f1983fa17a709f51040e249/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
 support check.
 
 ## Try a complete sample application
@@ -1004,7 +1004,7 @@ rebuilds. The build host, project and intermediate directory must be trusted
 and protected against untrusted writers; hash checks do not make a hostile
 build directory a sandbox. Project references to the generator instead of the package must
 explicitly import its `.props` and `.targets`, as the
-[example project](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
+[example project](https://github.com/mauve/Mauve.Cli/blob/7694ba0315bcc5ca9f1983fa17a709f51040e249/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
 does. Snapshots on Unix are owner-only; on Windows they inherit the
 intermediate directory's ACL. Ensure that directory is appropriately protected.
 Linux is tested; Windows and macOS include handling is not yet verified.
@@ -1070,6 +1070,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Upgrade Mauve.Governance and derive NuGet package release notes from the
+  versioned changelog.
 - Render structured summaries and remarks with nested list and code layout;
   preserve existing description APIs and explicit metadata overrides.
 - The package project URL now points to the documentation site.
@@ -2081,7 +2083,7 @@ Invalid paths, duplicate normalized executable names, and unmatched invocation
 names throw before any directive or handler runs. There is no fallback root.
 
 The repository gate runs this pair through actual symlinks after trimmed and
-NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
+NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/7694ba0315bcc5ca9f1983fa17a709f51040e249/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
 
 ---
 

@@ -529,7 +529,7 @@ bash scripts/verify-aot.sh
 ```
 
 See the [Commands example](examples/02-Commands/README.md) and [AOT feature
-specification](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
+specification](https://github.com/mauve/Mauve.Cli/blob/7694ba0315bcc5ca9f1983fa17a709f51040e249/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
 support check.
 
 ## Try a complete sample application

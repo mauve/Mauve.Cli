@@ -1,6 +1,6 @@
 # 04 - Value shapes
 
-> Source code: [examples/04-ValueShapes](https://github.com/mauve/Mauve.Cli/tree/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/examples/04-ValueShapes)
+> Source code: [examples/04-ValueShapes](https://github.com/mauve/Mauve.Cli/tree/7694ba0315bcc5ca9f1983fa17a709f51040e249/examples/04-ValueShapes)
 
 Both projects show a boolean flag, an optional nullable scalar, a collection
 built from repeated `--tag` occurrences, and a final rest positional. Bare

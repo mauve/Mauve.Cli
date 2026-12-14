@@ -259,7 +259,7 @@ rebuilds. The build host, project and intermediate directory must be trusted
 and protected against untrusted writers; hash checks do not make a hostile
 build directory a sandbox. Project references to the generator instead of the package must
 explicitly import its `.props` and `.targets`, as the
-[example project](https://github.com/mauve/Mauve.Cli/blob/8a40b1ff779d71efe91af6a9f03d61e6ad0a6744/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
+[example project](https://github.com/mauve/Mauve.Cli/blob/7694ba0315bcc5ca9f1983fa17a709f51040e249/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
 does. Snapshots on Unix are owner-only; on Windows they inherit the
 intermediate directory's ACL. Ensure that directory is appropriately protected.
 Linux is tested; Windows and macOS include handling is not yet verified.
