@@ -20,8 +20,7 @@ public sealed class CompletionServiceTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_UsesAllowedValuesButSuppressesSensitiveDefinitions()
     {
         OptionDefinition mode = new("mode", typeof(string), OptionArity.RequiredScalar,
@@ -41,8 +40,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_SuggestsVisibleCommandsAndOptionsWithCursorRanges()
     {
         OptionDefinition mode = new("--mode", typeof(string), OptionArity.RequiredScalar);
@@ -70,8 +68,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_UsesConfiguredPrefixesAndShortNames()
     {
         OptionDefinition output = new("output", typeof(string), OptionArity.RequiredScalar, shortName: 'o');
@@ -88,8 +85,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_PreservesOmittedAndExplicitEmptyDescriptions()
     {
         CommandModel model = CommandModel.Create(
@@ -115,8 +111,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-002 Asynchronous providers")]
     public async Task CompleteAsync_ProvidesBoundedValuesFromDeclaredDependencies()
     {
         OptionDefinition tenant = new("--tenant", typeof(string), OptionArity.RequiredScalar);
@@ -150,8 +145,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_UsesNegativeNumericPrefixesAndNegatingAliasesAsValues()
     {
         OptionDefinition count = new("--count", typeof(int), OptionArity.RequiredScalar);
@@ -186,8 +180,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_UsesExplicitEnumMapsWithoutReflection()
     {
         OptionDefinition mode = new("--mode", typeof(Format), OptionArity.RequiredScalar);
@@ -211,8 +204,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_RespectsPendingOptionalBooleanAndEndMarkerStates()
     {
         int optionalCalls = 0;
@@ -262,8 +254,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-001 Contextual candidates")]
     public async Task CompleteAsync_ConvertsCompletedPositionalValuesBeforeCompletingTheActiveToken()
     {
         PositionalDefinition count = new("count", typeof(int), minimumValues: 1, maximumValues: 1);
@@ -289,8 +280,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-003 Failures and bounds")]
     public async Task CompleteAsync_ReportsProviderFaultsAndBoundsCandidateWork()
     {
         OptionDefinition target = new("--target", typeof(string), OptionArity.RequiredScalar);
@@ -333,8 +323,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-003 Failures and bounds")]
     public async Task CompleteAsync_BoundsRawProviderValuesBeforeFilteringAndDeduplication()
     {
         OptionDefinition target = new("target", typeof(string), OptionArity.RequiredScalar);
@@ -363,8 +352,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-003 Failures and bounds")]
     public async Task CompleteAsync_RejectsOversizedProviderDisplayText()
     {
         OptionDefinition target = new("target", typeof(string), OptionArity.RequiredScalar);
@@ -384,10 +372,9 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-002")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-003")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-002 Asynchronous providers")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-003 Failures and bounds")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public async Task CompleteAsync_CancellationAndInvalidContextRemainExplicit()
     {
         OptionDefinition target = new("--target", typeof(string), OptionArity.RequiredScalar);
@@ -444,8 +431,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-005 Directive projections and compatibility")]
     public async Task CompleteAsync_SuggestsDirectivesBeforeTheFirstCommand()
     {
         int handlerCalls = 0;
@@ -516,8 +502,7 @@ public sealed class CompletionServiceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-005 Directive projections and compatibility")]
     public async Task CompleteAsync_HandlesCursorAtStartOfDirectiveToken()
     {
         DirectiveBuilder debug = new DirectiveBuilder("debug")

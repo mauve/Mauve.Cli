@@ -18,8 +18,7 @@ public sealed class CompletionEnvironmentAuditTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task CompletionRegistration_DoesNotReadEnvironmentForExplicitOrGeneratedRoots()
     {
         using StringWriter output = new();
@@ -57,8 +56,7 @@ public sealed class CompletionEnvironmentAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task CompletionQuery_DoesNotReadEnvironmentWhenPayloadIsStructurallyValid()
     {
         using StringWriter output = new();
@@ -90,8 +88,7 @@ public sealed class CompletionEnvironmentAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task CustomCompletionNamedDirective_PreservesEnvironmentBindingAndInvocation()
     {
         OptionDefinition value = new("--value", typeof(string), OptionArity.RequiredScalar);
@@ -129,8 +126,7 @@ public sealed class CompletionEnvironmentAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task Completion_PreservesDirectiveOrderingInvalidHelpAndCancellation()
     {
         using StringWriter output = new();
@@ -175,8 +171,7 @@ public sealed class CompletionEnvironmentAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task Completion_EarlierStoppingDirectiveSeesDefaultInsteadOfEnvironment()
     {
         using StringWriter output = new();

@@ -313,8 +313,8 @@ for mode in managed native; do
         exit 1
     fi
 
-    bash scripts/import-mtp-evidence.sh --trx "${reports[0]}" \
-        --output "$evidence/$test_name-$mode-evidence.json"
+    dotnet tool run governance -- evidence test import "${reports[0]}" \
+        --validation-target portable --output "$evidence/$test_name-$mode-evidence.json"
     jq -e '
         (.Tests | length == 7)
         and (.Tests | all(.Status == "Passed" and .Passed == 1))

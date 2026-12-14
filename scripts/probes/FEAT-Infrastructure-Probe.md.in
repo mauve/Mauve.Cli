@@ -1,0 +1,31 @@
+# FEAT-Infrastructure: Infrastructure Probe
+
+## Status
+**ACTIVE**
+
+## Capability
+Synthetic fixture inventory for the disposable runner probe. It is not a
+product feature and is never copied into `docs/Requirements/`.
+
+## Context
+Used only by `scripts/verify-tooling.sh` in a disposable enrolled directory.
+
+## Requirements
+### FEAT-Infrastructure-001 - Runner observation
+The probe MUST run under the real test runner and report its metadata in TRX.
+
+**Acceptance:** the imported TRX observes one passing probe test.
+
+**Security:** the probe reads no secrets and writes only disposable artifacts.
+
+## Design
+The probe links only to this fixture inventory.
+
+## Metrics Impact
+**Instruments:** none - the probe is build-time infrastructure.
+
+## Verification
+`scripts/verify-tooling.sh` imports the probe TRX against this inventory.
+
+## Diagrams
+None.

@@ -8,7 +8,18 @@ and the installed [policy](../governance.md).
 
 ## Current baseline
 
-The Governance 0.21.0 upgrade passed `bash scripts/verify.sh` locally on
+The Governance 0.22.0 upgrade passed `bash scripts/verify.sh` locally on
+Linux x64 with release-report collection. The pinned 0.22.0 Tool imported
+all six TRX reports (four managed MTP solution reports plus managed and
+NativeAOT acceptance reports) as one schema-3 report for the `portable`
+target: 571 test executions, including seven native AOT executions, with
+86 ledger requirements passed and `FEAT-13-004` `NotObserved`. The separate
+0.15.0 importer is no longer used. Package release-notes checks, including a
+CDATA terminator, passed. AOT logs are under
+`artifacts/aot-verification/linux-x64/20261214T112936Z/`; no hosted release
+run is claimed.
+
+The earlier Governance 0.21.0 upgrade passed `bash scripts/verify.sh` locally on
 Linux x64 with release-report collection: 557 solution test executions,
 seven managed and seven native AOT acceptance executions, and package
 release-notes and consumer checks. The six TRX files were imported with the
@@ -287,7 +298,9 @@ and `XmlDocumentation-environment.txt` in that directory.
 
 The standalone runner/analyzer/MTP TRX probe verifies only infrastructure.
 Its synthetic feature is intentionally outside this repository's product
-inventory and is excluded from source traceability. The focused FEAT-13 and FEAT-15 tests passed through managed MTP and as a
+inventory and is excluded from source traceability; the probe is analyzed
+and imported against a disposable enrolled fixture inventory under
+`artifacts/obj/governance-probe-inventory/`. The focused FEAT-13 and FEAT-15 tests passed through managed MTP and as a
 NativeAOT executable with exact test-count and metadata parity. Both actual
 previous Todo and FileTool consumers and the replacement Commands examples
 passed managed trimmed and NativeAOT publish/run checks on Linux x64; see

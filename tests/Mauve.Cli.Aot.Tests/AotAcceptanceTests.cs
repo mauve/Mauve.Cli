@@ -22,8 +22,7 @@ public sealed class AotAcceptanceTests
 
     /// <summary>Exercises generated metadata-bearing values after native publication.</summary>
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-11")]
-    [TestProperty(Metadata.Requirement, "FEAT-11-009")]
+    [TestProperty(Metadata.Requirement, "FEAT-11/FEAT-11-009 Declarative value provenance")]
     public async Task VerifyGeneratedValueProvenance()
     {
         InvocationResult result = await new CliInvoker().InvokeAsync(
@@ -33,8 +32,7 @@ public sealed class AotAcceptanceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-17")]
-    [TestProperty(Metadata.Requirement, "FEAT-17-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-17/FEAT-17-004 Model parity and published execution")]
     public async Task VerifyMulticallDispatch()
     {
         CommandModel generated = AotMulticallRootCommand.CreateModel(includeStandardHelp: true);
@@ -69,10 +67,9 @@ public sealed class AotAcceptanceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-007")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-007 Replaceable exception rendering")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-008 Fluent host configuration")]
     [System.Diagnostics.CodeAnalysis.SuppressMessage(
         "Usage", "CA1849:Call async methods when in an async method",
         Justification = "Exercises synchronous and asynchronous hosts after native publication.")]
@@ -99,8 +96,7 @@ public sealed class AotAcceptanceTests
 
     /// <summary>Exercises generated and explicit validation after native publication.</summary>
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-13")]
-    [TestProperty(Metadata.Requirement, "FEAT-13-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-13/FEAT-13-003 Native publication and execution")]
     public async Task VerifyGeneratedAndExplicitValidation()
     {
         CommandModel generated = AotValidationCommand.CreateModel();
@@ -129,10 +125,9 @@ public sealed class AotAcceptanceTests
 
     /// <summary>Runs identical parser acceptance scenarios against both model paths.</summary>
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-13")]
-    [TestProperty(Metadata.Requirement, "FEAT-13-001")]
-    [TestProperty(Metadata.Requirement, "FEAT-13-002")]
-    [TestProperty(Metadata.Requirement, "FEAT-13-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-13/FEAT-13-001 Runtime and generator boundary")]
+    [TestProperty(Metadata.Requirement, "FEAT-13/FEAT-13-002 Trimming contract")]
+    [TestProperty(Metadata.Requirement, "FEAT-13/FEAT-13-003 Native publication and execution")]
     public async Task VerifyGeneratedAndExplicitScenarios()
     {
         VerifyStructuredDocumentation();
@@ -188,10 +183,9 @@ public sealed class AotAcceptanceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-001")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-004")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-001 Root directive registration")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-004 Declarative directive binding")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-005 Directive projections and compatibility")]
     public async Task VerifyGeneratedAndExplicitDirectives()
     {
         await VerifyGeneratedDirectivesAsync().ConfigureAwait(false);
@@ -208,8 +202,7 @@ public sealed class AotAcceptanceTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-004 Model parity and AOT")]
     public async Task VerifyGeneratedAndExplicitEnvironmentBinding()
     {
         CliHostOptions options = new(

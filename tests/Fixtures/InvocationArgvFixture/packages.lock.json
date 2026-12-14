@@ -4,9 +4,9 @@
     "net10.0": {
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "E7tq8Jhm6BSfjIgn6tORrGDBVs+03wCTEkRVfowyqFWdji7+8aZ+8vN7bbzU08SHg5vOrmv57Mhv1NEgAAGXpg=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "8yx1+HJW471nWAWqyEWix9c+onZ7ae9j8GIwg6fd+yLMEGYncPEWN5YyOCmuYMfkEnCr9A5U8KgGpcpQYSXsDw=="
       },
       "mauve.cli": {
         "type": "Project",
@@ -24,9 +24,9 @@
     "net11.0": {
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "E7tq8Jhm6BSfjIgn6tORrGDBVs+03wCTEkRVfowyqFWdji7+8aZ+8vN7bbzU08SHg5vOrmv57Mhv1NEgAAGXpg=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "8yx1+HJW471nWAWqyEWix9c+onZ7ae9j8GIwg6fd+yLMEGYncPEWN5YyOCmuYMfkEnCr9A5U8KgGpcpQYSXsDw=="
       },
       "mauve.cli": {
         "type": "Project"

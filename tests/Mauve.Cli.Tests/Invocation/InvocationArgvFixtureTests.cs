@@ -15,8 +15,7 @@ public sealed class InvocationArgvFixtureTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public async Task Run_GeneratedSyncHostDefaultsToProcessArgumentsAndExplicitArgumentsOverrideThem()
     {
         await AssertFixtureExitAsync("sync-default", 17).ConfigureAwait(false);
@@ -24,8 +23,7 @@ public sealed class InvocationArgvFixtureTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public async Task RunAsync_GeneratedAsyncHostDefaultsToProcessArgumentsAndExplicitArgumentsOverrideThem()
     {
         await AssertFixtureExitAsync("async-default", 17).ConfigureAwait(false);

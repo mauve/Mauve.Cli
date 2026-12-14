@@ -20,8 +20,7 @@ public sealed class ExceptionHostingTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
     public void ExceptionMappings_TryResolveSelectsExactAndMostSpecificAssignableTypeRegardlessOfOrder()
     {
         foreach (bool specificFirst in new[] { false, true })
@@ -54,8 +53,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
     public void ExceptionMappings_TryResolveReportsUnmatchedAndPropagatesNullAndMapperFaults()
     {
         Assert.IsFalse(ExceptionMappingRegistry.Empty().TryResolve(new CliExitCodeException(74, "Safe."), out CliExceptionResult? unmatched));
@@ -73,9 +71,8 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-007")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-007 Replaceable exception rendering")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "Verifies synchronous and asynchronous host parity.")]
     public async Task Run_HandlesDirectExceptionsAcrossGeneratedAndExplicitHosts()
     {
@@ -100,8 +97,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "Verifies synchronous and asynchronous mapping parity.")]
     public async Task Run_ChoosesMostSpecificMappingAndExplicitOverrides()
     {
@@ -136,8 +132,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
     public async Task InvokeAsync_PreservesFaultsAndCancellationDespiteHostMappings()
     {
         using StringWriter errors = new();
@@ -175,8 +170,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
     public async Task Run_MapsInvocationCallbacksButDoesNotRemapMappingFaults()
     {
         InvalidOperationException failure = new("Callback secret.");
@@ -199,8 +193,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "Verifies both synchronous and asynchronous additional-directive overloads.")]
     public async Task Run_MapsAdditionalDirectivesWithoutDispatchingCommandsOrCatchingSetupFaults()
     {
@@ -226,8 +219,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
     public async Task Run_DoesNotMapAnInnerExceptionOfAnUnmappedOuterFault()
     {
         InvalidOperationException outer = new("Outer.", new IOException("Inner."));
@@ -241,8 +233,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-007")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-007 Replaceable exception rendering")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "Verifies rendering in both synchronous and asynchronous hosts.")]
     public async Task Run_UsesRenderingContextAndRejectsBrokenRenderersWithoutRemapping()
     {
@@ -289,9 +280,8 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-006")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-006 High-level exception mapping")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-008 Fluent host configuration")]
     public void Builder_RejectsInvalidMappingsAndKeepsCompositionAtomic()
     {
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new CliExitCodeException(0, "Failure."));
@@ -327,8 +317,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-008 Fluent host configuration")]
     public async Task Builder_AndConstructorAgreeOnDiagnosticsCultureEnvironmentAndExceptionRendering()
     {
         using StringWriter builderOutput = new();
@@ -394,8 +383,7 @@ public sealed class ExceptionHostingTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-008 Fluent host configuration")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "Verifies constructor/builder parity across both host execution styles.")]
     public async Task Builder_PreservesSnapshotsAndConstructorBehavior()
     {

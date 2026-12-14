@@ -26,8 +26,7 @@ public sealed class CliInvokerTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-009")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public void CliHostOptions_PreservesLegacyConstructorSignatures()
     {
         Type[] legacyParameters =
@@ -59,8 +58,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-006 Structured validation rejections")]
     public async Task InvokeAsync_ValidationRejectionsDoNotInventEnvironmentOrDefaultCoordinates()
     {
         OptionDefinition count = new("count", typeof(int), OptionArity.RequiredScalar,
@@ -84,8 +82,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-006 Command tree help")]
     public async Task Run_HelpTreeUsesHostOutputAndPreservesDirectiveOrder()
     {
         int handlerCalls = 0;
@@ -114,8 +111,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-001 Validated dispatch")]
     public async Task InvokeAsync_DispatchesOnlyTheSelectedValidatedHandler()
     {
         int rootCalls = 0;
@@ -150,8 +146,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-001 Validated dispatch")]
     public async Task InvokeAsync_NeverDispatchesInvalidOrHelpResultsAndReportsNoHandler()
     {
         int handlerCalls = 0;
@@ -186,8 +181,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-001 Validated dispatch")]
     public async Task InvokeAsync_RejectsEachInvalidLeafWithoutDispatchingRootOrLeaf()
     {
         int rootCalls = 0;
@@ -215,8 +209,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-002 Synchronous and asynchronous handlers")]
     public async Task InvokeAsync_NormalizesSupportedHandlerReturnShapes()
     {
         InvocationResult syncVoid = await Invoke(new CommandBuilder("sync-void")
@@ -241,8 +234,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-002 Synchronous and asynchronous handlers")]
     public async Task InvokeAsync_WaitsForPendingHandlerAndMatchesSynchronousValueAndExitCode()
     {
         OptionDefinition value = new("value", typeof(int), OptionArity.RequiredScalar, isRequired: true);
@@ -287,8 +279,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-003 Cancellation")]
     public async Task InvokeAsync_HonorsPreCancellationAndStopsBetweenParserCallbacks()
     {
         int factoryCalls = 0;
@@ -354,8 +345,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-003 Cancellation")]
     public async Task InvokeAsync_ReportsCooperativeCancellationButPreservesCompletedExitCode()
     {
         TaskCompletionSource entered = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -392,8 +382,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-004 Host ownership")]
     public async Task InvokeAsync_PropagatesHandlerFaultsAndIsolatesInvocations()
     {
         OperationCanceledException expected = new("handler fault");
@@ -447,8 +436,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-12")]
-    [TestProperty(Metadata.Requirement, "FEAT-12-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-12/FEAT-12-004 Descendant consistency")]
     public async Task InvokeAsync_ExposesInheritedValuesFromTheirDeclaringCommand()
     {
         OptionDefinition verbose = new(
@@ -474,8 +462,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-009")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public async Task InvokeAsync_IsolatesInvocationHostServicesWritersAndCancellation()
     {
         ConcurrentDictionary<string, string> calls = new();
@@ -535,8 +522,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-009")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public async Task RunAsync_GeneratedHandlerReceivesInvocationHostServiceAndWriter()
     {
         using StringWriter output = new();
@@ -559,8 +545,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-009")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public async Task InvokeAsync_ResolvesKeyedServicesFromMicrosoftDiAndPreservesHostWriters()
     {
         InvocationService first = new("first");
@@ -599,8 +584,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-009")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public async Task InvokeAsync_MissingKeyedProviderReturnsNoNamedService()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -622,8 +606,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-12")]
-    [TestProperty(Metadata.Requirement, "FEAT-12-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-12/FEAT-12-005 Invocation-context inherited lookup")]
     public async Task InvokeAsync_ResolvesInheritedOptionByVisibleNameBeforeAndAfterSubcommand()
     {
         OptionDefinition region = new(
@@ -666,8 +649,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public void Run_UsesConfiguredHostOutputAndExitCodes()
     {
         using StringWriter output = new();
@@ -697,8 +679,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public async Task RunAsync_MapsPreCancellationToConfiguredExitCode()
     {
         CliHostOptions options = new(cancelledExitCode: 9);
@@ -714,8 +695,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "Verifies both generated host entry points.")]
     public async Task Run_GeneratedHostsShareEnvironmentBindingAndHonorExplicitArguments()
     {
@@ -734,8 +714,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     [SuppressMessage("Usage", "CA1849:Call async methods when in an async method", Justification = "Compares default argument resolution for both generated host entry points.")]
     public async Task Run_GeneratedHostsDefaultToCurrentProcessArguments()
     {
@@ -765,8 +744,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public void Run_GeneratedHostDoesNotExposeUnknownOptionTextInDiagnostics()
     {
         using StringWriter errors = new();
@@ -778,9 +756,8 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-002 Precedence and provenance")]
     public async Task InvokeAsync_BindsEnvironmentValuesBetweenDefaultsAndArgv()
     {
         OptionDefinition count = new(
@@ -866,8 +843,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_ConvertsEnvironmentFlagsCountsAndCsvCollectionsSafely()
     {
         OptionDefinition items = new(
@@ -917,8 +893,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_ParsesEnvironmentCsvStateTransitionsAndFieldLimits()
     {
         OptionDefinition items = new(
@@ -1017,8 +992,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_RoundTripsGeneratedEnvironmentCsvWithIndependentEncoder()
     {
         OptionDefinition items = new(
@@ -1050,8 +1024,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task InvokeAsync_UsesOptionEligibilityDefaultAndRejectsEnvironmentNameCollisions()
     {
         OptionDefinition enabled = new(
@@ -1113,8 +1086,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
     public async Task InvokeAsync_UsesOptionBindingOverridesAndSkipsEnvironmentForHelpOrInvalidOrExplicitOptions()
     {
         OptionDefinition explicitName = new(
@@ -1187,8 +1159,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_PropagatesEnvironmentLookupFaults()
     {
         InvalidOperationException expected = new("environment lookup fault");
@@ -1206,8 +1177,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_EnforcesEnvironmentValueAndCollectionLimits()
     {
         OptionDefinition value = new("--value", typeof(string), OptionArity.RequiredScalar);
@@ -1242,8 +1212,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public async Task RunAsync_UsesExplicitModelHostOutputAndExitCodes()
     {
         using StringWriter output = new();
@@ -1264,8 +1233,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public async Task RunAsync_RegistersDirectivesAndUsesInvocationWriters()
     {
         using StringWriter output = new();
@@ -1295,8 +1263,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-09")]
-    [TestProperty(Metadata.Requirement, "FEAT-09-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-005 Generated command host entry points")]
     public void Run_RejectsAsynchronousOrDuplicateAdditionalDirectives()
     {
         int calls = 0;
@@ -1313,9 +1280,8 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-002")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-002 Directive span parsing")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_RunsDirectivesInOrderBeforeOrdinaryInvalidOutcome()
     {
         List<string> calls = [];
@@ -1361,9 +1327,8 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-002")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-002 Directive span parsing")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_ValidatesAllDirectivesBeforeRunningAny()
     {
         int calls = 0;
@@ -1386,8 +1351,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-002 Directive span parsing")]
     public async Task InvokeAsync_DoesNotRecognizeDirectivesAfterTheFirstCommand()
     {
         int directiveCalls = 0;
@@ -1417,9 +1381,8 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-002")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-002 Directive span parsing")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_AcceptsEmptyDirectiveValuesBeforeOrdinaryInvalidInput()
     {
         int directiveCalls = 0;
@@ -1456,9 +1419,8 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-002")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-002 Directive span parsing")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_MalformedDirectiveSpansClearPlanAndDispatchNothing()
     {
         const string privateText = "PRIVATE-DIRECTIVE-CONTENT";
@@ -1514,9 +1476,8 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-002")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-002 Directive span parsing")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-003 Ordered directive invocation")]
     public async Task InvokeAsync_EnforcesDirectiveSpanAndDiagnosticLimitsBeforeDispatch()
     {
         const string privateText = "PRIVATE-DIRECTIVE-CONTENT";
@@ -1590,8 +1551,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-005 Command invocation examples")]
     public void Run_PassesExecutableExamplesToDefaultHelpRenderer()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("declared")
@@ -1609,8 +1569,7 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-005 Command invocation examples")]
     public async Task RunAsync_PassesExecutableExamplesToCustomHelpRenderer()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("declared")

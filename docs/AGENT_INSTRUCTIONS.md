@@ -21,10 +21,11 @@ Do not treat planned documents, source traceability or a disposable runner
 probe as product MSTest or Governance acceptance evidence. Record what
 actually ran and what was blocked in the validation ledger.
 
-Use native method-level MSTest metadata:
-`[TestProperty(Metadata.Feature, "FEAT-01")]` and
-`[TestProperty(Metadata.Requirement, "FEAT-01-001")]`, importing
-`Mauve.Governance.Testing.MSTest` and MSTest explicitly. Feature/requirement
+Use native method-level MSTest metadata with combined requirement links:
+`[TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-001 Title")]`
+(`MGTEST006` and its code fix migrate separate feature/requirement pairs);
+use `[TestProperty(Metadata.Feature, "FEAT-01")]` only for feature-only
+ownership. Import `Mauve.Governance.Testing.MSTest` and MSTest explicitly. Feature/requirement
 IDs must have active owners when tests implement them. Preserve assembly
 parallelization and isolate invocation state. Do not add trivial placeholders
 merely to replace the honest empty baseline.

@@ -16,8 +16,7 @@ namespace Mauve.Cli.Tests.Parsing;
 public sealed class CliParserTests
 {
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-001 Result and provenance")]
     public void Parse_ProjectsTypedValueAndAvailabilityWithoutLosingProvenance()
     {
         OptionDefinition count = new("count", typeof(int), OptionArity.RequiredScalar,
@@ -56,9 +55,8 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-005")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-005 Built-in value constraints")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-006 Structured validation rejections")]
     public void Parse_BuiltInRulesAndCustomItemRejectionsUseValueCoordinates()
     {
         OptionDefinition count = new("count", typeof(int), OptionArity.RequiredScalar,
@@ -105,8 +103,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-005 Built-in value constraints")]
     public void Parse_ValidatesNonemptyAndOrdinalAllowedValuesUsingAnImmutableSet()
     {
         string[] allowed = ["fast", "slow"];
@@ -136,8 +133,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-005")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-005 Built-in value constraints")]
     public void Parse_ValidatesInclusiveTemporalRangeEndpoints()
     {
         OptionDefinition date = new("date", typeof(DateOnly), OptionArity.RequiredScalar,
@@ -156,9 +152,8 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-005")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-005 Built-in value constraints")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-006 Structured validation rejections")]
     public void Parse_ExplainsCollectionAndCrossFailuresAndBoundsPublicMessages()
     {
         OptionDefinition tags = new("tag", typeof(IReadOnlyList<string>), OptionArity.RepeatedSingleCollection,
@@ -190,8 +185,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-006 Structured validation rejections")]
     public void Parse_CrossValidationTargetsAndContractFaultsAreDistinguished()
     {
         OptionDefinition count = new("count", typeof(int), OptionArity.RequiredScalar);
@@ -215,8 +209,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-006")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-006 Command tree help")]
     public void Parse_HelpTreeHonorsHelpPrecedenceAndConflicts()
     {
         int converterCalls = 0;
@@ -260,8 +253,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-03")]
-    [TestProperty(Metadata.Requirement, "FEAT-03-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-03/FEAT-03-001 Argument vector boundary")]
     public void Parse_PreservesArgumentBoundariesAndEmptyRestValues()
     {
         CommandModel model = CreateLeafModel();
@@ -283,8 +275,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-03")]
-    [TestProperty(Metadata.Requirement, "FEAT-03-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-03/FEAT-03-002 Option forms and values")]
     public void Parse_BindsRequiredOptionFormsWithOriginalTokenIndices()
     {
         OptionDefinition count = new("count", typeof(int), OptionArity.RequiredScalar, shortName: 'c');
@@ -307,8 +298,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-03")]
-    [TestProperty(Metadata.Requirement, "FEAT-03-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-03/FEAT-03-002 Option forms and values")]
     public void Parse_ReportsMissingValuesWithoutConsumingTheEndMarker()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -330,8 +320,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-03")]
-    [TestProperty(Metadata.Requirement, "FEAT-03-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-03/FEAT-03-004 Dash and end marker")]
     public void Parse_TreatsDashTokensAsOptionsUntilTheEndMarker()
     {
         CommandModel model = CreateLeafModel();
@@ -355,8 +344,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-001 Built-in types")]
     public void Parse_ConvertsBuiltInsAndExplicitEnumMaps()
     {
         ConverterRegistry converters = new ConverterRegistryBuilder()
@@ -380,8 +368,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-002 Culture")]
     public void Parse_UsesInvariantNumbersByDefaultAndSelectedDecimalSeparator()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -403,8 +390,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
     public void Parse_UsesRegisteredConvertersAndRejectsDuplicateRegistrations()
     {
         ConverterRegistryBuilder builder = new ConverterRegistryBuilder()
@@ -425,8 +411,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
     public void Parse_RunsConvertersInInputTokenOrder()
     {
         List<string> callOrder = [];
@@ -450,8 +435,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-004 Conversion failure")]
     public void Parse_ReportsSafeConversionFailuresWithoutPartialValues()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -469,8 +453,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-003 Registered converters")]
     public void Parse_PropagatesConverterFaults()
     {
         ConverterRegistry converters = new ConverterRegistryBuilder()
@@ -486,8 +469,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-05")]
-    [TestProperty(Metadata.Requirement, "FEAT-05-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-05/FEAT-05-001 Boolean forms")]
     public void Parse_HandlesBooleanFormsAndExplicitNegation()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -534,8 +516,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-05")]
-    [TestProperty(Metadata.Requirement, "FEAT-05-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-05/FEAT-05-002 Optional values")]
     public void Parse_LeavesFollowingTokensForPositionalBindingAfterBareOptional()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -571,8 +552,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-05")]
-    [TestProperty(Metadata.Requirement, "FEAT-05-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-05/FEAT-05-003 Repetition and collections")]
     public void Parse_AccumulatesCollectionOccurrencesAndRejectsScalarDuplicates()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -599,8 +579,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-05")]
-    [TestProperty(Metadata.Requirement, "FEAT-05-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-05/FEAT-05-003 Repetition and collections")]
     public void Parse_ConsumesGreedyCollectionsUntilTheNextOptionBoundary()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -633,8 +612,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-05")]
-    [TestProperty(Metadata.Requirement, "FEAT-05-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-05/FEAT-05-004 Rest positionals and short clusters")]
     public void Parse_BindsRestValuesAndRejectsUnknownShortClusters()
     {
         CommandModel model = CreateLeafModel();
@@ -651,8 +629,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-05")]
-    [TestProperty(Metadata.Requirement, "FEAT-05-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-05/FEAT-05-004 Rest positionals and short clusters")]
     public void Parse_ExpandsZeroValueShortClustersAndCountsExplicitCountingOptions()
     {
         OptionDefinition verbose = new(
@@ -706,8 +683,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-05")]
-    [TestProperty(Metadata.Requirement, "FEAT-05-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-05/FEAT-05-004 Rest positionals and short clusters")]
     public void Parse_RejectsInvalidClustersWithoutApplyingTheirValidPrefix()
     {
         OptionDefinition verbose = new("verbose", typeof(bool), OptionArity.BooleanFlag, shortName: 'v');
@@ -742,8 +718,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-03")]
-    [TestProperty(Metadata.Requirement, "FEAT-03-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-03/FEAT-03-002 Option forms and values")]
     public void Parse_UsesConfiguredPrefixesAndKeepsTheEndMarkerFixed()
     {
         OptionDefinition output = new("output", typeof(string), OptionArity.RequiredScalar, shortName: 'o');
@@ -763,8 +738,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-001 Presence and requiredness")]
     public void Parse_DistinguishesExplicitAndDefaultValuesAndKeepsRequiredDefaultsInert()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -803,8 +777,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-002 Defaults and factories")]
     public void Parse_InvokesAbsentFactoriesOncePerParseAndNotAfterInvalidInput()
     {
         int factoryCalls = 0;
@@ -847,8 +820,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-003 Value validation")]
     public void Parse_RunsValueValidatorsOnAvailableValuesAndSkipsFailedConversions()
     {
         int validationCalls = 0;
@@ -887,8 +859,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-002 Defaults and factories")]
     public void Parse_PropagatesFactoryFaultOnlyWhenDefaultIsNeeded()
     {
         int calls = 0;
@@ -913,8 +884,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-004 Cross-value validation")]
     public void Parse_RunsCrossValidationOnlyAfterValueValidation()
     {
         int crossCalls = 0;
@@ -950,8 +920,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-003 Value validation")]
     public void Parse_PropagatesValidatorFaults()
     {
         ValueValidator<int> validator = new(static (_, _) => throw new InvalidOperationException("validator fault"));
@@ -969,8 +938,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-06")]
-    [TestProperty(Metadata.Requirement, "FEAT-06-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-004 Cross-value validation")]
     public void Parse_PropagatesCrossValidatorFaults()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -983,8 +951,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-001 Result and provenance")]
     public void ParsedValue_TryGetValueDistinguishesUnavailableNullAndIncompatibleValues()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -1013,8 +980,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-001 Result and provenance")]
     public void Parse_PreservesProvenanceAndIsolatesResultsAcrossParses()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -1059,8 +1025,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-002 Structured errors")]
     public void Parse_ReportsStableCategoriesAndCoordinates()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -1100,8 +1065,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-002 Structured errors")]
     public void Parse_NamesMissingVisibleArgumentsWithoutInventingPositions()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("copy")
@@ -1116,8 +1080,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-002 Structured errors")]
     public void Parse_ReportsUnsupportedModelsWithoutSelectingACommand()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
@@ -1134,8 +1097,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-002 Structured errors")]
     public void Parse_EnforcesConfiguredInputAndDiagnosticLimits()
     {
         CommandModel countLimitedModel = CommandModel.Create(
@@ -1174,8 +1136,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-002 Structured errors")]
     public void Parse_AcceptsExactArgvLimitsAndRejectsEachOneOverBoundary()
     {
         CommandModel positionalModel = CommandModel.Create(
@@ -1242,8 +1203,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-002 Structured errors")]
     public void Parse_BoundsDiagnosticsAtConfiguredCapacity()
     {
         CommandModel model = CommandModel.Create(
@@ -1258,8 +1218,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-001 Result and provenance")]
     public void Parse_PreservesArbitraryUtf16StringsAndPriorResults()
     {
         CommandModel model = CommandModel.Create(
@@ -1294,8 +1253,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-003 Unmatched input")]
     public void Parse_FailsOnUnknownAndExcessInputButExposesItForInspection()
     {
         CommandModel optionModel = CommandModel.Create(new CommandBuilder("tool")
@@ -1324,8 +1282,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-004 Bounded suggestions")]
     public void Parse_SuggestsBoundedVisibleCanonicalNames()
     {
         CommandBuilder root = new CommandBuilder("tool")
@@ -1366,8 +1323,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-01")]
-    [TestProperty(Metadata.Requirement, "FEAT-01-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-01/FEAT-01-003 Deterministic path selection")]
     public void Parse_SelectsCanonicalCommandPathsAndHonorsAliasesAndPositionals()
     {
         CommandBuilder copy = new CommandBuilder("copy")
@@ -1400,8 +1356,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-03")]
-    [TestProperty(Metadata.Requirement, "FEAT-03-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-03/FEAT-03-003 Command and option ordering")]
     public void Parse_TracksConsumedCommandAndValueTokenPositions()
     {
         CommandBuilder copy = new CommandBuilder("copy")
@@ -1453,8 +1408,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-12")]
-    [TestProperty(Metadata.Requirement, "FEAT-12-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-12/FEAT-12-001 Explicit scope")]
     public void Parse_RecognizesInheritedOptionsOnlyInSelectedScope()
     {
         OptionDefinition verbose = new(
@@ -1517,8 +1471,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-12")]
-    [TestProperty(Metadata.Requirement, "FEAT-12-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-12/FEAT-12-002 Placement and binding")]
     public void Parse_BindsInheritedOptionsBeforeBetweenAndAfterSelectedPath()
     {
         OptionDefinition verbose = new(
@@ -1566,8 +1519,7 @@ public sealed class CliParserTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-08")]
-    [TestProperty(Metadata.Requirement, "FEAT-08-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-08/FEAT-08-004 Help precedence")]
     public void Parse_HelpBypassesConversionAndRequirednessButNotStructuralErrors()
     {
         int converterCalls = 0;

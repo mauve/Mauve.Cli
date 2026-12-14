@@ -15,8 +15,7 @@ public sealed class HostDiagnosticRedactionTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-003 Unmatched input")]
     public async Task RunAsync_DefaultHostIncludesEscapedUnexpectedArgument()
     {
         CommandModel model = CreateModel();
@@ -32,8 +31,7 @@ public sealed class HostDiagnosticRedactionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-003 Unmatched input")]
     public async Task RunAsync_SuppressesUnexpectedArgumentWithoutChangingParseResults()
     {
         const string sentinel = "secret-like-sentinel";
@@ -61,8 +59,7 @@ public sealed class HostDiagnosticRedactionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-003 Unmatched input")]
     public void Run_SuppressesUnexpectedArgument()
     {
         const string sentinel = "secret-like-sentinel";
@@ -82,8 +79,7 @@ public sealed class HostDiagnosticRedactionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-07")]
-    [TestProperty(Metadata.Requirement, "FEAT-07-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-07/FEAT-07-003 Unmatched input")]
     public void ConstructorAndBuilder_PreserveEquivalentIndependentPolicySnapshots()
     {
         CommandModel model = CreateModel();

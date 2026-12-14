@@ -37,10 +37,8 @@ if [[ -n "${RELEASE_TEST_RESULTS:-}" ]]; then
         echo "Expected four product and two AOT TRX reports; found ${#trx_files[@]}." >&2
         exit 1
     fi
-    trx_args=()
-    for file in "${trx_files[@]}"; do trx_args+=(--trx "$file"); done
-    bash scripts/import-mtp-evidence.sh "${trx_args[@]}" \
-        --output "$RELEASE_TEST_RESULTS/test-evidence.json"
+    dotnet tool run governance -- evidence test import "${trx_files[@]}" \
+        --validation-target portable --output "$RELEASE_TEST_RESULTS/test-evidence.json"
     bash scripts/requirement-evidence.sh "$RELEASE_TEST_RESULTS/test-evidence.json" \
         docs/validation-gaps.md "$RELEASE_TEST_RESULTS/requirements-evidence.json"
 fi

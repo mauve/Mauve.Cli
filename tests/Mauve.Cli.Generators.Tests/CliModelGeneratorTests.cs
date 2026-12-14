@@ -61,8 +61,7 @@ public sealed class CliModelGeneratorTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-009")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-009 Declarative value provenance")]
     public async Task Generate_BindsValuesWithProvenance()
     {
         const string declaration = """
@@ -131,8 +130,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-009")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-009 Declarative value provenance")]
     public async Task Generate_UsesUnderlyingTypesForWrappedDefaultsAndConverters()
     {
         const string declaration = """
@@ -178,8 +176,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-009")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-009 Declarative value provenance")]
     public void Generate_RejectsInvalidValueWrappers()
     {
         string[] declarations =
@@ -222,8 +219,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-008")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-008 Declarative validation")]
     public async Task Generate_RegistersValidationRulesAndCrossValueTargets()
     {
         const string declaration = """
@@ -308,8 +304,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-008")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-008 Declarative validation")]
     public void Generate_RejectsInvalidValidationDeclarations()
     {
         const string declaration = """
@@ -338,8 +333,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-008")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-008 Declarative validation")]
     public void Generate_ValidationDiagnosticsMatchEquivalentExplicitModel()
     {
         const string declaration = """
@@ -449,9 +443,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-16")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-16-001")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-16-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-16/FEAT-16-001 Host configuration and names")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-16/FEAT-16-004 Model parity and AOT")]
     public async Task Generate_LowersEnvironmentMetadataForCommandsAndOptionPacks()
     {
         const string declaration = """
@@ -509,9 +502,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
     public void Generate_UpdatesParentOnlyHierarchyWhenAnEdgeChanges()
     {
         const string declaration = """
@@ -547,9 +539,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
     public async Task Generate_CombinesParentAndChildEdgesInGlobalSourceOrder()
     {
         const string firstFile = """
@@ -601,8 +592,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
     public void Generate_RejectsUnionConversionWhenTargetingNet10()
     {
         const string source = """
@@ -637,8 +627,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_ReportsBothDeclarationsOfTheSameEdge()
     {
         const string declaration = """
@@ -662,8 +651,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_ConflictingEdgeDoesNotInvalidateAnUnrelatedRoot()
     {
         const string declaration = """
@@ -682,8 +670,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_RejectsCyclesAcrossAllDeclaredCommands()
     {
         string[] cycles =
@@ -731,8 +718,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_RejectsInvalidParentTargetsAndRootChildren()
     {
         string[] declarations =
@@ -757,8 +743,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_InfersXmlMetadataAndShellExamplesWithExplicitModelParity()
     {
         const string declaration = """
@@ -852,8 +837,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ExpandsVerifiedAdditionalTextAndTracksUpdates()
     {
         string root = Path.Combine(Path.GetTempPath(), "mauve-include-fixture");
@@ -893,8 +877,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ResolvesIncludesRelativeToEachPartialDeclaration()
     {
         string root = Path.Combine(Path.GetTempPath(), "mauve-include-partials");
@@ -934,8 +917,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ExpandsNestedIncludesAndRejectsCycles()
     {
         string root = Path.Combine(Path.GetTempPath(), "mauve-include-nested");
@@ -982,8 +964,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_RejectsInvalidOrUnverifiedIncludes()
     {
         string root = Path.Combine(Path.GetTempPath(), "mauve-include-fixture");
@@ -1021,8 +1002,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public async Task Generate_DoesNotExpandExternalDocumentationIncludesOrExecuteExamples()
     {
         string includedSummary = $"ExternalIncludeSentinel-{Guid.NewGuid():N}";
@@ -1129,8 +1109,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_RejectsExternalEntityDocumentationWithoutResolvingIt()
     {
         const string declaration = """
@@ -1161,8 +1140,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_PreservesExplicitXmlMetadataOverridesIncludingEmptyAndNull()
     {
         const string declaration = """
@@ -1229,8 +1207,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ExposesHandlerDocumentationWithoutRenderingItsSections()
     {
         const string declaration = """
@@ -1265,8 +1242,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ResolvesInheritedDocumentationAndPreservesLocalSections()
     {
         const string declaration = """
@@ -1310,8 +1286,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_InheritsOverriddenHandlerAndKeepsLocalParameterDocumentation()
     {
         const string declaration = """
@@ -1346,8 +1321,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_MergesDistinctInheritedReferences()
     {
         const string declaration = """
@@ -1377,8 +1351,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ResolvesExplicitInheritedDocumentationWithPath()
     {
         const string declaration = """
@@ -1407,8 +1380,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_RejectsUnresolvedOrCyclicInheritedDocumentation()
     {
         string[] sourceDeclarations =
@@ -1441,8 +1413,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_RejectsExcessiveDocumentationWithoutProducingARoot()
     {
         string[] contents =
@@ -1465,8 +1436,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ExtractsXmlListsAsSeparateItems()
     {
         const string declaration = """
@@ -1504,8 +1474,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_PreservesNestedListsAndCodeInStructuredHelp()
     {
         const string declaration = """
@@ -1552,8 +1521,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_PreservesMemberSectionsAndInlineReferenceMetadata()
     {
         const string declaration = """
@@ -1592,8 +1560,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_HandlesEmptyNestedListEntries()
     {
         const string declaration = """
@@ -1612,8 +1579,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_ExtractsXmlLineBreaksAndLinkText()
     {
         const string declaration = """
@@ -1640,8 +1606,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_UsesXmlValueForPropertiesOnlyWhenSummaryAndAttributeAreAbsent()
     {
         const string declaration = """
@@ -1698,8 +1663,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_RejectsInvalidShellExamplesButIgnoresOtherLanguages()
     {
         string[] examples =
@@ -1739,9 +1703,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-006")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-006 XML documentation metadata")]
     public void Generate_UpdatesXmlOnlyEditsWithStableUnchangedOutput()
     {
         const string declaration = """
@@ -1768,8 +1731,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-15")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-15-008")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Generate_RegistersCompletionProvidersFromGeneratedModel()
     {
         const string declaration = """
@@ -1826,9 +1788,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-003 Explicit-model equivalence")]
     public async Task Generate_CompilesAndRunsNestedAliasBinding()
     {
         GeneratorResult generated = Generate(_validDeclaration);
@@ -1868,8 +1829,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
     public async Task Generate_InjectsTypedAndKeyedServicesIntoConstructorsAndHandlers()
     {
         const string declaration = """
@@ -1939,8 +1899,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public async Task Generate_PreservesBuiltInHandlerParametersAndStaticDynamicDispatch()
     {
         const string declaration = """
@@ -2007,8 +1966,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public async Task Generate_InjectsExplicitPackServiceSeparatelyFromIncludedOptionsPack()
     {
         const string declaration = """
@@ -2051,8 +2009,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-09")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-09-009")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public void Generate_RejectsUnsupportedServiceParameterTypes()
     {
         string[] declarations =
@@ -2149,8 +2106,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
     public async Task Generate_CompilesAndAwaitsAllSupportedAsyncHandlerShapes()
     {
         const string declaration = """
@@ -2248,8 +2204,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
     public async Task Generate_ForwardCancellationTokenToAsyncHandler()
     {
         const string declaration = """
@@ -2291,8 +2246,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-005")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-005 Generated invocation capability")]
     public async Task Generate_ConstrainsSynchronousEntrypointToSynchronousCommandTrees()
     {
         const string syncDeclaration = """
@@ -2390,8 +2344,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_RejectsAsyncVoidAndUnsupportedAsyncResultTypes()
     {
         const string asyncVoidDeclaration = """
@@ -2438,8 +2391,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
     public async Task Generate_UpdatesAliasesAndProducesStableUnchangedOutput()
     {
         GeneratorDriver driver = CreateDriver();
@@ -2484,8 +2436,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
     public void Generate_RemovesPreviouslyGeneratedRootWhenIncrementalInputBecomesInvalid()
     {
         CSharpParseOptions parseOptions = new(LanguageVersion.Preview);
@@ -2541,9 +2492,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
     public void Generate_InfersNamesSourceOrderAndCardinality()
     {
         const string declaration = """
@@ -2613,8 +2563,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
     public void Generate_SupportsShortOnlyCountingOptions()
     {
         const string declaration = """
@@ -2660,8 +2609,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_RejectsDuplicateShortAliasesWithoutRegisteringRoot()
     {
         const string declaration = """
@@ -2686,8 +2634,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
     public void Generate_OrdersPartialMembersByCompilationSyntaxTreeThenSpan()
     {
         const string first = """
@@ -2728,8 +2675,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_ValidatesExplicitInferenceOverrides()
     {
         const string declaration = """
@@ -2784,8 +2730,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_ReportsUnsupportedMembersAndEmitsNoInvalidRoot()
     {
         const string invalidDeclaration = """
@@ -2806,8 +2751,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_ReportsDuplicateSiblingAliasesAndEmitsNoRoot()
     {
         const string invalidDeclaration = """
@@ -2837,8 +2781,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
     public async Task Generate_BuildsPackModelEquivalentToExplicitModel()
     {
         const string declaration = """
@@ -2977,9 +2920,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-005")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-005 Per-invocation isolation")]
     public async Task Generate_InjectsInvocationLocalNestedPacksWithoutConstructingDuringParsing()
     {
         const string declaration = """
@@ -3113,8 +3055,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
     public async Task Generate_OrdersInjectedPacksAndIgnoresParameterNames()
     {
         const string declaration = """
@@ -3166,8 +3107,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
     public async Task Generate_InitializesPackPropertiesAfterItsConstructor()
     {
         const string declaration = """
@@ -3204,8 +3144,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-12")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-12-002")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-12/FEAT-12-002 Placement and binding")]
     public async Task Generate_ExposesRootPackInheritedOptionBeforeAndAfterChild()
     {
         const string declaration = """
@@ -3260,9 +3199,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
     public void Generate_RejectsDuplicatePackAliasesWithoutRegisteringRoot()
     {
         const string declaration = """
@@ -3295,9 +3233,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
     public void Generate_RejectsPackCyclesWithoutRegisteringRoot()
     {
         const string declaration = """
@@ -3337,9 +3274,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
     public async Task Generate_AllowsPackTypeReuseOnDisjointCommands()
     {
         const string declaration = """
@@ -3390,9 +3326,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-002")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-002 Composition integrity")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
     public void Generate_RejectsDuplicateDirectPackTypesWithoutRegisteringRoot()
     {
         const string duplicateCommandPacks = """
@@ -3426,8 +3361,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_RejectsUnsupportedPackConstructorsWithoutRegisteringRoot()
     {
         const string unsupportedParameter = """
@@ -3465,8 +3399,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-14")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-14-003")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-14/FEAT-14-003 Generated and explicit parity")]
     public void Generate_RejectsUnsupportedPackPropertiesWithoutRegisteringRoot()
     {
         const string declaration = """
@@ -3492,8 +3425,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-15")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-15-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-15/FEAT-15-004 Declarative directive binding")]
     public async Task Generate_RegistersStandaloneAndRootMethodDirectives()
     {
         const string declaration = """
@@ -3549,8 +3481,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-15")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-15-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-15/FEAT-15-004 Declarative directive binding")]
     public void Generate_RejectsInvalidDirectiveDeclarationsWithoutRegisteringRoot()
     {
         string[] declarations =
@@ -3597,8 +3528,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-001")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-001 Declarative registration")]
     public async Task Generate_BindsTypeAndPropertyConvertersEnumsAndOrderedUnions()
     {
         const string source = """
@@ -3702,8 +3632,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_RejectsMismatchedProvidersAndCustomUnionDiscovery()
     {
         const string mismatched = """
@@ -3742,8 +3671,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-007")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-007 Requiredness and initializer metadata")]
     public async Task Generate_InfersRequiredAndConstantDefaultsForCommandsAndPacks()
     {
         const string declaration = """
@@ -3848,8 +3776,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-007")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-007 Requiredness and initializer metadata")]
     public void Generate_RequiresPositionalWithRequiredModifier()
     {
         const string declaration = """
@@ -3869,8 +3796,7 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-007")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-007 Requiredness and initializer metadata")]
     public void Generate_UsesTypedInvariantConstantDisplaysAndNullableDefaults()
     {
         const string declaration = """
@@ -3911,9 +3837,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-007")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-004")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-007 Requiredness and initializer metadata")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-004 Declaration diagnostics")]
     public void Generate_RejectsUnsupportedInitializersAndUnsafeRequiredMembers()
     {
         string[] declarations =
@@ -3974,9 +3899,8 @@ public sealed class CliModelGeneratorTests
     }
 
     [TestMethod]
-    [TestProperty(MSTestMetadata.Feature, "FEAT-11")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-002")]
-    [TestProperty(MSTestMetadata.Requirement, "FEAT-11-007")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-002 Incremental generation")]
+    [TestProperty(MSTestMetadata.Requirement, "FEAT-11/FEAT-11-007 Requiredness and initializer metadata")]
     public void Generate_UpdatesInitializerAndRequiredAttributeEdits()
     {
         const string declaration = """

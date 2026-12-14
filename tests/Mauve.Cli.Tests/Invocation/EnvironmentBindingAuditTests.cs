@@ -20,8 +20,7 @@ public sealed class EnvironmentBindingAuditTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-002 Precedence and provenance")]
     public async Task InvokeAsync_ExplicitCollectionReplacesEnvironmentAndSkipsLookup()
     {
         OptionDefinition items = new(
@@ -55,8 +54,7 @@ public sealed class EnvironmentBindingAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_UsesCustomConvertersForEnvironmentScalarsAndCollectionElements()
     {
         List<string> scalarInputs = [];
@@ -110,8 +108,7 @@ public sealed class EnvironmentBindingAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_UsesHostConverterForEnvironmentValues()
     {
         OptionDefinition value = new("value", typeof(AuditScalarValue), OptionArity.RequiredScalar);
@@ -131,8 +128,7 @@ public sealed class EnvironmentBindingAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_UsesExplicitNumericCultureAndValidatesEnvironmentValues()
     {
         int crossValidationCalls = 0;
@@ -228,8 +224,7 @@ public sealed class EnvironmentBindingAuditTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-16")]
-    [TestProperty(Metadata.Requirement, "FEAT-16-003")]
+    [TestProperty(Metadata.Requirement, "FEAT-16/FEAT-16-003 Conversion and validation")]
     public async Task InvokeAsync_PropagatesEnvironmentConverterAndValidatorFaultsWithoutRendering()
     {
         InvalidOperationException converterFault = new("private converter fault");

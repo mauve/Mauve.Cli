@@ -4,24 +4,24 @@
     "net10.0": {
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "E7tq8Jhm6BSfjIgn6tORrGDBVs+03wCTEkRVfowyqFWdji7+8aZ+8vN7bbzU08SHg5vOrmv57Mhv1NEgAAGXpg=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "8yx1+HJW471nWAWqyEWix9c+onZ7ae9j8GIwg6fd+yLMEGYncPEWN5YyOCmuYMfkEnCr9A5U8KgGpcpQYSXsDw=="
       },
       "Mauve.Governance.Testing.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "TFhdb8S0zaVCFBaoh6lAaulL5JwEHLUG7h6t1nCHpJCI3KTSdFKHoRzkoowwmN5ZaII49e7WdcNTDB3jhvvsPw=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "ZLc4oyOWmhZsKyAji+Xf0VNqjEiDn5A1+WZZ3Im6yVNIfMWPBasj14k4Ao8ty12m4MgSpZR8YLjZBH2mbeII6w=="
       },
       "Mauve.Governance.Testing.MSTest": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "PdBgC4HzzoCLLZhQ+KL99XScG5PhAYmwQ6uuMIT63b0IZAUSzUCN1GO2HO2kztCSD/Vr5wZtTc06UJHCPf5eZA==",
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "xdUgT0F0ovGzQjHtut5UVip5QbwVHKBYoT/k0NBTlE+9JwO5GUG3Ek+sT3EeX++3O4AHgQH4DygcDxN8eLT9/A==",
         "dependencies": {
           "MSTest.TestFramework": "4.5.1",
-          "Mauve.Governance.Testing": "0.21.0"
+          "Mauve.Governance.Testing": "0.22.0"
         }
       },
       "Microsoft.Extensions.DependencyInjection": {
@@ -79,8 +79,8 @@
       },
       "Mauve.Governance.Testing": {
         "type": "Transitive",
-        "resolved": "0.21.0",
-        "contentHash": "QCqkEqKIuaHJD9sB8w2FBPP00CVq0LWqzSboLvZnl/XV/IygC/ikPwNQO1cDtTa/upGYNAZ18nruJ+4suky2Lg=="
+        "resolved": "0.22.0",
+        "contentHash": "/hzSgoru/l4WyJu7Vkm+7tnWAA015IFCZD1N3h5I4ezdUdfUBHS54BhH2uCP1ubBvawW/BkXNbWYl/bdNRs5NA=="
       },
       "Microsoft.ApplicationInsights": {
         "type": "Transitive",
@@ -158,24 +158,24 @@
     "net11.0": {
       "Mauve.Governance.Logging.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "E7tq8Jhm6BSfjIgn6tORrGDBVs+03wCTEkRVfowyqFWdji7+8aZ+8vN7bbzU08SHg5vOrmv57Mhv1NEgAAGXpg=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "8yx1+HJW471nWAWqyEWix9c+onZ7ae9j8GIwg6fd+yLMEGYncPEWN5YyOCmuYMfkEnCr9A5U8KgGpcpQYSXsDw=="
       },
       "Mauve.Governance.Testing.Analyzers": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "TFhdb8S0zaVCFBaoh6lAaulL5JwEHLUG7h6t1nCHpJCI3KTSdFKHoRzkoowwmN5ZaII49e7WdcNTDB3jhvvsPw=="
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "ZLc4oyOWmhZsKyAji+Xf0VNqjEiDn5A1+WZZ3Im6yVNIfMWPBasj14k4Ao8ty12m4MgSpZR8YLjZBH2mbeII6w=="
       },
       "Mauve.Governance.Testing.MSTest": {
         "type": "Direct",
-        "requested": "[0.21.0, )",
-        "resolved": "0.21.0",
-        "contentHash": "PdBgC4HzzoCLLZhQ+KL99XScG5PhAYmwQ6uuMIT63b0IZAUSzUCN1GO2HO2kztCSD/Vr5wZtTc06UJHCPf5eZA==",
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "xdUgT0F0ovGzQjHtut5UVip5QbwVHKBYoT/k0NBTlE+9JwO5GUG3Ek+sT3EeX++3O4AHgQH4DygcDxN8eLT9/A==",
         "dependencies": {
           "MSTest.TestFramework": "4.5.1",
-          "Mauve.Governance.Testing": "0.21.0"
+          "Mauve.Governance.Testing": "0.22.0"
         }
       },
       "Microsoft.Extensions.DependencyInjection": {
@@ -230,8 +230,8 @@
       },
       "Mauve.Governance.Testing": {
         "type": "Transitive",
-        "resolved": "0.21.0",
-        "contentHash": "QCqkEqKIuaHJD9sB8w2FBPP00CVq0LWqzSboLvZnl/XV/IygC/ikPwNQO1cDtTa/upGYNAZ18nruJ+4suky2Lg=="
+        "resolved": "0.22.0",
+        "contentHash": "/hzSgoru/l4WyJu7Vkm+7tnWAA015IFCZD1N3h5I4ezdUdfUBHS54BhH2uCP1ubBvawW/BkXNbWYl/bdNRs5NA=="
       },
       "Microsoft.ApplicationInsights": {
         "type": "Transitive",

@@ -14,8 +14,7 @@ namespace Mauve.Cli.Tests.Parsing;
 public sealed class BuiltInConversionTests
 {
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-001 Built-in types")]
     public void Parse_ConvertsNewScalarTypes()
     {
         AssertConverted("1.5e2", (Half)150);
@@ -42,8 +41,7 @@ public sealed class BuiltInConversionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-004 Conversion failure")]
     public void Parse_RejectsMalformedNewTypesWithSafeDiagnostics()
     {
         AssertInvalid<Half>("NaN", "Infinity", "65536", " 1", "1,5");
@@ -59,8 +57,7 @@ public sealed class BuiltInConversionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-002 Culture")]
     public void Parse_HalfUsesSelectedNumericCultureOnly()
     {
         CommandModel model = ScalarModel<Half>();
@@ -78,8 +75,7 @@ public sealed class BuiltInConversionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-002")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-002 Culture")]
     public void Parse_DefaultNumericCultureIgnoresAmbientLocale()
     {
         CultureInfo originalCulture = CultureInfo.CurrentCulture;
@@ -102,8 +98,7 @@ public sealed class BuiltInConversionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-001 Built-in types")]
     public void Parse_PathsAreLexicalAndNeedNotExist()
     {
         string path = Path.Combine(Path.GetTempPath(), "mauve-nonexistent-" + Guid.NewGuid().ToString("N"), "item");
@@ -123,8 +118,7 @@ public sealed class BuiltInConversionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-001")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-001 Built-in types")]
     public void Parse_CreatesTypedCollectionsAndNullableValues()
     {
         AssertCollection("1.5", (Half)1.5);
@@ -153,8 +147,7 @@ public sealed class BuiltInConversionTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-04")]
-    [TestProperty(Metadata.Requirement, "FEAT-04-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-04/FEAT-04-004 Conversion failure")]
     public void Parse_InvalidCollectionElementDoesNotCommitPartialValues()
     {
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")

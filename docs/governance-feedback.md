@@ -1,9 +1,32 @@
 # Mauve.Governance consumer feedback
 
+## GF-009: 0.22.0 upgrade and MGTEST006 code-fix output
+
+**State:** observed locally with Governance 0.22.0. Owner/proposal:
+Governance test-metadata analyzer.
+
+The 0.22.0 Tool imported this repository's MTP `--report-trx` output and the
+published NativeAOT test executable's TRX for the `portable` target, so the
+pinned 0.15.0 importer from GF-007 was removed. The Generators custom nuspec
+now uses the supported `MauveGovernanceNuspecReleaseNotes` CDATA property
+instead of local double escaping. No `buildMultiTargeting` asset ships, so
+the explicit outer-build import in `Mauve.Cli.csproj` remains.
+
+`MGTEST006` reported 557 separate feature/requirement pairs as build errors
+under `TreatWarningsAsErrors`. Applying its fix with
+`dotnet format analyzers --diagnostics MGTEST006` left a whitespace-only line
+where each removed `Feature` attribute had been, and did not fix three tests
+adjacent to `#if` regions (five diagnostics across target frameworks); these
+were corrected by hand. `MGTEST007` and the importer now resolve IDs against
+the enclosing enrolled repository, so the synthetic runner probe uses its own
+enrolled fixture inventory via `MauveGovernanceRepositoryRoot` and `--root`.
+
 ## GF-007: 0.21.0 release notes and MTP evidence integration
 
-**State:** observed locally with Governance 0.21.0. Owner/proposal:
-Governance build and evidence integration.
+**State:** MTP/NativeAOT import and custom-nuspec release notes resolved by
+published Governance 0.22.0 (see GF-009); the multi-targeted outer-build
+import remains consumer wiring. Owner/proposal: Governance build and
+evidence integration.
 
 The Build package supplies `build/` assets, but a multi-targeted project's
 outer pack build does not import them. Mauve.Cli explicitly imports those

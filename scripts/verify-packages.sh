@@ -59,6 +59,7 @@ cat >"$work/changelog.md" <<'EOF'
 ### Fixed
 
 - Quotes "x" and 'y', ampersands &, XML <tag>, percent %, equals = and semicolon ; are preserved.
+- CDATA terminator ]]> and dollar $ are preserved.
 EOF
 printf '## [1.1.0] - 2026-12-05\n' >"$work/changelog-empty.md"
 for project in Mauve.Cli Mauve.Cli.Generators; do
@@ -85,7 +86,8 @@ import zipfile
 
 expected = """### Fixed
 
-- Quotes "x" and 'y', ampersands &, XML <tag>, percent %, equals = and semicolon ; are preserved."""
+- Quotes "x" and 'y', ampersands &, XML <tag>, percent %, equals = and semicolon ; are preserved.
+- CDATA terminator ]]> and dollar $ are preserved."""
 for package in ("Mauve.Cli", "Mauve.Cli.Generators"):
     with zipfile.ZipFile(pathlib.Path(sys.argv[1]) / f"{package}.1.1.0.nupkg") as archive:
         nuspec = next(name for name in archive.namelist() if name.endswith(".nuspec"))

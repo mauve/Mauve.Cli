@@ -42,6 +42,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - Upgrade Mauve.Governance and derive NuGet package release notes from the
   versioned changelog.
+- Upgrade Mauve.Governance to 0.22.0: import MTP and NativeAOT test reports
+  with the pinned Tool as target-scoped evidence and use combined requirement
+  metadata in tests.
 - Render structured summaries and remarks with nested list and code layout;
   preserve existing description APIs and explicit metadata overrides.
 - The package project URL now points to the documentation site.

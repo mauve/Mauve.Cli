@@ -19,8 +19,7 @@ public sealed class ShellCompletionDirectiveTests
     public required TestContext TestContext { get; set; }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Completion_DoesNotRegisterRetiredSuggestDirective()
     {
         int dispatched = 0;
@@ -36,8 +35,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Completion_EmitsRegistrationForEachSupportedShell()
     {
         using StringWriter output = new();
@@ -59,8 +57,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public async Task Completion_EmitsBashRegistrationAndEncodedCandidates()
     {
         using StringWriter output = new();
@@ -84,8 +81,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public async Task Completion_RejectsUnsupportedModeAndSuffixWithoutOutput()
     {
         using StringWriter output = new();
@@ -106,8 +102,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public void Completion_RejectsUnsafeCommandNames()
     {
         Assert.ThrowsExactly<ArgumentException>(() => PredefinedDirectives.CreateCompletion("todo';touch"));
@@ -115,8 +110,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public async Task Completion_HandlesLogicalValuesAndRejectsShellExpansion()
     {
         using StringWriter output = new();
@@ -171,8 +165,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public async Task Completion_PowerShellReplacesCompleteTokenAtMidWordCursor()
     {
         using StringWriter output = new();
@@ -190,8 +183,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public async Task Completion_RejectsControlCharactersWithoutPartialOutput()
     {
         using StringWriter output = new();
@@ -213,8 +205,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-10")]
-    [TestProperty(Metadata.Requirement, "FEAT-10-004")]
+    [TestProperty(Metadata.Requirement, "FEAT-10/FEAT-10-004 Shell boundary")]
     public async Task Completion_ProviderFailureDoesNotEmitPartialCandidates()
     {
         foreach (string shell in new[] { "bash", "bash-full", "zsh", "fish", "powershell" })
@@ -239,8 +230,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Completion_ShellProtocolTableValidatesInputAndDecodesInertRecords()
     {
         (string Shell, string Prefix, string Line, bool Accepted, string? ExpectedCandidate)[] cases =
@@ -324,8 +314,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Completion_RejectsShellSyntaxAndControlsButKeepsUnpairedUtf16Inert()
     {
         string[] shells = ["bash", "bash-full", "zsh", "fish", "powershell"];
@@ -378,8 +367,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Completion_EncodesShellMetacharactersAsInertStrictUtf8Records()
     {
         string[] shells = ["bash", "bash-full", "zsh", "fish", "powershell"];
@@ -418,8 +406,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Completion_MalformedRequestsAndUnsafeCandidatesNeverWritePartialRecords()
     {
         string[][] malformedRequests =
@@ -472,8 +459,7 @@ public sealed class ShellCompletionDirectiveTests
     }
 
     [TestMethod]
-    [TestProperty(Metadata.Feature, "FEAT-15")]
-    [TestProperty(Metadata.Requirement, "FEAT-15-008")]
+    [TestProperty(Metadata.Requirement, "FEAT-15/FEAT-15-008 Shell completion directive")]
     public async Task Completion_CancellationAfterCandidateEnumerationWritesNoProtocolRecords()
     {
         foreach (string shell in new[] { "bash", "bash-full", "zsh", "fish", "powershell" })
