@@ -28,6 +28,22 @@ There are two ways to define an application:
 Both use the same runtime parser, validation, converters, and invocation
 rules. The Hello example has one of each:
 
+For example, a generated root and its entry point can be:
+
+```csharp
+[CliCommand(IsRoot = true)]
+partial class HelloCommand
+{
+    [CliHandler]
+    void Run() => Console.WriteLine("Hello!");
+}
+
+static int Main(string[] args) => CliInvoker.Run<HelloCommand>(args);
+```
+
+The snippets in this guide are independent fragments; add the appropriate
+namespace imports and surrounding types where needed.
+
 ```sh
 dotnet run --project examples/01-Hello/Declarative
 dotnet run --project examples/01-Hello/Manual
@@ -254,6 +270,14 @@ common rules. Applications can add typed validators with `Provider` or
 sets can feed both help and completion. Conversion or validation failure
 prevents handler dispatch; a failed value is never replaced by a default.
 
+For example, a generated option can combine a default with a range:
+
+```csharp
+[CliOption]
+[CliRange(1, 50)]
+public int Limit { get; init; } = 10;
+```
+
 Collection results are read-only and stored per parse. Typed value access
 requires a validated parse; an invalid result exposes diagnostics and
 unmatched tokens, not partially converted values.
@@ -337,6 +361,31 @@ inherited option can appear before or after child-command words. The child
 handler reads the owning option through the invocation context; the value is
 not copied onto the child.
 
+For example, inject a reusable pack into a command:
+
+```csharp
+[CliOptionPack]
+partial class NetworkOptions
+{
+    [CliOption]
+    public required string Endpoint { get; init; }
+}
+
+[CliCommand(IsRoot = true)]
+partial class AppCommand(NetworkOptions network)
+{
+    [CliHandler]
+    void Run() => Console.WriteLine(network.Endpoint);
+}
+```
+
+To make a root option visible to descendants, declare its scope explicitly:
+
+```csharp
+[CliOption(Scope = OptionScope.Inherited)]
+public string? Environment { get; init; }
+```
+
 ```sh
 dotnet run --project examples/08-OptionPacks/Declarative -- fetch --endpoint https://example.test --retries 2
 dotnet run --project examples/07-OptionScope/Declarative -- --environment=dev show --brief
@@ -375,6 +424,11 @@ Then an ordinary `--log-level` option reads `MY_APP_LOG_LEVEL`; setting
 `EnvironmentVariableName = "SERVICE_ENDPOINT"` on an option uses that full
 name instead and does not add the prefix.
 
+```csharp
+[CliOption(EnvironmentVariableName = "SERVICE_ENDPOINT")]
+public CliValue<string?> Endpoint { get; init; }
+```
+
 ```sh
 SOURCE_REGION=west dotnet run --project examples/15-OptionSources/Declarative -- --profile local
 ```
@@ -401,6 +455,14 @@ provides explicit continue/stop results. Valid directives also run before
 ordinary help or input-error handling, so use a normal option for values
 needed by the command handler. The opt-in `[debug]` directive waits for an
 attached debugger but does not launch one.
+
+For example, add a directive method to a generated root command with a
+parameterless constructor:
+
+```csharp
+[CliDirective("notice")]
+int Notice() { Console.WriteLine("Notice"); return 0; }
+```
 
 ```sh
 dotnet run --project examples/10-Directives/Declarative -- '[notice]' run
@@ -431,6 +493,13 @@ they do not expand variables, execute input, or support every shell-specific
 form or mid-word replacement. Bash, Zsh, and Fish also require `base64`;
 Bash requires version 4 or later. A provider or adapter failure is reported,
 not silently presented as an empty successful result.
+
+To opt a generated root into shell completion:
+
+```csharp
+return CliInvoker.RunAsync<AppCommand>(
+    args, [PredefinedDirectives.CreateCompletion("app")]);
+```
 
 ```sh
 dotnet run --project examples/09-Completion/Declarative -- --demo-completion
@@ -480,6 +549,82 @@ services automatically, marked with `[FromService]` or the standard MVC
 configured writers, or supply exact custom names for a caller-owned
 `IKeyedServiceProvider`, such as the standard Microsoft DI provider.
 
+Common handler and host variants:
+
+- **Synchronous generated handler:** return an exit code, or use `void` for
+  success.
+
+  ```csharp
+  [CliHandler]
+  int Run() => 0;
+  ```
+
+- **Asynchronous generated handler:** accept the caller's cancellation token.
+  `Task`, `Task<int>`, `ValueTask`, and `ValueTask<int>` are supported.
+
+  ```csharp
+  [CliHandler]
+  async Task<int> Run(CancellationToken token)
+  {
+      await Task.Delay(1, token);
+      return 0;
+  }
+  ```
+
+- **Explicit handler:** use the invocation context and cancellation token.
+
+  ```csharp
+  CommandBuilder root = new CommandBuilder("app")
+      .SetHandler((context, token) => { context.StandardOutput.WriteLine("Ready"); return 0; });
+  CommandModel model = CommandModel.Create(root, includeStandardHelp: true);
+  ```
+
+- **Run the application:** use `Run` only for an entirely synchronous tree;
+  `RunAsync` also handles synchronous trees. Pass the original `args`.
+
+  ```csharp
+  int exitCode = CliInvoker.Run<AppCommand>(args);
+  int asyncExitCode = await CliInvoker.RunAsync<AppCommand>(args, cancellationToken: token);
+  int manualExitCode = await CliInvoker.RunAsync(model, args, cancellationToken: token);
+  ```
+
+- **Signal an expected failure:** throw an exit-code exception with a safe
+  message from a handler.
+
+  ```csharp
+  throw new CliExitCodeException(65, "The operation cannot be completed.");
+  ```
+
+- **Configure errors and output:** map exception types centrally and, if
+  needed, replace the renderer without exposing the original exception.
+
+  ```csharp
+  CliHostOptions options = new CliHostOptionsBuilder()
+      .WithStandardError(errorWriter)
+      .MapException<IOException>(74, "The file is unavailable.")
+      .WithExceptionRenderer(context => "Error: " + context.Result.SafeMessage)
+      .Build();
+  int exitCode = await CliInvoker.RunAsync<AppCommand>(args, options);
+  ```
+
+- **Use invocation-local services:** supply a caller-owned provider and
+  request services and the configured writer in a generated handler.
+
+  ```csharp
+  CliHostOptions options = new CliHostOptionsBuilder().WithServices(services).Build();
+  int exitCode = await CliInvoker.RunAsync<AppCommand>(args, options);
+  ```
+
+  ```csharp
+  [CliHandler]
+  void Run(CommandInvocationContext context, [FromService] GreetingService greeting,
+      [FromKeyedServices("stdout")] TextWriter output)
+      => output.WriteLine(greeting.Create("Ada"));
+  ```
+
+  Explicit handlers can instead use `context.GetRequiredService<GreetingService>()`,
+  `context.StandardOutput`, and `context.CancellationToken`.
+
 ```sh
 dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=missing
 dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
@@ -503,6 +648,16 @@ dispatch, and an unmatched executable name has no fallback route.
 matching is exact on Unix. On Windows, matching ignores case and a trailing
 `.exe`; command path segments remain case-sensitive. The library uses the
 invoked symlink name, not the resolved binary path.
+
+For example, expose two generated roots and map a third executable name to
+a child command, assuming `AppCommand` defines the `app child` path:
+
+```csharp
+return CliInvoker.DispatchMulticallAsync(
+    [AppCommand.CreateModel(includeStandardHelp: true), OtherCommand.CreateModel(includeStandardHelp: true)],
+    routes: [new CliMulticallRoute("short-name", ["app", "child"])],
+    arguments: args);
+```
 
 ```sh
 dotnet publish examples/17-Multicall/Declarative -c Release -r linux-x64 \
