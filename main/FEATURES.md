@@ -3,7 +3,7 @@
 This guide describes the choices available when building a typed command-line
 application with Mauve.Cli. The commands run from the repository root with the
 .NET 11 SDK. Each example links to the project and source that demonstrate it.
-Mauve.Cli 1.0.0 is available on NuGet.org; see the
+Mauve.Cli 1.1.0 is available on NuGet.org; see the
 [installation instructions](index.md#install).
 
 ## Define a command
@@ -529,7 +529,7 @@ bash scripts/verify-aot.sh
 ```
 
 See the [Commands example](examples/02-Commands/README.md) and [AOT feature
-specification](https://github.com/mauve/Mauve.Cli/blob/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
+specification](https://github.com/mauve/Mauve.Cli/blob/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
 support check.
 
 ## Try a complete sample application

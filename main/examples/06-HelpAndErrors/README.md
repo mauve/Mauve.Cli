@@ -1,6 +1,6 @@
 # 06 - Help and Errors
 
-> Source code: [examples/06-HelpAndErrors](https://github.com/mauve/Mauve.Cli/tree/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/examples/06-HelpAndErrors)
+> Source code: [examples/06-HelpAndErrors](https://github.com/mauve/Mauve.Cli/tree/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/examples/06-HelpAndErrors)
 
 Both commands use the built-in help option, standard diagnostics, and bounded
 suggestions for a misspelled visible option:

@@ -1,6 +1,6 @@
 # Examples
 
-> Source code: [examples](https://github.com/mauve/Mauve.Cli/tree/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/examples)
+> Source code: [examples](https://github.com/mauve/Mauve.Cli/tree/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/examples)
 
 Each example contains two small applications: `Declarative` uses generated
 command declarations; `Manual` builds the model directly. Each folder has

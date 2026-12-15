@@ -86,23 +86,23 @@ if (result.Outcome == ParseOutcome.Validated
   Declarative and Manual versions.
 - [XML documentation](docs/xml-documentation.md) — using XML comments for
   generated help.
-- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/0f9824e02c8b5cdfe36ef2b72360d5bfff4fd063/CONTRIBUTING.md) — repository setup and development
+- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/CONTRIBUTING.md) — repository setup and development
   workflow.
 
 ## Install
 
-Version 1.0.0 is available on NuGet.org for .NET 11. The next release will
-also include a .NET 10 runtime asset. Install `Mauve.Cli` for the explicit API:
+Version 1.1.0 is available on NuGet.org for .NET 10 and .NET 11.
+Install `Mauve.Cli` for the explicit API:
 
 ```sh
-dotnet add package Mauve.Cli --version 1.0.0
+dotnet add package Mauve.Cli --version 1.1.0
 ```
 
 For the declarative API, install the generator package instead; it depends
 on the matching runtime version:
 
 ```sh
-dotnet add package Mauve.Cli.Generators --version 1.0.0
+dotnet add package Mauve.Cli.Generators --version 1.1.0
 ```
 
 The runtime package supports .NET 10 and .NET 11. Union declarations and
