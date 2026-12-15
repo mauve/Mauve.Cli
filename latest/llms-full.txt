@@ -2,7 +2,7 @@
 
 > Mauve.Cli is a typed, NativeAOT-compatible command-line parsing and invocation library for .NET 10 and .NET 11. Commands are declared with C# attributes and a build-time source generator (declarative API), or built directly with `CommandBuilder` and definition objects (explicit API). Both share one parser, converter, validation, help and invocation runtime.
 
-This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Cli; most mistakes come from assuming System.CommandLine-style or reflection-based behavior. The linked pages describe the same version as this file. A single-file version with full guides, example sources and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Cli/1.1.0/llms-full.txt).
+This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Cli; most mistakes come from assuming System.CommandLine-style or reflection-based behavior. The linked pages describe the same version as this file. A single-file version with full guides, example sources and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Cli/1.2.0/llms-full.txt).
 
 ## Rules for correct usage
 
@@ -32,40 +32,41 @@ This file is for AI coding agents. Read the rules below before writing or review
 
 ## Docs
 
-- [README](https://mauve.github.io/Mauve.Cli/1.1.0/README.md): installation and minimal declarative and explicit examples.
-- [Features guide](https://mauve.github.io/Mauve.Cli/1.1.0/FEATURES.md): every capability, with grammar, semantics and limitations.
-- [Documentation site](https://mauve.github.io/Mauve.Cli/1.1.0/): rendered guides and API reference.
+- [README](https://mauve.github.io/Mauve.Cli/1.2.0/README.md): installation and minimal declarative and explicit examples.
+- [Features guide](https://mauve.github.io/Mauve.Cli/1.2.0/FEATURES.md): every capability, with grammar, semantics and limitations.
+- [XML documentation guide](https://mauve.github.io/Mauve.Cli/1.2.0/docs/xml-documentation.md): how XML comments become generated help.
+- [Documentation site](https://mauve.github.io/Mauve.Cli/1.2.0/): rendered guides and API reference.
 
 ## Examples
 
 Each example has a Declarative and a Manual (explicit API) project with identical behavior.
 
-- [Examples index](https://mauve.github.io/Mauve.Cli/1.1.0/examples/README.md)
-- [Hello](https://mauve.github.io/Mauve.Cli/1.1.0/examples/01-Hello/README.md): minimal command and entry point.
-- [Commands](https://mauve.github.io/Mauve.Cli/1.1.0/examples/02-Commands/README.md): child commands and aliases.
-- [Values](https://mauve.github.io/Mauve.Cli/1.1.0/examples/03-Values/README.md) and [Value shapes](https://mauve.github.io/Mauve.Cli/1.1.0/examples/04-ValueShapes/README.md): options, positionals, flags, optional values and collections.
-- [Validation](https://mauve.github.io/Mauve.Cli/1.1.0/examples/05-Validation/README.md): validation attributes and cross-value validation.
-- [Option scope](https://mauve.github.io/Mauve.Cli/1.1.0/examples/07-OptionScope/README.md) and [Option packs](https://mauve.github.io/Mauve.Cli/1.1.0/examples/08-OptionPacks/README.md): global options and reusable option groups.
-- [Exception handling](https://mauve.github.io/Mauve.Cli/1.1.0/examples/16-ExceptionHandling/README.md): exit codes and safe error messages.
-- [File utilities](https://mauve.github.io/Mauve.Cli/1.1.0/examples/00-FileUtilities/README.md): a complete application combining most features.
+- [Examples index](https://mauve.github.io/Mauve.Cli/1.2.0/examples/README.md)
+- [Hello](https://mauve.github.io/Mauve.Cli/1.2.0/examples/01-Hello/README.md): minimal command and entry point.
+- [Commands](https://mauve.github.io/Mauve.Cli/1.2.0/examples/02-Commands/README.md): child commands and aliases.
+- [Values](https://mauve.github.io/Mauve.Cli/1.2.0/examples/03-Values/README.md) and [Value shapes](https://mauve.github.io/Mauve.Cli/1.2.0/examples/04-ValueShapes/README.md): options, positionals, flags, optional values and collections.
+- [Validation](https://mauve.github.io/Mauve.Cli/1.2.0/examples/05-Validation/README.md): validation attributes and cross-value validation.
+- [Option scope](https://mauve.github.io/Mauve.Cli/1.2.0/examples/07-OptionScope/README.md) and [Option packs](https://mauve.github.io/Mauve.Cli/1.2.0/examples/08-OptionPacks/README.md): global options and reusable option groups.
+- [Exception handling](https://mauve.github.io/Mauve.Cli/1.2.0/examples/16-ExceptionHandling/README.md): exit codes and safe error messages.
+- [File utilities](https://mauve.github.io/Mauve.Cli/1.2.0/examples/00-FileUtilities/README.md): a complete application combining most features.
 
 ## API reference
 
-- [Mauve.Cli.Declarations](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Declarations.html): attributes for the declarative API.
-- [Mauve.Cli.Definitions](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Definitions.html): `CommandBuilder`, `OptionDefinition`, `PositionalDefinition`, `CommandModel`.
-- [Mauve.Cli.Invocation](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Invocation.html): `CliInvoker`, `CliHostOptionsBuilder`, `CommandInvocationContext`.
-- [Mauve.Cli.Parsing](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Parsing.html): `CliParser`, `ParseResult`, `CliValue<T>`.
-- [Mauve.Cli.Validation](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Validation.html), [Conversion](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Conversion.html), [Completion](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Completion.html), [Help](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Help.html)
+- [Mauve.Cli.Declarations](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Declarations.html): attributes for the declarative API.
+- [Mauve.Cli.Definitions](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Definitions.html): `CommandBuilder`, `OptionDefinition`, `PositionalDefinition`, `CommandModel`.
+- [Mauve.Cli.Invocation](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Invocation.html): `CliInvoker`, `CliHostOptionsBuilder`, `CommandInvocationContext`.
+- [Mauve.Cli.Parsing](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Parsing.html): `CliParser`, `ParseResult`, `CliValue<T>`.
+- [Mauve.Cli.Validation](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Validation.html), [Conversion](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Conversion.html), [Completion](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Completion.html), [Help](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Help.html)
 
 ## Optional
 
-- [Changelog](https://mauve.github.io/Mauve.Cli/1.1.0/CHANGELOG.md)
-- [All examples](https://mauve.github.io/Mauve.Cli/1.1.0/examples/README.md)
+- [Changelog](https://mauve.github.io/Mauve.Cli/1.2.0/CHANGELOG.md)
+- [All examples](https://mauve.github.io/Mauve.Cli/1.2.0/examples/README.md)
 - [Source repository](https://github.com/mauve/Mauve.Cli)
 
 # Full documentation
 
-The sections below contain the guides, example READMEs, complete example sources and a public API summary for Mauve.Cli 1.1.0. Links point to https://mauve.github.io/Mauve.Cli/1.1.0/.
+The sections below contain the guides, example READMEs, complete example sources and a public API summary for Mauve.Cli 1.2.0. Links point to https://mauve.github.io/Mauve.Cli/1.2.0/.
 
 ---
 
@@ -77,6 +78,19 @@ Mauve.Cli is a .NET library for building typed command-line applications.
 Describe commands with C# attributes and use the source generator, or build
 the command model directly in C#. Both approaches use the same parser and
 runtime.
+
+📖 **Documentation:** <https://mauve.github.io/Mauve.Cli/> — guides, examples
+and API reference for the latest release and every published version.
+
+> [!IMPORTANT]
+> **AI coding agents:** before writing or reviewing code that uses Mauve.Cli,
+> read [`llms.txt`](https://mauve.github.io/Mauve.Cli/latest/llms.txt). It lists
+> the rules for using the API as intended and links to the relevant guides.
+> [`llms-full.txt`](https://mauve.github.io/Mauve.Cli/latest/llms-full.txt)
+> contains the complete guides, example sources and a public API summary in a
+> single file. Replace `latest` with a version, such as `1.1.0`, to match the
+> package version you use. Each NuGet package also contains `llms.txt` for its
+> exact version.
 
 ## Try a command
 
@@ -91,7 +105,7 @@ dotnet run --project examples/02-Commands/Declarative -- --help-tree
 
 The first two run a minimal command using each API. The latter commands run a
 child command by alias and display the command tree. See the [Commands
-example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/02-Commands/README.md) for more.
+example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/02-Commands/README.md) for more.
 
 ## Define a command
 
@@ -138,27 +152,31 @@ if (result.Outcome == ParseOutcome.Validated
 
 ## Explore
 
-- [Features](https://mauve.github.io/Mauve.Cli/1.1.0/FEATURES.md) — a user-facing guide to what the library can do,
+- [Documentation site](https://mauve.github.io/Mauve.Cli/) — the guides below
+  and the API reference, published for each release.
+- [Features](https://mauve.github.io/Mauve.Cli/1.2.0/FEATURES.md) — a user-facing guide to what the library can do,
   with runnable commands and links to the matching examples.
-- [Examples](https://mauve.github.io/Mauve.Cli/1.1.0/examples/README.md) — all example applications, each with
+- [Examples](https://mauve.github.io/Mauve.Cli/1.2.0/examples/README.md) — all example applications, each with
   Declarative and Manual versions.
-- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/v1.1.0/CONTRIBUTING.md) — repository setup and development
+- [XML documentation](https://mauve.github.io/Mauve.Cli/1.2.0/docs/xml-documentation.md) — using XML comments for
+  generated help.
+- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/v1.2.0/CONTRIBUTING.md) — repository setup and development
   workflow.
 
 ## Install
 
-Version 1.0.0 is available on NuGet.org for .NET 11. The next release will
-also include a .NET 10 runtime asset. Install `Mauve.Cli` for the explicit API:
+Version 1.1.0 is available on NuGet.org for .NET 10 and .NET 11.
+Install `Mauve.Cli` for the explicit API:
 
 ```sh
-dotnet add package Mauve.Cli --version 1.0.0
+dotnet add package Mauve.Cli --version 1.1.0
 ```
 
 For the declarative API, install the generator package instead; it depends
 on the matching runtime version:
 
 ```sh
-dotnet add package Mauve.Cli.Generators --version 1.0.0
+dotnet add package Mauve.Cli.Generators --version 1.1.0
 ```
 
 The runtime package supports .NET 10 and .NET 11. Union declarations and
@@ -181,8 +199,8 @@ Source: FEATURES.md
 This guide describes the choices available when building a typed command-line
 application with Mauve.Cli. The commands run from the repository root with the
 .NET 11 SDK. Each example links to the project and source that demonstrate it.
-Mauve.Cli 1.0.0 is available on NuGet.org; see the
-[installation instructions](https://mauve.github.io/Mauve.Cli/1.1.0/index.md#install).
+Mauve.Cli 1.1.0 is available on NuGet.org; see the
+[installation instructions](https://mauve.github.io/Mauve.Cli/1.2.0/index.md#install).
 
 ## Define a command
 
@@ -211,7 +229,7 @@ dotnet run --project examples/01-Hello/Declarative
 dotnet run --project examples/01-Hello/Manual
 ```
 
-See the [Hello example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/01-Hello/README.md).
+See the [Hello example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/01-Hello/README.md).
 
 ## Build commands users can navigate
 
@@ -234,8 +252,8 @@ dotnet run --project examples/02-Commands/Declarative -- hi Ada
 dotnet run --project examples/02-Commands/Declarative -- --help-tree
 ```
 
-See the [Commands example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/02-Commands/README.md) for aliases and
-child commands, and the [Values example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/03-Values/README.md) for a
+See the [Commands example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/02-Commands/README.md) for aliases and
+child commands, and the [Values example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/03-Values/README.md) for a
 dash-prefixed positional value.
 
 ## Choose how options and arguments consume input
@@ -300,7 +318,7 @@ OptionDefinition tags = new(
     isRequired: true);
 ```
 
-The [Value shapes example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/04-ValueShapes/README.md) demonstrates
+The [Value shapes example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/04-ValueShapes/README.md) demonstrates
 `RepeatedSingleCollection` in both APIs. Its command accepts:
 
 ```sh
@@ -338,7 +356,7 @@ exception.
   `--filter=recent`). A bare occurrence needs a declared bare-value policy;
   it does not consume the next word. Generated declarations support the
   nullable bare-null policy; the explicit `OptionDefinition` API also supports
-  a bare constant or factory. The [Value shapes example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/04-ValueShapes/README.md)
+  a bare constant or factory. The [Value shapes example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/04-ValueShapes/README.md)
   shows a bare nullable `--filter` producing null, distinct from absence.
 - `Counting` is an explicit mode for `int` or `int?`. Each bare occurrence
   increments the count from zero: `-v -v` and `-vv` both produce two.
@@ -361,8 +379,8 @@ dotnet run --project examples/14-ShortOptions/Declarative -- -vvaf
 dotnet run --project examples/03-Values/Declarative -- show -c 3 --enabled -- -Ada
 ```
 
-See the [Short options example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/14-ShortOptions/README.md) for
-counting and clusters, and the [Values example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/03-Values/README.md)
+See the [Short options example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/14-ShortOptions/README.md) for
+counting and clusters, and the [Values example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/03-Values/README.md)
 for named and positional values.
 
 ## Convert values to useful C# types
@@ -375,7 +393,7 @@ date/time types such as `DateOnly`, `TimeOnly`, `DateTimeOffset`, and
 dates use documented ISO-like forms, and numeric parsing is invariant by
 default. A host can opt into a numeric culture to change the decimal
 separator; it does not enable grouping or otherwise relax the accepted
-formats. The [Built-in types example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/12-BuiltInTypes/README.md)
+formats. The [Built-in types example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/12-BuiltInTypes/README.md)
 lists every built-in type and its accepted input format.
 
 Path types represent lexical paths; conversion does not check the filesystem
@@ -398,9 +416,9 @@ dotnet run --project examples/12-BuiltInTypes/Declarative -- time --date 2026-11
 dotnet run --project examples/13-CustomConverters/Declarative -- --code B-42 --mask 0xFF --count 10 B-9
 ```
 
-See the [Built-in types example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/12-BuiltInTypes/README.md) for
+See the [Built-in types example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/12-BuiltInTypes/README.md) for
 supported formats and nullable, collection, and union values. The [Custom
-converters example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/13-CustomConverters/README.md) contrasts type
+converters example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/13-CustomConverters/README.md) contrasts type
 registration with an option-specific override.
 
 ## Set defaults, requiredness, and validation
@@ -441,9 +459,9 @@ dotnet run --project examples/05-Validation/Declarative -- --tag=ok
 dotnet run --project examples/05-Validation/Declarative -- --tag=ok --limit=21
 ```
 
-See the [Validation example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/05-Validation/README.md) for scalar,
+See the [Validation example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/05-Validation/README.md) for scalar,
 item, collection, and cross-value validation. The [Option sources
-example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/15-OptionSources/README.md) shows value provenance.
+example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/15-OptionSources/README.md) shows value provenance.
 
 ## Show help and useful errors
 
@@ -459,6 +477,13 @@ visibility settings, XML documentation, and inert command examples. XML
 summaries and remarks provide default descriptions; explicit attribute
 values override them. Generated help can include shell code examples from
 XML documentation; other XML example text remains documentation. The
+generator also supports XML line breaks, lists, code blocks and links in
+descriptions, and exposes sanitized structured metadata to custom renderers.
+An option or positional's `<value>` supplies its description when `<summary>`
+is absent, `<inheritdoc>` can reuse compilation-provided documentation, and
+`<include>` can reuse enrolled project-local XML files.
+The [XML documentation guide](https://mauve.github.io/Mauve.Cli/1.2.0/docs/xml-documentation.md) describes
+the supported syntax and its limitations. The
 explicit `CommandBuilder.AddExample` method adds a single-line help example.
 A standalone `$0` in a help example can be replaced with the executable
 display name. Examples are display text: they are never parsed or run. Hosts
@@ -485,8 +510,8 @@ dotnet run --project examples/06-HelpAndErrors/Declarative -- --cont=4
 dotnet run --project examples/11-XmlDocumentation/Declarative -- item add --help
 ```
 
-See [Help and errors](https://mauve.github.io/Mauve.Cli/1.1.0/examples/06-HelpAndErrors/README.md) for diagnostics and
-suggestions, and [XML documentation](https://mauve.github.io/Mauve.Cli/1.1.0/examples/11-XmlDocumentation/README.md)
+See [Help and errors](https://mauve.github.io/Mauve.Cli/1.2.0/examples/06-HelpAndErrors/README.md) for diagnostics and
+suggestions, and [XML documentation](https://mauve.github.io/Mauve.Cli/1.2.0/examples/11-XmlDocumentation/README.md)
 for generated help descriptions and invocation examples.
 
 ## Reuse option groups and control their scope
@@ -513,8 +538,8 @@ dotnet run --project examples/08-OptionPacks/Declarative -- fetch --endpoint htt
 dotnet run --project examples/07-OptionScope/Declarative -- --environment=dev show --brief
 ```
 
-See [Option packs](https://mauve.github.io/Mauve.Cli/1.1.0/examples/08-OptionPacks/README.md) and
-[Option scope](https://mauve.github.io/Mauve.Cli/1.1.0/examples/07-OptionScope/README.md) for composition and
+See [Option packs](https://mauve.github.io/Mauve.Cli/1.2.0/examples/08-OptionPacks/README.md) and
+[Option scope](https://mauve.github.io/Mauve.Cli/1.2.0/examples/07-OptionScope/README.md) for composition and
 inherited-option placement.
 
 ## Read option values from the environment
@@ -550,9 +575,9 @@ name instead and does not add the prefix.
 SOURCE_REGION=west dotnet run --project examples/15-OptionSources/Declarative -- --profile local
 ```
 
-See the [Option sources example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/15-OptionSources/README.md) for
+See the [Option sources example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/15-OptionSources/README.md) for
 default, environment, and explicit origins. The [File utilities
-example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/00-FileUtilities/README.md) also uses environment-backed
+example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/00-FileUtilities/README.md) also uses environment-backed
 settings.
 
 ## Run directives before a command
@@ -578,8 +603,8 @@ dotnet run --project examples/10-Directives/Declarative -- '[notice]' run
 dotnet run --project examples/13-CustomConverters/Declarative -- '[audit:B-7' '0x0F]' --code B-42 --mask 0xFF --count 10 B-9
 ```
 
-See [Directives](https://mauve.github.io/Mauve.Cli/1.1.0/examples/10-Directives/README.md) and
-[Custom converters](https://mauve.github.io/Mauve.Cli/1.1.0/examples/13-CustomConverters/README.md) for generated
+See [Directives](https://mauve.github.io/Mauve.Cli/1.2.0/examples/10-Directives/README.md) and
+[Custom converters](https://mauve.github.io/Mauve.Cli/1.2.0/examples/13-CustomConverters/README.md) for generated
 and explicit directive definitions.
 
 ## Offer command and value completion
@@ -608,8 +633,8 @@ dotnet run --project examples/09-Completion/Declarative -- --demo-completion
 dotnet run --project examples/09-Completion/Declarative -- '[completion:bash]'
 ```
 
-See the [Completion example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/09-Completion/README.md) for the core
-engine and shell registration. The [Validation example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/05-Validation/README.md)
+See the [Completion example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/09-Completion/README.md) for the core
+engine and shell registration. The [Validation example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/05-Validation/README.md)
 shows allowed-value suggestions.
 
 ## Run handlers and control errors
@@ -637,12 +662,29 @@ invocation result and does not apply these exception mappings. Direct
 `CliParser.Parse` parses only the supplied argument vector; it does not read
 environment variables.
 
+For application dependencies, pass an `IServiceProvider` to `CliHostOptions`
+or `CliHostOptionsBuilder.WithServices`. A handler receives the same
+per-invocation host configuration through `CommandInvocationContext`, including
+`StandardOutput`, `StandardError`, `CancellationToken`, and typed service
+lookups. Providers and writers are caller-owned; the library does not dispose
+or share them across invocations. This keeps declarative binding, parsing,
+help, and dispatch while avoiding static or ambient invocation state.
+Generated command constructors and `[CliHandler]` methods can receive typed
+services automatically, marked with `[FromService]` or the standard MVC
+`[FromServices]` attribute when preferred. Use the standard
+`FromKeyedServicesAttribute("stdout")` or `("stderr")` parameter form for the
+configured writers, or supply exact custom names for a caller-owned
+`IKeyedServiceProvider`, such as the standard Microsoft DI provider.
+
 ```sh
 dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=missing
+dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
 ```
 
-See the [Exception handling example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/16-ExceptionHandling/README.md)
-for direct exit errors, central mappings, and a custom renderer.
+See the [Exception handling example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/16-ExceptionHandling/README.md)
+for direct exit errors, central mappings, and a custom renderer. See the
+[Invocation host services example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/18-InvocationHostServices/README.md)
+for invocation-local writers, cancellation and application services.
 
 ## Dispatch one executable to multiple commands
 
@@ -667,7 +709,7 @@ ln -s multicall-declarative smurf
 ./smurf Ada
 ```
 
-See the [Multicall example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/17-Multicall/README.md) for root
+See the [Multicall example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/17-Multicall/README.md) for root
 aliases, mapped child paths, and its Manual counterpart.
 
 ## Publish trimmed or as NativeAOT
@@ -682,13 +724,13 @@ systems and processor architectures are not yet verified.
 bash scripts/verify-aot.sh
 ```
 
-See the [Commands example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/02-Commands/README.md) and [AOT feature
-specification](https://github.com/mauve/Mauve.Cli/blob/v1.1.0/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
+See the [Commands example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/02-Commands/README.md) and [AOT feature
+specification](https://github.com/mauve/Mauve.Cli/blob/v1.2.0/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
 support check.
 
 ## Try a complete sample application
 
-The [File utilities example](https://mauve.github.io/Mauve.Cli/1.1.0/examples/00-FileUtilities/README.md) combines
+The [File utilities example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/00-FileUtilities/README.md) combines
 commands, aliases, typed values, validation, converters, environment binding,
 help, directives, completion, safe errors, and multicall dispatch. Copying
 changes files by default; use `--dry-run` to preview:
@@ -696,6 +738,291 @@ changes files by default; use `--dry-run` to preview:
 ```sh
 dotnet run --project examples/00-FileUtilities/Declarative -- copy ./README.md ./copy.md --dry-run
 ```
+
+---
+
+Source: docs/xml-documentation.md
+
+# XML documentation in generated help
+
+The source generator reads XML documentation at build time for declarative
+commands, options, positional arguments and option packs. It emits structured
+metadata, ordinary model descriptions and example strings; it does not read
+XML at runtime.
+The [XML documentation example](https://mauve.github.io/Mauve.Cli/1.2.0/examples/11-XmlDocumentation/README.md)
+shows generated and explicit models.
+
+## Metadata sources
+
+| Declaration | XML source | Model metadata |
+| --- | --- | --- |
+| `[CliCommand]` | `<summary>` / `<remarks>` | Description / LongDescription |
+| `[CliOption]` or `[CliArgument]` property | `<summary>`, otherwise `<value>` | Description |
+| `[CliOptionPack]` | `<summary>` / `<remarks>` | Title / Description |
+
+An explicitly supplied attribute value takes precedence, including `""` or
+`null`. An empty `<summary>` also takes precedence over `<value>`. Without
+either element, the inferred metadata is `null`.
+
+```csharp
+/// <summary>Manage reports.</summary>
+/// <remarks>Generate a report.<para>Use --help for the available options.</para></remarks>
+[CliCommand("reports", IsRoot = true)]
+public partial class ReportsCommand
+{
+    /// <value>Path to the report.</value>
+    [CliOption]
+    public string? Output { get; init; }
+}
+```
+
+Illustrative help excerpt:
+
+```text
+  Manage reports.
+
+  Generate a report.
+  Use --help for the available options.
+
+Options:
+  --output <value>  Path to the report.
+```
+
+## Text and formatting
+
+The generator preserves recognized tags in immutable structured metadata and
+derives plain-text descriptions from that metadata. Whitespace inside each
+description line is normalized. XML entities such as `&amp;` and `&lt;` are
+decoded.
+
+| Syntax | Result in a description |
+| --- | --- |
+| `<para>text</para>` | Text separated by line breaks |
+| `<br/>` | A line break |
+| `<list type="bullet">` | Entries prefixed with `-` |
+| `<list type="number">` | Entries prefixed with `1.`, `2.`, and so on |
+| `<list type="table">` | Header and items as separate lines |
+| `<term>` and `<description>` in a list entry | `term: description` |
+| `<c>`, `<b>`, `<i>`, `<u>` and `<tt>` | Child text without styling |
+| `<code>` | A separate indented block with relative indentation and line breaks preserved |
+| `<see>`, `<seealso>`, `<paramref>`, `<typeparamref>` and `<a>` | Child text, or the first available `langword`, `name`, `cref`, or `href` attribute |
+| Other nested tags | Child text without special formatting |
+
+For a `cref` fallback, Roslyn's documentation ID prefix, such as `T:`, is
+removed. Link targets are displayed as inert text when there is no label; they
+are not opened. A top-level `<seealso>` or method-specific tag such as
+`<returns>`, `<param>`, or `<exception>` does not become a help section.
+
+The recognized top-level sections are `<summary>`, `<remarks>`, `<value>`,
+`<returns>`, `<param>`, `<typeparam>`, `<exception>`, `<safety>`,
+`<example>`, and `<seealso>`. Their `name`, `cref`, `href`, `langword`,
+`language`, and list `type` attributes are retained where applicable. These
+sections remain separate; the built-in renderer does not add parameter,
+return, exception, safety, non-shell example, or related-reference sections.
+Unknown nested tags contribute their child text without gaining a typed
+node. `<tt>` is supported for compatibility even though it is deprecated.
+
+```csharp
+/// <remarks>
+/// Choose an output format:
+/// <list type="bullet">
+///   <item><term>text</term><description>Human-readable output.</description></item>
+///   <item><term>json</term><description>Machine-readable output.</description></item>
+/// </list>
+/// More information: <see href="https://example.com"/>.
+/// </remarks>
+```
+
+Illustrative help excerpt:
+
+```text
+  Choose an output format:
+
+  - text: Human-readable output.
+  - json: Machine-readable output.
+
+  More information: https://example.com.
+```
+
+Help projection removes terminal control and bidi-control characters before
+display. Text is wrapped to the configured help width; no ANSI or Markdown
+formatting is interpreted.
+
+## Shell examples
+
+Each `<example><code>...</code></example>` on a command is an invocation
+example if the code element has no `language`, or has `language="shell"`
+(case-insensitive). A shell example must contain one nonempty line and no
+nested elements. Other languages remain documentation and are not added to
+help. Multiple shell examples keep their order.
+
+```csharp
+/// <example><code>$0 --help</code></example>
+/// <example><code language="shell">reports --output report.txt</code></example>
+/// <example><code language="csharp">new ReportsCommand();</code></example>
+```
+
+Illustrative help excerpt with `reports` as the executable name:
+
+```text
+Examples:
+  reports --help
+  reports --output report.txt
+```
+
+Examples are inert display text, never executed. Standalone `$0` denotes the
+displayed executable name; help can add missing canonical command ancestors.
+See the [example tutorial](https://mauve.github.io/Mauve.Cli/1.2.0/examples/11-XmlDocumentation/README.md) for
+details.
+
+## Structured metadata
+
+Generated commands, options, arguments and packs expose a `Documentation`
+property containing immutable `CliDocumentation` sections. The section and
+node kinds include summaries, remarks, values, examples, member sections,
+lists, formatting and references. `CliDocumentation.GetText` flattens the
+first section of a requested kind using the same rules as generated
+descriptions.
+
+Explicit models can construct `DocumentationNode` trees and assign
+`CliDocumentation` to builders and definitions. Their existing description
+properties remain independent and should also be supplied when needed.
+`HelpDocument` exposes a sanitized structured projection for custom
+renderers; documentation for sensitive options and arguments is suppressed.
+Command handlers have separate `HandlerDocumentation` metadata on the
+builder, definition and help projection; their member sections and examples
+are not added to built-in command help.
+Only HTTP(S), mail and relative link targets are retained. The built-in text
+renderer renders structured command summaries and remarks, including nested
+lists and code blocks, when they match their plain-text descriptions. An
+explicit description override wins. Additional member sections are not
+rendered.
+
+For an explicit model, construct the same metadata without XML:
+
+```csharp
+using Mauve.Cli.Definitions;
+using Mauve.Cli.Documentation;
+
+CliDocumentation docs = new([
+    new DocumentationNode(DocumentationNodeKind.Summary, children: [
+        new DocumentationNode(DocumentationNodeKind.Text, text: "Manage reports.")
+    ])
+]);
+CommandBuilder command = new("reports") {
+    Documentation = docs,
+    Description = docs.GetText(DocumentationNodeKind.Summary)
+};
+```
+
+Illustrative help excerpt:
+
+```text
+  Manage reports.
+```
+
+`DocumentationNode` and `CliDocumentation` copy their input collections.
+They contain inert data and use no runtime XML reader or reflection. A custom
+renderer should consume the sanitized `HelpDocument` projection rather than
+raw model metadata: control and bidi characters are removed, sensitive option
+and argument documentation is withheld, and unsafe links are discarded.
+
+## Inherited documentation
+
+Use `<inheritdoc/>` on a command or option/argument property to reuse
+documentation from an overridden member, a base type, or an implemented
+interface. More specific base declarations precede their ancestors, and base
+declarations precede interfaces. Local XML elements override inherited
+elements with the same tag and `name` or `cref`.
+
+You can select a source with `cref` and filter its XML using `path`:
+
+```csharp
+/// <summary>Show status.</summary>
+/// <remarks>Report the current state.</remarks>
+public interface IStatus { }
+
+/// <inheritdoc cref="IStatus" path="/remarks"/>
+/// <summary>Status command.</summary>
+[CliCommand("status", IsRoot = true)]
+public partial class StatusCommand : IStatus { }
+```
+
+Illustrative help excerpt:
+
+```text
+  Status command.
+
+  Report the current state.
+```
+
+An inline `<inheritdoc/>` inserts the contents of the corresponding inherited
+element. The generator limits inheritance depth, processed nodes and XML size;
+cycles, missing sources, invalid paths and empty selections report `MCLI002`.
+
+## Limitations and errors
+
+### Included documentation
+
+Enable XML documentation parsing and enroll each included `.xml` file in the
+project:
+
+```xml
+<PropertyGroup>
+  <GenerateDocumentationFile>true</GenerateDocumentationFile>
+</PropertyGroup>
+<ItemGroup>
+  <AdditionalFiles Include="docs/commands.xml" />
+</ItemGroup>
+```
+
+```csharp
+/// <include file="docs/commands.xml" path="/doc/command/*"/>
+[CliCommand("reports", IsRoot = true)]
+public partial class ReportsCommand { }
+```
+
+If `docs/commands.xml` contains
+`<doc><command><summary>Manage reports.</summary></command></doc>`, an
+illustrative help excerpt is:
+
+```text
+  Manage reports.
+```
+
+The path is relative to the source file; a nested include is relative to its
+containing XML file. Each file must be enrolled, be inside the project, and
+have no symlink or reparse-point components below the project root. XPath
+must select XML nodes. Missing, duplicate, malformed, oversized, cyclic,
+outside-project, symlinked or unenrolled inputs report `MCLI002` and suppress
+generation. Ambiguous identical include declarations in partial files in
+different directories also fail rather than choosing a directory.
+
+The generator package supplies build-transitive assets that snapshot enrolled
+XML inputs into the intermediate output directory and track their content for
+rebuilds. The build host, project and intermediate directory must be trusted
+and protected against untrusted writers; hash checks do not make a hostile
+build directory a sandbox. Project references to the generator instead of the package must
+explicitly import its `.props` and `.targets`, as the
+[example project](https://github.com/mauve/Mauve.Cli/blob/v1.2.0/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
+does. Snapshots on Unix are owner-only; on Windows they inherit the
+intermediate directory's ACL. Ensure that directory is appropriately protected.
+Linux is tested; Windows and macOS include handling is not yet verified.
+The generator reads only verified snapshots and does not access the network.
+The C# compiler's separate XML documentation emission can process its own
+includes independently of these generator restrictions; do not rely on the
+generator as a sandbox for compiler or other build tasks.
+
+### Other limitations
+
+Other top-level documentation tags do not automatically become CLI descriptions.
+The explicit model uses its own builder and definition metadata; it does not
+parse XML comments.
+
+Documentation must be well-formed XML. DTDs and external entity resolution
+are prohibited. Invalid XML or an invalid shell example reports `MCLI002` and
+prevents generation of the affected root. Check the declaration's XML and
+ensure each shell example is a single nonempty line without nested markup.
 
 ---
 
@@ -708,6 +1035,51 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-15
+
+### Added
+
+- Invocation-local host services in declarative and explicit handlers:
+  `CliHostOptions` and `CliHostOptionsBuilder` can supply a caller-owned
+  `IServiceProvider`, while `CommandInvocationContext` exposes the configured
+  output/error writers, cancellation token, and typed service lookups without
+  static or ambient state. Generated constructors and `[CliHandler]` methods
+  also accept typed services and standard keyed
+  `FromKeyedServicesAttribute` parameters plus Mauve `FromServiceAttribute`
+  and MVC `FromServicesAttribute`; `"stdout"` and `"stderr"` resolve the
+  configured invocation writers, and custom keys use the standard
+  `IKeyedServiceProvider`. The invocation host-services example
+  covers both generated and manual command models.
+- Exact canonical or alias lookup for effective inherited options through
+  `CommandInvocationContext`, with existing owner/definition lookup and
+  provenance preserved.
+- Structured XML documentation metadata for generated and explicit command
+  models and sanitized custom help renderers, including lists, code, links,
+  member sections, and separate handler documentation.
+- Bounded `<inheritdoc>` and enrolled project-local `<include>` expansion for
+  generated documentation, with `MCLI002` diagnostics for invalid reuse.
+  Include handling has been verified on Linux; Windows and macOS remain
+  unverified.
+- An [XML documentation guide](https://mauve.github.io/Mauve.Cli/1.2.0/docs/xml-documentation.md) and expanded
+  declarative and manual examples.
+- A versioned documentation site at <https://mauve.github.io/Mauve.Cli/> with
+  guides, examples and API reference for each release, `latest` and a `main`
+  preview.
+- `llms.txt` and `llms-full.txt` for AI coding agents, published with the site
+  and linked from the README. Both packages contain `llms.txt` with links for
+  their exact version.
+
+### Changed
+
+- Upgrade Mauve.Governance and derive NuGet package release notes from the
+  versioned changelog.
+- Upgrade Mauve.Governance to 0.22.0: import MTP and NativeAOT test reports
+  with the pinned Tool as target-scoped evidence and use combined requirement
+  metadata in tests.
+- Render structured summaries and remarks with nested list and code layout;
+  preserve existing description APIs and explicit metadata overrides.
+- The package project URL now points to the documentation site.
 
 ## [1.1.0] - 2026-12-05
 
@@ -771,7 +1143,8 @@ Initial release of Mauve.Cli for .NET 11 and C# 15.
   per-requirement test evidence. Missing observations remain `NotObserved`;
   package publication is a separate release step.
 
-[Unreleased]: https://github.com/mauve/Mauve.Cli/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mauve/Mauve.Cli/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.2.0
 [1.1.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.1.0
 [1.0.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.0.0
 
@@ -787,24 +1160,25 @@ commands to run both versions.
 
 | Example | What it shows |
 | --- | --- |
-| [File utilities](https://mauve.github.io/Mauve.Cli/1.1.0/examples/00-FileUtilities/README.md) | A comprehensive file-tool application combining commands, typed options, validation, converters, environment binding, help, directives, completion, safe errors and multicall |
-| [Hello](https://mauve.github.io/Mauve.Cli/1.1.0/examples/01-Hello/README.md) | A minimal command and handler |
-| [Commands](https://mauve.github.io/Mauve.Cli/1.1.0/examples/02-Commands/README.md) | Child commands and aliases |
-| [Values](https://mauve.github.io/Mauve.Cli/1.1.0/examples/03-Values/README.md) | Options and positional arguments |
-| [Value shapes](https://mauve.github.io/Mauve.Cli/1.1.0/examples/04-ValueShapes/README.md) | Flags, optional values and collections |
-| [Validation](https://mauve.github.io/Mauve.Cli/1.1.0/examples/05-Validation/README.md) | Conversion, defaults and validation |
-| [Help and errors](https://mauve.github.io/Mauve.Cli/1.1.0/examples/06-HelpAndErrors/README.md) | Help, diagnostics and suggestions |
-| [Option scope](https://mauve.github.io/Mauve.Cli/1.1.0/examples/07-OptionScope/README.md) | Inherited and local options |
-| [Option packs](https://mauve.github.io/Mauve.Cli/1.1.0/examples/08-OptionPacks/README.md) | Reusable groups of options |
-| [Completion](https://mauve.github.io/Mauve.Cli/1.1.0/examples/09-Completion/README.md) | Suggestions and shell registration |
-| [Directives](https://mauve.github.io/Mauve.Cli/1.1.0/examples/10-Directives/README.md) | Custom and predefined directives |
-| [XML documentation](https://mauve.github.io/Mauve.Cli/1.1.0/examples/11-XmlDocumentation/README.md) | XML-derived help metadata, attribute overrides and invocation examples |
-| [Built-in types](https://mauve.github.io/Mauve.Cli/1.1.0/examples/12-BuiltInTypes/README.md) | Every built-in scalar, exact enum names, nullable values, collections and C# 15 unions |
-| [Custom converters](https://mauve.github.io/Mauve.Cli/1.1.0/examples/13-CustomConverters/README.md) | Type-level providers, definition-local overrides, custom positionals and directive values |
-| [Short options](https://mauve.github.io/Mauve.Cli/1.1.0/examples/14-ShortOptions/README.md) | Combined short options and explicitly counting options |
-| [Option sources](https://mauve.github.io/Mauve.Cli/1.1.0/examples/15-OptionSources/README.md) | Inspect whether each option came from a default, environment variable or argv |
-| [Exception handling](https://mauve.github.io/Mauve.Cli/1.1.0/examples/16-ExceptionHandling/README.md) | Direct exceptions, central mappings and a custom renderer with fluent host options |
-| [Multicall binary](https://mauve.github.io/Mauve.Cli/1.1.0/examples/17-Multicall/README.md) | Symlink-name dispatch to separate roots or an explicitly mapped child command |
+| [File utilities](https://mauve.github.io/Mauve.Cli/1.2.0/examples/00-FileUtilities/README.md) | A comprehensive file-tool application combining commands, typed options, validation, converters, environment binding, help, directives, completion, safe errors and multicall |
+| [Hello](https://mauve.github.io/Mauve.Cli/1.2.0/examples/01-Hello/README.md) | A minimal command and handler |
+| [Commands](https://mauve.github.io/Mauve.Cli/1.2.0/examples/02-Commands/README.md) | Child commands and aliases |
+| [Values](https://mauve.github.io/Mauve.Cli/1.2.0/examples/03-Values/README.md) | Options and positional arguments |
+| [Value shapes](https://mauve.github.io/Mauve.Cli/1.2.0/examples/04-ValueShapes/README.md) | Flags, optional values and collections |
+| [Validation](https://mauve.github.io/Mauve.Cli/1.2.0/examples/05-Validation/README.md) | Conversion, defaults and validation |
+| [Help and errors](https://mauve.github.io/Mauve.Cli/1.2.0/examples/06-HelpAndErrors/README.md) | Help, diagnostics and suggestions |
+| [Option scope](https://mauve.github.io/Mauve.Cli/1.2.0/examples/07-OptionScope/README.md) | Inherited and local options |
+| [Option packs](https://mauve.github.io/Mauve.Cli/1.2.0/examples/08-OptionPacks/README.md) | Reusable groups of options |
+| [Completion](https://mauve.github.io/Mauve.Cli/1.2.0/examples/09-Completion/README.md) | Suggestions and shell registration |
+| [Directives](https://mauve.github.io/Mauve.Cli/1.2.0/examples/10-Directives/README.md) | Custom and predefined directives |
+| [XML documentation](https://mauve.github.io/Mauve.Cli/1.2.0/examples/11-XmlDocumentation/README.md) | XML-derived help metadata, attribute overrides and invocation examples |
+| [Built-in types](https://mauve.github.io/Mauve.Cli/1.2.0/examples/12-BuiltInTypes/README.md) | Every built-in scalar, exact enum names, nullable values, collections and C# 15 unions |
+| [Custom converters](https://mauve.github.io/Mauve.Cli/1.2.0/examples/13-CustomConverters/README.md) | Type-level providers, definition-local overrides, custom positionals and directive values |
+| [Short options](https://mauve.github.io/Mauve.Cli/1.2.0/examples/14-ShortOptions/README.md) | Combined short options and explicitly counting options |
+| [Option sources](https://mauve.github.io/Mauve.Cli/1.2.0/examples/15-OptionSources/README.md) | Inspect whether each option came from a default, environment variable or argv |
+| [Exception handling](https://mauve.github.io/Mauve.Cli/1.2.0/examples/16-ExceptionHandling/README.md) | Direct exceptions, central mappings and a custom renderer with fluent host options |
+| [Multicall binary](https://mauve.github.io/Mauve.Cli/1.2.0/examples/17-Multicall/README.md) | Symlink-name dispatch to separate roots or an explicitly mapped child command |
+| [Invocation host services](https://mauve.github.io/Mauve.Cli/1.2.0/examples/18-InvocationHostServices/README.md) | Invocation-local writers, cancellation and application services |
 
 The focused examples print results without changing files or contacting
 services. **File utilities is the exception:** `copy` writes to the requested
@@ -918,11 +1292,11 @@ exception mappings, and multicall dispatch.
 It intentionally does not repeat inherited/global option scope, collection
 and nullable/union value shapes, exhaustive built-in scalar catalogs, every
 converter override shape, or the full diagnostics tour. See
-[Value shapes](https://mauve.github.io/Mauve.Cli/1.1.0/examples/04-ValueShapes/README.md),
-[Built-in types](https://mauve.github.io/Mauve.Cli/1.1.0/examples/12-BuiltInTypes/README.md),
-[Custom converters](https://mauve.github.io/Mauve.Cli/1.1.0/examples/13-CustomConverters/README.md),
-[Option scope](https://mauve.github.io/Mauve.Cli/1.1.0/examples/07-OptionScope/README.md), [Help and errors](https://mauve.github.io/Mauve.Cli/1.1.0/examples/06-HelpAndErrors/README.md), and
-[Multicall](https://mauve.github.io/Mauve.Cli/1.1.0/examples/17-Multicall/README.md) for focused treatments.
+[Value shapes](https://mauve.github.io/Mauve.Cli/1.2.0/examples/04-ValueShapes/README.md),
+[Built-in types](https://mauve.github.io/Mauve.Cli/1.2.0/examples/12-BuiltInTypes/README.md),
+[Custom converters](https://mauve.github.io/Mauve.Cli/1.2.0/examples/13-CustomConverters/README.md),
+[Option scope](https://mauve.github.io/Mauve.Cli/1.2.0/examples/07-OptionScope/README.md), [Help and errors](https://mauve.github.io/Mauve.Cli/1.2.0/examples/06-HelpAndErrors/README.md), and
+[Multicall](https://mauve.github.io/Mauve.Cli/1.2.0/examples/17-Multicall/README.md) for focused treatments.
 
 ---
 
@@ -1259,8 +1633,8 @@ Source: examples/11-XmlDocumentation/README.md
 # 11 - XML documentation and help examples
 
 The declarative application derives help metadata from XML comments. The manual
-application builds the equivalent metadata with descriptions and `AddExample`.
-Neither writes todo data or contacts services.
+application builds equivalent descriptions, structured nodes, handler metadata,
+and `AddExample` entries. Neither writes todo data or contacts services.
 
 ```sh
 dotnet run --project examples/11-XmlDocumentation/Declarative -- --help
@@ -1274,6 +1648,18 @@ Option and positional `<summary>` becomes their description. Pack `<summary>`
 becomes its title and `<remarks>` its description. Explicit attribute arguments
 win, including empty text or null; `--dry-run` therefore displays
 `Attribute description wins.` rather than its XML description.
+If an option or positional has no `<summary>`, its `<value>` is used instead.
+See the [XML documentation guide](https://mauve.github.io/Mauve.Cli/1.2.0/docs/xml-documentation.md) for
+supported inline tags, lists, and current limitations.
+
+The root summary comes from the enrolled `Declarative/docs.xml` file via
+`<include>`. The item command inherits its summary from `IItemDocumentation`. The add
+command demonstrates paragraphs, inline code, a line break, a link, a bullet
+list, a multiline code block and a related reference. Its handler's summary and
+return description are separate structured metadata: custom renderers can
+inspect `HelpDocument.HandlerDocumentation`, but built-in help omits them.
+The manual version constructs the equivalent `CliDocumentation` nodes and
+derives its long description with `GetText`.
 
 One invocation per `<example><code>...</code></example>` is a shell example by
 default. `language="shell"` states this explicitly. Other languages, including
@@ -1289,6 +1675,14 @@ Usage: <actual-executable> item add [OPTIONS] [category]
   Add a todo item.
 
   Attribute metadata overrides XML text when both are present.
+  Use --dry-run to preview.
+  Consult the guide.
+
+  - work: Work tasks.
+  - home: Personal tasks.
+
+      var item = "Buy milk";
+      Console.WriteLine(item);
 
 Examples:
   todo item add --text AAA
@@ -1552,7 +1946,7 @@ done
 Use `--help` to inspect the options, custom positional and audit directive.
 
 For persistent trimmed managed and NativeAOT publish/run verification of both
-pairs, use the [shared verification procedure](https://mauve.github.io/Mauve.Cli/1.1.0/examples/12-BuiltInTypes/README.md#publishrun-verification).
+pairs, use the [shared verification procedure](https://mauve.github.io/Mauve.Cli/1.2.0/examples/12-BuiltInTypes/README.md#publishrun-verification).
 It compares exact command/directive stdout, checks all five custom failure
 cases, and records source and compiled-output hashes without reporting these
 process smokes as MSTest/Governance test evidence.
@@ -1695,7 +2089,38 @@ Invalid paths, duplicate normalized executable names, and unmatched invocation
 names throw before any directive or handler runs. There is no fallback root.
 
 The repository gate runs this pair through actual symlinks after trimmed and
-NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/v1.1.0/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
+NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/v1.2.0/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
+
+---
+
+Source: examples/18-InvocationHostServices/README.md
+
+# 18 - Invocation host services
+
+Two applications show how a handler receives writer and application-service
+dependencies for one invocation. `Declarative` uses generated handler binding;
+`Manual` builds the same command model explicitly. The provider belongs to
+the host options and is not stored in static or ambient state.
+
+```sh
+dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
+dotnet run --project examples/18-InvocationHostServices/Manual -- Ada
+```
+
+Both print `Hello, Ada.` to the configured standard output and do not write
+to standard error. The manual example resolves its host service through
+`CommandInvocationContext.GetRequiredService<T>`. The context also exposes
+`StandardOutput`, `StandardError`, and `CancellationToken`.
+
+The declarative application additionally shows standard keyed DI injection:
+the command constructor receives a `GreetingService` registered under
+`"formal"` in Microsoft DI, and a `[CliHandler]` parameter uses
+`[FromKeyedServices("stdout")] TextWriter` to receive the configured
+invocation writer. `[FromService]` receives the unkeyed registration.
+
+The examples use caller-owned `StringWriter` instances and service providers.
+The library does not create, own, or dispose them, and concurrent invocations
+can receive different instances.
 
 ---
 
@@ -3865,14 +4290,32 @@ internal sealed partial class TodoCommand(OutputPack output)
 }
 
 /// <summary>Work with todo items.</summary>
+internal interface IItemDocumentation
+{
+}
+
+/// <inheritdoc cref="IItemDocumentation"/>
+/// <include file="docs.xml" path="/doc/member[@name='item']/*"/>
 [CliCommand]
 [CliChild<AddCommand>]
-internal sealed partial class ItemCommand
+internal sealed partial class ItemCommand : IItemDocumentation
 {
 }
 
 /// <summary>Add a todo item.</summary>
-/// <remarks>Attribute metadata overrides XML text when both are present.</remarks>
+/// <remarks>
+/// Attribute metadata overrides XML text when both are present.
+/// <para>Use <c>--dry-run</c> to preview.<br/>Consult the <a href="https://example.com/todo">guide</a>.</para>
+/// <list type="bullet">
+/// <item><term>work</term><description>Work tasks.</description></item>
+/// <item><term>home</term><description>Personal tasks.</description></item>
+/// </list>
+/// <code language="csharp">
+/// var item = "Buy milk";
+/// Console.WriteLine(item);
+/// </code>
+/// </remarks>
+/// <seealso href="https://example.com/todo"/>
 /// <example><code>add --text AAA</code></example>
 /// <example><code language="shell">$0 add --text "Buy milk" work</code></example>
 /// <example><code language="csharp">
@@ -3889,10 +4332,12 @@ internal sealed partial class AddCommand
     [CliOption(Description = "Attribute description wins.")]
     public bool DryRun { get; init; }
 
-    /// <summary>An optional category for the item.</summary>
+    /// <value>An optional category for the item.</value>
     [CliArgument(MinimumValues = 0)]
     public string? Category { get; init; }
 
+    /// <summary>Writes the selected item.</summary>
+    /// <returns>A successful exit code.</returns>
     [CliHandler]
     internal int Run()
     {
@@ -3924,6 +4369,7 @@ internal static class Program
 using System;
 using System.Threading.Tasks;
 using Mauve.Cli.Definitions;
+using Mauve.Cli.Documentation;
 using Mauve.Cli.Invocation;
 
 namespace XmlDocumentation.Manual;
@@ -3934,16 +4380,83 @@ internal static class Program
 
     private static CommandModel CreateModel()
     {
+        CliDocumentation addDocumentation = new(
+        [
+            new DocumentationNode(DocumentationNodeKind.Summary, children:
+                [new DocumentationNode(DocumentationNodeKind.Text, text: "Add a todo item.")]),
+            new DocumentationNode(DocumentationNodeKind.Remarks, children:
+            [
+                new DocumentationNode(DocumentationNodeKind.Text, text: "Attribute metadata overrides XML text when both are present."),
+                new DocumentationNode(DocumentationNodeKind.Paragraph, children:
+                [
+                    new DocumentationNode(DocumentationNodeKind.Text, text: "Use "),
+                    new DocumentationNode(DocumentationNodeKind.InlineCode, children:
+                        [new DocumentationNode(DocumentationNodeKind.Text, text: "--dry-run")]),
+                    new DocumentationNode(DocumentationNodeKind.Text, text: " to preview."),
+                    new DocumentationNode(DocumentationNodeKind.LineBreak),
+                    new DocumentationNode(DocumentationNodeKind.Text, text: "Consult the "),
+                    new DocumentationNode(DocumentationNodeKind.Link, link: "https://example.com/todo", children:
+                        [new DocumentationNode(DocumentationNodeKind.Text, text: "guide")]),
+                    new DocumentationNode(DocumentationNodeKind.Text, text: ".")
+                ]),
+                new DocumentationNode(DocumentationNodeKind.List, listType: "bullet", children:
+                [
+                    new DocumentationNode(DocumentationNodeKind.Item, children:
+                    [
+                        new DocumentationNode(DocumentationNodeKind.Term, children:
+                            [new DocumentationNode(DocumentationNodeKind.Text, text: "work")]),
+                        new DocumentationNode(DocumentationNodeKind.Description, children:
+                            [new DocumentationNode(DocumentationNodeKind.Text, text: "Work tasks.")])
+                    ]),
+                    new DocumentationNode(DocumentationNodeKind.Item, children:
+                    [
+                        new DocumentationNode(DocumentationNodeKind.Term, children:
+                            [new DocumentationNode(DocumentationNodeKind.Text, text: "home")]),
+                        new DocumentationNode(DocumentationNodeKind.Description, children:
+                            [new DocumentationNode(DocumentationNodeKind.Text, text: "Personal tasks.")])
+                    ])
+                ]),
+                new DocumentationNode(DocumentationNodeKind.Code, language: "csharp", children:
+                    [new DocumentationNode(DocumentationNodeKind.Text, text: "var item = \"Buy milk\";\nConsole.WriteLine(item);")])
+            ]),
+            new DocumentationNode(DocumentationNodeKind.SeeAlso, link: "https://example.com/todo"),
+            new DocumentationNode(DocumentationNodeKind.Example, children:
+                [new DocumentationNode(DocumentationNodeKind.Code, children:
+                    [new DocumentationNode(DocumentationNodeKind.Text, text: "add --text AAA")])]),
+            new DocumentationNode(DocumentationNodeKind.Example, children:
+                [new DocumentationNode(DocumentationNodeKind.Code, language: "shell", children:
+                    [new DocumentationNode(DocumentationNodeKind.Text, text: "$0 add --text \"Buy milk\" work")])]),
+            new DocumentationNode(DocumentationNodeKind.Example, children:
+                [new DocumentationNode(DocumentationNodeKind.Code, language: "csharp", children:
+                    [new DocumentationNode(DocumentationNodeKind.Text, text: "CommandModel model = TodoCommand.CreateModel();")])])
+        ]);
         OptionDefinition text = new("--text", typeof(string), OptionArity.RequiredScalar,
-            isRequired: true, description: "The text of the new item.");
+            isRequired: true, description: "The text of the new item.")
+        {
+            Documentation = Section(DocumentationNodeKind.Summary, "The text of the new item.")
+        };
         OptionDefinition dryRun = new("--dry-run", typeof(bool), OptionArity.BooleanFlag,
-            description: "Attribute description wins.");
+            description: "Attribute description wins.")
+        {
+            Documentation = Section(DocumentationNodeKind.Summary, "This XML description is overridden.")
+        };
         PositionalDefinition category = new("category", typeof(string), minimumValues: 0,
-            allowsNull: true, description: "An optional category for the item.");
+            allowsNull: true, description: "An optional category for the item.")
+        {
+            Documentation = Section(DocumentationNodeKind.Value, "An optional category for the item.")
+        };
         CommandBuilder add = new("add")
         {
             Description = "Add a todo item.",
-            LongDescription = "Attribute metadata overrides XML text when both are present."
+            LongDescription = addDocumentation.GetText(DocumentationNodeKind.Remarks),
+            Documentation = addDocumentation,
+            HandlerDocumentation = new CliDocumentation(
+            [
+                new DocumentationNode(DocumentationNodeKind.Summary, children:
+                    [new DocumentationNode(DocumentationNodeKind.Text, text: "Writes the selected item.")]),
+                new DocumentationNode(DocumentationNodeKind.Returns, children:
+                    [new DocumentationNode(DocumentationNodeKind.Text, text: "A successful exit code.")])
+            ])
         };
         _ = add.AddOption(text).AddOption(dryRun).AddPositional(category)
             .AddExample("add --text AAA")
@@ -3962,19 +4475,49 @@ internal static class Program
             });
         CommandBuilder item = new CommandBuilder("item")
         {
-            Description = "Work with todo items."
+            Description = "Work with todo items.",
+            LongDescription = "Shared documentation from a project-local XML file.",
+            Documentation = new CliDocumentation(
+            [
+                TextSection(DocumentationNodeKind.Summary, "Work with todo items."),
+                TextSection(DocumentationNodeKind.Remarks, "Shared documentation from a project-local XML file.")
+            ])
         }.AddChild(add);
-        OptionPackBuilder output = new OptionPackBuilder()
+        OptionPackBuilder output = new OptionPackBuilder
+        {
+            Documentation = new CliDocumentation(
+            [
+                TextSection(DocumentationNodeKind.Summary, "Output"),
+                TextSection(DocumentationNodeKind.Remarks, "Shared output options.")
+            ])
+        }
             .AddOption(new OptionDefinition("verbose", typeof(bool), OptionArity.BooleanFlag,
-                description: "Enable verbose output.", scope: OptionScope.Inherited));
+                description: "Enable verbose output.", scope: OptionScope.Inherited)
+            {
+                Documentation = Section(DocumentationNodeKind.Summary, "Enable verbose output.")
+            });
         CommandBuilder root = new CommandBuilder("todo")
         {
             Description = "Manage todo items.",
-            LongDescription = "Help metadata and invocation examples come from XML comments."
+            LongDescription = "Help metadata and invocation examples come from XML comments.",
+            Documentation = new CliDocumentation(
+            [
+                TextSection(DocumentationNodeKind.Summary, "Manage todo items."),
+                TextSection(DocumentationNodeKind.Remarks, "Help metadata and invocation examples come from XML comments."),
+                new DocumentationNode(DocumentationNodeKind.Example, children:
+                    [new DocumentationNode(DocumentationNodeKind.Code, children:
+                        [new DocumentationNode(DocumentationNodeKind.Text, text: "$0 --help")])])
+            ])
         }.AddExample("$0 --help").AddPack("output", output, "Output", "Shared output options.")
             .AddChild(item);
         return CommandModel.Create(root, includeStandardHelp: true);
     }
+
+    private static CliDocumentation Section(DocumentationNodeKind kind, string text)
+        => new([TextSection(kind, text)]);
+
+    private static DocumentationNode TextSection(DocumentationNodeKind kind, string text)
+        => new(kind, children: [new DocumentationNode(DocumentationNodeKind.Text, text: text)]);
 }
 ```
 
@@ -4987,11 +5530,144 @@ internal static class Program
 }
 ```
 
+## examples/18-InvocationHostServices/Declarative/Program.cs
+
+```csharp
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Mauve.Cli.Declarations;
+using Mauve.Cli.Invocation;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace InvocationHostServices.Declarative;
+
+[CliCommand("greet", IsRoot = true, Description = "Greet a name using invocation-local services.")]
+internal sealed partial class GreetCommand([FromKeyedServices("formal")] GreetingService greeting)
+{
+    [CliArgument(Description = "The name to greet.")]
+    public required string Name { get; init; }
+
+    [CliHandler]
+    internal int Run(
+        CommandInvocationContext context,
+        [FromKeyedServices("stdout")] TextWriter output,
+        [FromService] GreetingService handlerGreeting)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(handlerGreeting);
+        output.WriteLine(greeting.Create(Name));
+        return 0;
+    }
+}
+
+internal sealed class GreetingService
+{
+    internal string Create(string name) => $"Hello, {name}.";
+}
+
+internal static class Program
+{
+    private static async Task<int> Main(string[] args)
+    {
+        using StringWriter output = new();
+        using StringWriter error = new();
+        using ServiceProvider services = new ServiceCollection()
+            .AddSingleton(new GreetingService())
+            .AddKeyedSingleton("formal", new GreetingService())
+            .BuildServiceProvider();
+        CliHostOptions options = CliHostOptions.CreateWithServices(
+            standardOutput: output,
+            standardError: error,
+            services: services);
+
+        int exitCode = await CliInvoker.RunAsync<GreetCommand>(
+            args,
+            options,
+            default).ConfigureAwait(false);
+        await Console.Out.WriteAsync(output.ToString()).ConfigureAwait(false);
+        await Console.Error.WriteAsync(error.ToString()).ConfigureAwait(false);
+        return exitCode;
+    }
+}
+```
+
+## examples/18-InvocationHostServices/Manual/Program.cs
+
+```csharp
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Mauve.Cli.Definitions;
+using Mauve.Cli.Invocation;
+
+namespace InvocationHostServices.Manual;
+
+internal sealed class GreetingService
+{
+    internal static string Create(string name) => $"Hello, {name}.";
+}
+
+internal sealed class ExampleServiceProvider : IServiceProvider
+{
+    private readonly GreetingService _greeting = new();
+
+    public object? GetService(Type serviceType) =>
+        serviceType == typeof(GreetingService) ? _greeting : null;
+}
+
+internal static class Program
+{
+    private static async Task<int> Main(string[] args)
+    {
+        PositionalDefinition name = new(
+            "name",
+            typeof(string),
+            minimumValues: 1,
+            maximumValues: 1,
+            description: "The name to greet.");
+        CommandBuilder root = new CommandBuilder("greet")
+        {
+            Description = "Greet a name using invocation-local services."
+        }.AddPositional(name).SetHandler((context, cancellationToken) =>
+        {
+            _ = cancellationToken;
+            if (!context.TryGetPositionalValue(name, out string? value))
+            {
+                throw new InvalidOperationException("The validated name is unavailable.");
+            }
+
+            _ = context.GetRequiredService<GreetingService>();
+            context.StandardOutput.WriteLine(GreetingService.Create(value ?? throw new InvalidOperationException("The validated name is unavailable.")));
+            return 0;
+        });
+        CommandModel model = CommandModel.Create(root, includeStandardHelp: true);
+
+        using StringWriter output = new();
+        using StringWriter error = new();
+        CliHostOptions options = CliHostOptions.CreateWithServices(
+            standardOutput: output,
+            standardError: error,
+            services: new ExampleServiceProvider());
+
+        int exitCode = await CliInvoker.RunAsync(
+            model,
+            args,
+            options,
+            default).ConfigureAwait(false);
+        await Console.Out.WriteAsync(output.ToString()).ConfigureAwait(false);
+        await Console.Error.WriteAsync(error.ToString()).ConfigureAwait(false);
+        return exitCode;
+    }
+}
+```
+
 ---
 
 # Public API summary
 
-Generated from the Mauve.Cli assembly. Full API pages: https://mauve.github.io/Mauve.Cli/1.1.0/api/
+Generated from the Mauve.Cli assembly. Full API pages: https://mauve.github.io/Mauve.Cli/1.2.0/api/
 
 ## Class CliAllowedValuesAttribute
 
@@ -6071,6 +6747,23 @@ Gets or sets whether the provider receives the complete property value or each c
 public CliValidationTarget Target { get; set; }
 ```
 
+## Class FromServiceAttribute
+
+Marks a generated constructor or handler parameter for typed invocation-local service injection.
+
+```csharp
+[AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
+public sealed class FromServiceAttribute : Attribute
+```
+
+### Constructors
+
+#### FromServiceAttribute()
+
+```csharp
+public FromServiceAttribute()
+```
+
 ## Class CliExceptionRenderingContext
 
 Provides mapped failure data to a host-owned exception renderer.
@@ -6214,6 +6907,14 @@ public sealed class CliHostOptions
 ```
 
 ### Constructors
+
+#### CliHostOptions(TextWriter?)
+
+Creates host settings with an explicit standard-output writer.
+
+```csharp
+public CliHostOptions(TextWriter? standardOutput)
+```
 
 #### CliHostOptions(TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
 
@@ -6369,6 +7070,14 @@ Gets the frozen numeric culture used by high-level entry points.
 public CultureInfo NumericCulture { get; }
 ```
 
+#### Services
+
+Gets the optional invocation-local host service provider.
+
+```csharp
+public IServiceProvider? Services { get; }
+```
+
 #### StandardError
 
 Gets the sink for input and invocation diagnostics.
@@ -6391,6 +7100,16 @@ Gets the option prefixes.
 
 ```csharp
 public CliSyntaxOptions Syntax { get; }
+```
+
+### Methods
+
+#### CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
+
+Creates host settings with an invocation-local service provider.
+
+```csharp
+public static CliHostOptions CreateWithServices(IServiceProvider? services, bool includeArgumentTextInDiagnostics = true, TextWriter? standardOutput = null, TextWriter? standardError = null, int helpWidth = 80, Func<HelpDocument, int, string>? helpRenderer = null, int invalidInputExitCode = 2, int noHandlerExitCode = 1, int cancelledExitCode = 130, string? executableName = null, Func<HelpTreeDocument, string>? helpTreeRenderer = null, ConverterRegistry? converters = null, CultureInfo? numericCulture = null, CliSyntaxOptions? syntax = null, bool enableEnvironmentVariables = false, string? environmentVariablePrefix = null, Func<string, string?>? environmentVariableLookup = null, char environmentVariableDelimiter = ',', bool environmentVariablesEnabledByDefault = true, ExceptionMappingRegistry? exceptionMappings = null, Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
 ```
 
 ## Class CliHostOptionsBuilder
@@ -6525,6 +7244,14 @@ Sets the numeric culture, copying it to prevent later caller mutation.
 
 ```csharp
 public CliHostOptionsBuilder WithNumericCulture(CultureInfo culture)
+```
+
+#### WithServices(IServiceProvider?)
+
+Sets the caller-owned invocation-local service provider.
+
+```csharp
+public CliHostOptionsBuilder WithServices(IServiceProvider? services)
 ```
 
 #### WithStandardError(TextWriter)
@@ -6689,6 +7416,14 @@ public sealed class CommandInvocationContext
 
 ### Properties
 
+#### CancellationToken
+
+Gets the caller cancellation token for this invocation.
+
+```csharp
+public CancellationToken CancellationToken { get; }
+```
+
 #### Command
 
 Gets the selected command.
@@ -6705,12 +7440,44 @@ Gets directive occurrences that completed before the command handler.
 public IReadOnlyList<ParsedDirective> Directives { get; }
 ```
 
+#### HostOptions
+
+Gets the host configuration for this invocation.
+
+```csharp
+public CliHostOptions HostOptions { get; }
+```
+
 #### ParseResult
 
 Gets the validated parse result for this invocation.
 
 ```csharp
 public ParseResult ParseResult { get; }
+```
+
+#### Services
+
+Gets the invocation-local service provider, if one was configured.
+
+```csharp
+public IServiceProvider? Services { get; }
+```
+
+#### StandardError
+
+Gets the error writer configured for this invocation.
+
+```csharp
+public TextWriter StandardError { get; }
+```
+
+#### StandardOutput
+
+Gets the output writer configured for this invocation.
+
+```csharp
+public TextWriter StandardOutput { get; }
 ```
 
 ### Methods
@@ -6739,12 +7506,52 @@ Gets a typed option value with its provenance.
 public CliValue<T> GetOptionValue<T>(OptionDefinition option)
 ```
 
+#### GetOptionValue<T>(string)
+
+Gets an effective local or inherited option value with provenance by exact visible spelling.
+
+```csharp
+public CliValue<T> GetOptionValue<T>(string name)
+```
+
 #### GetPositionalValue<T>(PositionalDefinition)
 
 Gets a typed positional value with its provenance.
 
 ```csharp
 public CliValue<T> GetPositionalValue<T>(PositionalDefinition positional)
+```
+
+#### GetRequiredService<T>()
+
+Gets a required host service of the requested type.
+
+```csharp
+public T GetRequiredService<T>()
+```
+
+#### GetRequiredService<T>(string)
+
+Gets a required named host service of the requested type.
+
+```csharp
+public T GetRequiredService<T>(string name)
+```
+
+#### GetService<T>()
+
+Attempts to get a host service of the requested type.
+
+```csharp
+public T? GetService<T>()
+```
+
+#### GetService<T>(string)
+
+Attempts to get a named host service of the requested type.
+
+```csharp
+public T? GetService<T>(string name)
 ```
 
 #### TryGetOptionValue<T>(OptionDefinition, out T?)
@@ -6755,12 +7562,28 @@ Attempts to get a typed option value for the selected command.
 public bool TryGetOptionValue<T>(OptionDefinition option, out T? value)
 ```
 
+#### TryGetOptionValue<T>(string, out T?)
+
+Attempts to get an effective local or inherited option value by exact visible spelling.
+
+```csharp
+public bool TryGetOptionValue<T>(string name, out T? value)
+```
+
 #### TryGetPositionalValue<T>(PositionalDefinition, out T?)
 
 Attempts to get a typed positional value for the selected command.
 
 ```csharp
 public bool TryGetPositionalValue<T>(PositionalDefinition positional, out T? value)
+```
+
+#### TryGetService<T>(out T?)
+
+Attempts to get a host service of the requested type.
+
+```csharp
+public bool TryGetService<T>(out T? service)
 ```
 
 ## Class DirectiveInvocationContext
@@ -7423,6 +8246,22 @@ Gets or sets the short description.
 public string? Description { get; set; }
 ```
 
+#### Documentation
+
+Gets or sets the structured documentation for this command.
+
+```csharp
+public CliDocumentation? Documentation { get; set; }
+```
+
+#### HandlerDocumentation
+
+Gets or sets the structured documentation for the command handler.
+
+```csharp
+public CliDocumentation? HandlerDocumentation { get; set; }
+```
+
 #### IsHidden
 
 Gets or sets whether ordinary help and completion hide this command.
@@ -7635,12 +8474,28 @@ Gets the short description.
 public string? Description { get; }
 ```
 
+#### Documentation
+
+Gets the structured documentation for this command.
+
+```csharp
+public CliDocumentation? Documentation { get; }
+```
+
 #### Examples
 
 Gets ordered shell invocation examples before help expansion and sanitization.
 
 ```csharp
 public IReadOnlyList<string> Examples { get; }
+```
+
+#### HandlerDocumentation
+
+Gets the structured documentation for the command handler.
+
+```csharp
+public CliDocumentation? HandlerDocumentation { get; }
 ```
 
 #### IsHidden
@@ -8303,6 +9158,14 @@ Gets optional stable help-group metadata.
 public OptionDisplayGroup? DisplayGroup { get; }
 ```
 
+#### Documentation
+
+Gets the structured documentation for this option.
+
+```csharp
+public CliDocumentation? Documentation { get; init; }
+```
+
 #### ElementType
 
 Gets the collection element type, when applicable.
@@ -8475,6 +9338,16 @@ public sealed class OptionPackBuilder
 public OptionPackBuilder()
 ```
 
+### Properties
+
+#### Documentation
+
+Gets or sets the structured documentation for this pack.
+
+```csharp
+public CliDocumentation? Documentation { get; set; }
+```
+
 ### Methods
 
 #### AddOption(OptionDefinition)
@@ -8591,6 +9464,14 @@ Gets the display description.
 
 ```csharp
 public string? Description { get; }
+```
+
+#### Documentation
+
+Gets the structured documentation for this argument.
+
+```csharp
+public CliDocumentation? Documentation { get; init; }
 ```
 
 #### ElementType
@@ -10633,6 +11514,14 @@ Gets the sanitized description.
 public string Description { get; }
 ```
 
+#### Documentation
+
+Gets the sanitized structured documentation, if available.
+
+```csharp
+public CliDocumentation? Documentation { get; }
+```
+
 #### Name
 
 Gets the canonical command name.
@@ -10701,12 +11590,28 @@ Gets visible directive syntax in root registration order.
 public IReadOnlyList<HelpDirectiveItem> Directives { get; }
 ```
 
+#### Documentation
+
+Gets the sanitized structured documentation, if available.
+
+```csharp
+public CliDocumentation? Documentation { get; }
+```
+
 #### Examples
 
 Gets ordered, sanitized example invocations with canonical ancestors and executable substitutions.
 
 ```csharp
 public IReadOnlyList<string> Examples { get; }
+```
+
+#### HandlerDocumentation
+
+Gets the sanitized structured handler documentation, if available.
+
+```csharp
+public CliDocumentation? HandlerDocumentation { get; }
 ```
 
 #### LongDescription
@@ -10767,6 +11672,14 @@ Gets the sanitized description.
 
 ```csharp
 public string Description { get; }
+```
+
+#### Documentation
+
+Gets the sanitized structured documentation, if available.
+
+```csharp
+public CliDocumentation? Documentation { get; }
 ```
 
 #### IsPack
@@ -10833,6 +11746,14 @@ Gets the sanitized description.
 
 ```csharp
 public string Description { get; }
+```
+
+#### Documentation
+
+Gets the sanitized structured documentation, if available.
+
+```csharp
+public CliDocumentation? Documentation { get; }
 ```
 
 #### EnvironmentVariableName
@@ -10917,6 +11838,14 @@ Gets the sanitized description.
 
 ```csharp
 public string Description { get; }
+```
+
+#### Documentation
+
+Gets the sanitized structured documentation, if available.
+
+```csharp
+public CliDocumentation? Documentation { get; }
 ```
 
 #### IsRequired
@@ -11066,3 +11995,219 @@ Renders a tree using LF line endings.
 ```csharp
 public static string Render(HelpTreeDocument document)
 ```
+
+## Class CliDocumentation
+
+Immutable structured documentation for a CLI declaration.
+
+```csharp
+public sealed class CliDocumentation
+```
+
+### Constructors
+
+#### CliDocumentation(IEnumerable<DocumentationNode>)
+
+Creates documentation with an immutable snapshot of its sections.
+
+```csharp
+public CliDocumentation(IEnumerable<DocumentationNode> sections)
+```
+
+### Properties
+
+#### Sections
+
+Gets ordered immutable documentation sections.
+
+```csharp
+public IReadOnlyList<DocumentationNode> Sections { get; }
+```
+
+### Methods
+
+#### GetText(DocumentationNodeKind)
+
+Flattens the first section of the requested kind into plain text.
+
+```csharp
+public string? GetText(DocumentationNodeKind kind)
+```
+
+## Class DocumentationNode
+
+An immutable part of structured CLI documentation.
+
+```csharp
+public sealed class DocumentationNode
+```
+
+### Constructors
+
+#### DocumentationNode(DocumentationNodeKind, string?, string?, string?, string?, string?, string?, IEnumerable<DocumentationNode>?)
+
+Creates a documentation node with an immutable snapshot of its children.
+
+```csharp
+public DocumentationNode(DocumentationNodeKind kind, string? text = null, string? name = null, string? reference = null, string? link = null, string? language = null, string? listType = null, IEnumerable<DocumentationNode>? children = null)
+```
+
+### Properties
+
+#### Children
+
+Gets ordered immutable child nodes.
+
+```csharp
+public IReadOnlyList<DocumentationNode> Children { get; }
+```
+
+#### Kind
+
+Gets the semantic kind.
+
+```csharp
+public DocumentationNodeKind Kind { get; }
+```
+
+#### Language
+
+Gets a code language, if present.
+
+```csharp
+public string? Language { get; }
+```
+
+#### Link
+
+Gets a hyperlink target, if present.
+
+```csharp
+public string? Link { get; }
+```
+
+#### ListType
+
+Gets the XML list type, if present.
+
+```csharp
+public string? ListType { get; }
+```
+
+#### Name
+
+Gets a parameter or type-parameter name, if present.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Reference
+
+Gets a documentation identifier, if present.
+
+```csharp
+public string? Reference { get; }
+```
+
+#### Text
+
+Gets text or a language keyword, if present.
+
+```csharp
+public string? Text { get; }
+```
+
+## Enum DocumentationNodeKind
+
+Identifies a part of structured documentation.
+
+```csharp
+public enum DocumentationNodeKind
+```
+
+### Fields
+
+- `Bold = 19`
+Bold text.
+
+- `Code = 12`
+A block of code.
+
+- `Description = 17`
+A description in an entry.
+
+- `Example = 9`
+An example.
+
+- `Exception = 7`
+An exception description.
+
+- `InlineCode = 18`
+Inline code.
+
+- `Italic = 20`
+Italic text.
+
+- `Item = 15`
+A list or table entry.
+
+- `LineBreak = 23`
+A line break.
+
+- `Link = 24`
+A hyperlink.
+
+- `List = 13`
+A list or table.
+
+- `ListHeader = 14`
+A list or table header.
+
+- `Monospace = 22`
+Monospaced text.
+
+- `Paragraph = 11`
+A paragraph.
+
+- `Parameter = 5`
+A parameter description.
+
+- `ParameterReference = 26`
+A parameter reference.
+
+- `Remarks = 2`
+Supplementary description.
+
+- `Returns = 4`
+A return value description.
+
+- `Safety = 8`
+A safety contract.
+
+- `See = 25`
+A reference to a symbol or language keyword.
+
+- `SeeAlso = 10`
+A related reference.
+
+- `Summary = 1`
+A short description.
+
+- `Term = 16`
+A term in an entry.
+
+- `Text = 0`
+Plain text.
+
+- `TypeParameter = 6`
+A type parameter description.
+
+- `TypeParameterReference = 27`
+A type parameter reference.
+
+- `Underline = 21`
+Underlined text.
+
+- `Value = 3`
+A property value description.

@@ -2511,6 +2511,30 @@ references:
   fullName.vb: Mauve.Cli.Declarations.CliValidatorAttribute(Of TProvider).Target
   nameWithType: CliValidatorAttribute<TProvider>.Target
   nameWithType.vb: CliValidatorAttribute(Of TProvider).Target
+- uid: Mauve.Cli.Declarations.FromServiceAttribute
+  name: FromServiceAttribute
+  href: api/Mauve.Cli.Declarations.FromServiceAttribute.html
+  commentId: T:Mauve.Cli.Declarations.FromServiceAttribute
+  fullName: Mauve.Cli.Declarations.FromServiceAttribute
+  nameWithType: FromServiceAttribute
+- uid: Mauve.Cli.Declarations.FromServiceAttribute.#ctor
+  name: FromServiceAttribute()
+  href: api/Mauve.Cli.Declarations.FromServiceAttribute.html#Mauve_Cli_Declarations_FromServiceAttribute__ctor
+  commentId: M:Mauve.Cli.Declarations.FromServiceAttribute.#ctor
+  name.vb: New()
+  fullName: Mauve.Cli.Declarations.FromServiceAttribute.FromServiceAttribute()
+  fullName.vb: Mauve.Cli.Declarations.FromServiceAttribute.New()
+  nameWithType: FromServiceAttribute.FromServiceAttribute()
+  nameWithType.vb: FromServiceAttribute.New()
+- uid: Mauve.Cli.Declarations.FromServiceAttribute.#ctor*
+  name: FromServiceAttribute
+  href: api/Mauve.Cli.Declarations.FromServiceAttribute.html#Mauve_Cli_Declarations_FromServiceAttribute__ctor_
+  commentId: Overload:Mauve.Cli.Declarations.FromServiceAttribute.#ctor
+  name.vb: New
+  fullName: Mauve.Cli.Declarations.FromServiceAttribute.FromServiceAttribute
+  fullName.vb: Mauve.Cli.Declarations.FromServiceAttribute.New
+  nameWithType: FromServiceAttribute.FromServiceAttribute
+  nameWithType.vb: FromServiceAttribute.New
 - uid: Mauve.Cli.Definitions
   name: Mauve.Cli.Definitions
   href: api/Mauve.Cli.Definitions.html
@@ -2910,6 +2934,30 @@ references:
   commentId: Overload:Mauve.Cli.Definitions.CommandBuilder.Description
   fullName: Mauve.Cli.Definitions.CommandBuilder.Description
   nameWithType: CommandBuilder.Description
+- uid: Mauve.Cli.Definitions.CommandBuilder.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.CommandBuilder.html#Mauve_Cli_Definitions_CommandBuilder_Documentation
+  commentId: P:Mauve.Cli.Definitions.CommandBuilder.Documentation
+  fullName: Mauve.Cli.Definitions.CommandBuilder.Documentation
+  nameWithType: CommandBuilder.Documentation
+- uid: Mauve.Cli.Definitions.CommandBuilder.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.CommandBuilder.html#Mauve_Cli_Definitions_CommandBuilder_Documentation_
+  commentId: Overload:Mauve.Cli.Definitions.CommandBuilder.Documentation
+  fullName: Mauve.Cli.Definitions.CommandBuilder.Documentation
+  nameWithType: CommandBuilder.Documentation
+- uid: Mauve.Cli.Definitions.CommandBuilder.HandlerDocumentation
+  name: HandlerDocumentation
+  href: api/Mauve.Cli.Definitions.CommandBuilder.html#Mauve_Cli_Definitions_CommandBuilder_HandlerDocumentation
+  commentId: P:Mauve.Cli.Definitions.CommandBuilder.HandlerDocumentation
+  fullName: Mauve.Cli.Definitions.CommandBuilder.HandlerDocumentation
+  nameWithType: CommandBuilder.HandlerDocumentation
+- uid: Mauve.Cli.Definitions.CommandBuilder.HandlerDocumentation*
+  name: HandlerDocumentation
+  href: api/Mauve.Cli.Definitions.CommandBuilder.html#Mauve_Cli_Definitions_CommandBuilder_HandlerDocumentation_
+  commentId: Overload:Mauve.Cli.Definitions.CommandBuilder.HandlerDocumentation
+  fullName: Mauve.Cli.Definitions.CommandBuilder.HandlerDocumentation
+  nameWithType: CommandBuilder.HandlerDocumentation
 - uid: Mauve.Cli.Definitions.CommandBuilder.IsHidden
   name: IsHidden
   href: api/Mauve.Cli.Definitions.CommandBuilder.html#Mauve_Cli_Definitions_CommandBuilder_IsHidden
@@ -3123,6 +3171,18 @@ references:
   commentId: Overload:Mauve.Cli.Definitions.CommandDefinition.Description
   fullName: Mauve.Cli.Definitions.CommandDefinition.Description
   nameWithType: CommandDefinition.Description
+- uid: Mauve.Cli.Definitions.CommandDefinition.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.CommandDefinition.html#Mauve_Cli_Definitions_CommandDefinition_Documentation
+  commentId: P:Mauve.Cli.Definitions.CommandDefinition.Documentation
+  fullName: Mauve.Cli.Definitions.CommandDefinition.Documentation
+  nameWithType: CommandDefinition.Documentation
+- uid: Mauve.Cli.Definitions.CommandDefinition.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.CommandDefinition.html#Mauve_Cli_Definitions_CommandDefinition_Documentation_
+  commentId: Overload:Mauve.Cli.Definitions.CommandDefinition.Documentation
+  fullName: Mauve.Cli.Definitions.CommandDefinition.Documentation
+  nameWithType: CommandDefinition.Documentation
 - uid: Mauve.Cli.Definitions.CommandDefinition.Examples
   name: Examples
   href: api/Mauve.Cli.Definitions.CommandDefinition.html#Mauve_Cli_Definitions_CommandDefinition_Examples
@@ -3135,6 +3195,18 @@ references:
   commentId: Overload:Mauve.Cli.Definitions.CommandDefinition.Examples
   fullName: Mauve.Cli.Definitions.CommandDefinition.Examples
   nameWithType: CommandDefinition.Examples
+- uid: Mauve.Cli.Definitions.CommandDefinition.HandlerDocumentation
+  name: HandlerDocumentation
+  href: api/Mauve.Cli.Definitions.CommandDefinition.html#Mauve_Cli_Definitions_CommandDefinition_HandlerDocumentation
+  commentId: P:Mauve.Cli.Definitions.CommandDefinition.HandlerDocumentation
+  fullName: Mauve.Cli.Definitions.CommandDefinition.HandlerDocumentation
+  nameWithType: CommandDefinition.HandlerDocumentation
+- uid: Mauve.Cli.Definitions.CommandDefinition.HandlerDocumentation*
+  name: HandlerDocumentation
+  href: api/Mauve.Cli.Definitions.CommandDefinition.html#Mauve_Cli_Definitions_CommandDefinition_HandlerDocumentation_
+  commentId: Overload:Mauve.Cli.Definitions.CommandDefinition.HandlerDocumentation
+  fullName: Mauve.Cli.Definitions.CommandDefinition.HandlerDocumentation
+  nameWithType: CommandDefinition.HandlerDocumentation
 - uid: Mauve.Cli.Definitions.CommandDefinition.IsHidden
   name: IsHidden
   href: api/Mauve.Cli.Definitions.CommandDefinition.html#Mauve_Cli_Definitions_CommandDefinition_IsHidden
@@ -4065,6 +4137,18 @@ references:
   commentId: Overload:Mauve.Cli.Definitions.OptionDefinition.DisplayGroup
   fullName: Mauve.Cli.Definitions.OptionDefinition.DisplayGroup
   nameWithType: OptionDefinition.DisplayGroup
+- uid: Mauve.Cli.Definitions.OptionDefinition.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.OptionDefinition.html#Mauve_Cli_Definitions_OptionDefinition_Documentation
+  commentId: P:Mauve.Cli.Definitions.OptionDefinition.Documentation
+  fullName: Mauve.Cli.Definitions.OptionDefinition.Documentation
+  nameWithType: OptionDefinition.Documentation
+- uid: Mauve.Cli.Definitions.OptionDefinition.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.OptionDefinition.html#Mauve_Cli_Definitions_OptionDefinition_Documentation_
+  commentId: Overload:Mauve.Cli.Definitions.OptionDefinition.Documentation
+  fullName: Mauve.Cli.Definitions.OptionDefinition.Documentation
+  nameWithType: OptionDefinition.Documentation
 - uid: Mauve.Cli.Definitions.OptionDefinition.ElementType
   name: ElementType
   href: api/Mauve.Cli.Definitions.OptionDefinition.html#Mauve_Cli_Definitions_OptionDefinition_ElementType
@@ -4344,6 +4428,18 @@ references:
   commentId: Overload:Mauve.Cli.Definitions.OptionPackBuilder.AddPack
   fullName: Mauve.Cli.Definitions.OptionPackBuilder.AddPack
   nameWithType: OptionPackBuilder.AddPack
+- uid: Mauve.Cli.Definitions.OptionPackBuilder.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.OptionPackBuilder.html#Mauve_Cli_Definitions_OptionPackBuilder_Documentation
+  commentId: P:Mauve.Cli.Definitions.OptionPackBuilder.Documentation
+  fullName: Mauve.Cli.Definitions.OptionPackBuilder.Documentation
+  nameWithType: OptionPackBuilder.Documentation
+- uid: Mauve.Cli.Definitions.OptionPackBuilder.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.OptionPackBuilder.html#Mauve_Cli_Definitions_OptionPackBuilder_Documentation_
+  commentId: Overload:Mauve.Cli.Definitions.OptionPackBuilder.Documentation
+  fullName: Mauve.Cli.Definitions.OptionPackBuilder.Documentation
+  nameWithType: OptionPackBuilder.Documentation
 - uid: Mauve.Cli.Definitions.OptionScope
   name: OptionScope
   href: api/Mauve.Cli.Definitions.OptionScope.html
@@ -4482,6 +4578,18 @@ references:
   commentId: Overload:Mauve.Cli.Definitions.PositionalDefinition.Description
   fullName: Mauve.Cli.Definitions.PositionalDefinition.Description
   nameWithType: PositionalDefinition.Description
+- uid: Mauve.Cli.Definitions.PositionalDefinition.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.PositionalDefinition.html#Mauve_Cli_Definitions_PositionalDefinition_Documentation
+  commentId: P:Mauve.Cli.Definitions.PositionalDefinition.Documentation
+  fullName: Mauve.Cli.Definitions.PositionalDefinition.Documentation
+  nameWithType: PositionalDefinition.Documentation
+- uid: Mauve.Cli.Definitions.PositionalDefinition.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Definitions.PositionalDefinition.html#Mauve_Cli_Definitions_PositionalDefinition_Documentation_
+  commentId: Overload:Mauve.Cli.Definitions.PositionalDefinition.Documentation
+  fullName: Mauve.Cli.Definitions.PositionalDefinition.Documentation
+  nameWithType: PositionalDefinition.Documentation
 - uid: Mauve.Cli.Definitions.PositionalDefinition.ElementType
   name: ElementType
   href: api/Mauve.Cli.Definitions.PositionalDefinition.html#Mauve_Cli_Definitions_PositionalDefinition_ElementType
@@ -4578,6 +4686,354 @@ references:
   commentId: Overload:Mauve.Cli.Definitions.PositionalDefinition.ValueType
   fullName: Mauve.Cli.Definitions.PositionalDefinition.ValueType
   nameWithType: PositionalDefinition.ValueType
+- uid: Mauve.Cli.Documentation
+  name: Mauve.Cli.Documentation
+  href: api/Mauve.Cli.Documentation.html
+  commentId: N:Mauve.Cli.Documentation
+  fullName: Mauve.Cli.Documentation
+  nameWithType: Mauve.Cli.Documentation
+- uid: Mauve.Cli.Documentation.CliDocumentation
+  name: CliDocumentation
+  href: api/Mauve.Cli.Documentation.CliDocumentation.html
+  commentId: T:Mauve.Cli.Documentation.CliDocumentation
+  fullName: Mauve.Cli.Documentation.CliDocumentation
+  nameWithType: CliDocumentation
+- uid: Mauve.Cli.Documentation.CliDocumentation.#ctor(System.Collections.Generic.IEnumerable{Mauve.Cli.Documentation.DocumentationNode})
+  name: CliDocumentation(IEnumerable<DocumentationNode>)
+  href: api/Mauve.Cli.Documentation.CliDocumentation.html#Mauve_Cli_Documentation_CliDocumentation__ctor_System_Collections_Generic_IEnumerable_Mauve_Cli_Documentation_DocumentationNode__
+  commentId: M:Mauve.Cli.Documentation.CliDocumentation.#ctor(System.Collections.Generic.IEnumerable{Mauve.Cli.Documentation.DocumentationNode})
+  name.vb: New(IEnumerable(Of DocumentationNode))
+  fullName: Mauve.Cli.Documentation.CliDocumentation.CliDocumentation(System.Collections.Generic.IEnumerable<Mauve.Cli.Documentation.DocumentationNode>)
+  fullName.vb: Mauve.Cli.Documentation.CliDocumentation.New(System.Collections.Generic.IEnumerable(Of Mauve.Cli.Documentation.DocumentationNode))
+  nameWithType: CliDocumentation.CliDocumentation(IEnumerable<DocumentationNode>)
+  nameWithType.vb: CliDocumentation.New(IEnumerable(Of DocumentationNode))
+- uid: Mauve.Cli.Documentation.CliDocumentation.#ctor*
+  name: CliDocumentation
+  href: api/Mauve.Cli.Documentation.CliDocumentation.html#Mauve_Cli_Documentation_CliDocumentation__ctor_
+  commentId: Overload:Mauve.Cli.Documentation.CliDocumentation.#ctor
+  name.vb: New
+  fullName: Mauve.Cli.Documentation.CliDocumentation.CliDocumentation
+  fullName.vb: Mauve.Cli.Documentation.CliDocumentation.New
+  nameWithType: CliDocumentation.CliDocumentation
+  nameWithType.vb: CliDocumentation.New
+- uid: Mauve.Cli.Documentation.CliDocumentation.GetText(Mauve.Cli.Documentation.DocumentationNodeKind)
+  name: GetText(DocumentationNodeKind)
+  href: api/Mauve.Cli.Documentation.CliDocumentation.html#Mauve_Cli_Documentation_CliDocumentation_GetText_Mauve_Cli_Documentation_DocumentationNodeKind_
+  commentId: M:Mauve.Cli.Documentation.CliDocumentation.GetText(Mauve.Cli.Documentation.DocumentationNodeKind)
+  fullName: Mauve.Cli.Documentation.CliDocumentation.GetText(Mauve.Cli.Documentation.DocumentationNodeKind)
+  nameWithType: CliDocumentation.GetText(DocumentationNodeKind)
+- uid: Mauve.Cli.Documentation.CliDocumentation.GetText*
+  name: GetText
+  href: api/Mauve.Cli.Documentation.CliDocumentation.html#Mauve_Cli_Documentation_CliDocumentation_GetText_
+  commentId: Overload:Mauve.Cli.Documentation.CliDocumentation.GetText
+  fullName: Mauve.Cli.Documentation.CliDocumentation.GetText
+  nameWithType: CliDocumentation.GetText
+- uid: Mauve.Cli.Documentation.CliDocumentation.Sections
+  name: Sections
+  href: api/Mauve.Cli.Documentation.CliDocumentation.html#Mauve_Cli_Documentation_CliDocumentation_Sections
+  commentId: P:Mauve.Cli.Documentation.CliDocumentation.Sections
+  fullName: Mauve.Cli.Documentation.CliDocumentation.Sections
+  nameWithType: CliDocumentation.Sections
+- uid: Mauve.Cli.Documentation.CliDocumentation.Sections*
+  name: Sections
+  href: api/Mauve.Cli.Documentation.CliDocumentation.html#Mauve_Cli_Documentation_CliDocumentation_Sections_
+  commentId: Overload:Mauve.Cli.Documentation.CliDocumentation.Sections
+  fullName: Mauve.Cli.Documentation.CliDocumentation.Sections
+  nameWithType: CliDocumentation.Sections
+- uid: Mauve.Cli.Documentation.DocumentationNode
+  name: DocumentationNode
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html
+  commentId: T:Mauve.Cli.Documentation.DocumentationNode
+  fullName: Mauve.Cli.Documentation.DocumentationNode
+  nameWithType: DocumentationNode
+- uid: Mauve.Cli.Documentation.DocumentationNode.#ctor(Mauve.Cli.Documentation.DocumentationNodeKind,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Mauve.Cli.Documentation.DocumentationNode})
+  name: DocumentationNode(DocumentationNodeKind, string?, string?, string?, string?, string?, string?, IEnumerable<DocumentationNode>?)
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode__ctor_Mauve_Cli_Documentation_DocumentationNodeKind_System_String_System_String_System_String_System_String_System_String_System_String_System_Collections_Generic_IEnumerable_Mauve_Cli_Documentation_DocumentationNode__
+  commentId: M:Mauve.Cli.Documentation.DocumentationNode.#ctor(Mauve.Cli.Documentation.DocumentationNodeKind,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Mauve.Cli.Documentation.DocumentationNode})
+  name.vb: New(DocumentationNodeKind, String, String, String, String, String, String, IEnumerable(Of DocumentationNode))
+  fullName: Mauve.Cli.Documentation.DocumentationNode.DocumentationNode(Mauve.Cli.Documentation.DocumentationNodeKind, string?, string?, string?, string?, string?, string?, System.Collections.Generic.IEnumerable<Mauve.Cli.Documentation.DocumentationNode>?)
+  fullName.vb: Mauve.Cli.Documentation.DocumentationNode.New(Mauve.Cli.Documentation.DocumentationNodeKind, String, String, String, String, String, String, System.Collections.Generic.IEnumerable(Of Mauve.Cli.Documentation.DocumentationNode))
+  nameWithType: DocumentationNode.DocumentationNode(DocumentationNodeKind, string?, string?, string?, string?, string?, string?, IEnumerable<DocumentationNode>?)
+  nameWithType.vb: DocumentationNode.New(DocumentationNodeKind, String, String, String, String, String, String, IEnumerable(Of DocumentationNode))
+- uid: Mauve.Cli.Documentation.DocumentationNode.#ctor*
+  name: DocumentationNode
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode__ctor_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.#ctor
+  name.vb: New
+  fullName: Mauve.Cli.Documentation.DocumentationNode.DocumentationNode
+  fullName.vb: Mauve.Cli.Documentation.DocumentationNode.New
+  nameWithType: DocumentationNode.DocumentationNode
+  nameWithType.vb: DocumentationNode.New
+- uid: Mauve.Cli.Documentation.DocumentationNode.Children
+  name: Children
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Children
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.Children
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Children
+  nameWithType: DocumentationNode.Children
+- uid: Mauve.Cli.Documentation.DocumentationNode.Children*
+  name: Children
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Children_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.Children
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Children
+  nameWithType: DocumentationNode.Children
+- uid: Mauve.Cli.Documentation.DocumentationNode.Kind
+  name: Kind
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Kind
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.Kind
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Kind
+  nameWithType: DocumentationNode.Kind
+- uid: Mauve.Cli.Documentation.DocumentationNode.Kind*
+  name: Kind
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Kind_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.Kind
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Kind
+  nameWithType: DocumentationNode.Kind
+- uid: Mauve.Cli.Documentation.DocumentationNode.Language
+  name: Language
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Language
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.Language
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Language
+  nameWithType: DocumentationNode.Language
+- uid: Mauve.Cli.Documentation.DocumentationNode.Language*
+  name: Language
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Language_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.Language
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Language
+  nameWithType: DocumentationNode.Language
+- uid: Mauve.Cli.Documentation.DocumentationNode.Link
+  name: Link
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Link
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.Link
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Link
+  nameWithType: DocumentationNode.Link
+- uid: Mauve.Cli.Documentation.DocumentationNode.Link*
+  name: Link
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Link_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.Link
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Link
+  nameWithType: DocumentationNode.Link
+- uid: Mauve.Cli.Documentation.DocumentationNode.ListType
+  name: ListType
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_ListType
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.ListType
+  fullName: Mauve.Cli.Documentation.DocumentationNode.ListType
+  nameWithType: DocumentationNode.ListType
+- uid: Mauve.Cli.Documentation.DocumentationNode.ListType*
+  name: ListType
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_ListType_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.ListType
+  fullName: Mauve.Cli.Documentation.DocumentationNode.ListType
+  nameWithType: DocumentationNode.ListType
+- uid: Mauve.Cli.Documentation.DocumentationNode.Name
+  name: Name
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Name
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.Name
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Name
+  nameWithType: DocumentationNode.Name
+- uid: Mauve.Cli.Documentation.DocumentationNode.Name*
+  name: Name
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Name_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.Name
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Name
+  nameWithType: DocumentationNode.Name
+- uid: Mauve.Cli.Documentation.DocumentationNode.Reference
+  name: Reference
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Reference
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.Reference
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Reference
+  nameWithType: DocumentationNode.Reference
+- uid: Mauve.Cli.Documentation.DocumentationNode.Reference*
+  name: Reference
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Reference_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.Reference
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Reference
+  nameWithType: DocumentationNode.Reference
+- uid: Mauve.Cli.Documentation.DocumentationNode.Text
+  name: Text
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Text
+  commentId: P:Mauve.Cli.Documentation.DocumentationNode.Text
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Text
+  nameWithType: DocumentationNode.Text
+- uid: Mauve.Cli.Documentation.DocumentationNode.Text*
+  name: Text
+  href: api/Mauve.Cli.Documentation.DocumentationNode.html#Mauve_Cli_Documentation_DocumentationNode_Text_
+  commentId: Overload:Mauve.Cli.Documentation.DocumentationNode.Text
+  fullName: Mauve.Cli.Documentation.DocumentationNode.Text
+  nameWithType: DocumentationNode.Text
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind
+  name: DocumentationNodeKind
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html
+  commentId: T:Mauve.Cli.Documentation.DocumentationNodeKind
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind
+  nameWithType: DocumentationNodeKind
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Bold
+  name: Bold
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Bold
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Bold
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Bold
+  nameWithType: DocumentationNodeKind.Bold
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Code
+  name: Code
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Code
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Code
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Code
+  nameWithType: DocumentationNodeKind.Code
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Description
+  name: Description
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Description
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Description
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Description
+  nameWithType: DocumentationNodeKind.Description
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Example
+  name: Example
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Example
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Example
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Example
+  nameWithType: DocumentationNodeKind.Example
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Exception
+  name: Exception
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Exception
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Exception
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Exception
+  nameWithType: DocumentationNodeKind.Exception
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.InlineCode
+  name: InlineCode
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_InlineCode
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.InlineCode
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.InlineCode
+  nameWithType: DocumentationNodeKind.InlineCode
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Italic
+  name: Italic
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Italic
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Italic
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Italic
+  nameWithType: DocumentationNodeKind.Italic
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Item
+  name: Item
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Item
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Item
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Item
+  nameWithType: DocumentationNodeKind.Item
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.LineBreak
+  name: LineBreak
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_LineBreak
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.LineBreak
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.LineBreak
+  nameWithType: DocumentationNodeKind.LineBreak
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Link
+  name: Link
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Link
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Link
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Link
+  nameWithType: DocumentationNodeKind.Link
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.List
+  name: List
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_List
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.List
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.List
+  nameWithType: DocumentationNodeKind.List
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.ListHeader
+  name: ListHeader
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_ListHeader
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.ListHeader
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.ListHeader
+  nameWithType: DocumentationNodeKind.ListHeader
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Monospace
+  name: Monospace
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Monospace
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Monospace
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Monospace
+  nameWithType: DocumentationNodeKind.Monospace
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Paragraph
+  name: Paragraph
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Paragraph
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Paragraph
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Paragraph
+  nameWithType: DocumentationNodeKind.Paragraph
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Parameter
+  name: Parameter
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Parameter
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Parameter
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Parameter
+  nameWithType: DocumentationNodeKind.Parameter
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.ParameterReference
+  name: ParameterReference
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_ParameterReference
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.ParameterReference
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.ParameterReference
+  nameWithType: DocumentationNodeKind.ParameterReference
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Remarks
+  name: Remarks
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Remarks
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Remarks
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Remarks
+  nameWithType: DocumentationNodeKind.Remarks
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Returns
+  name: Returns
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Returns
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Returns
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Returns
+  nameWithType: DocumentationNodeKind.Returns
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Safety
+  name: Safety
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Safety
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Safety
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Safety
+  nameWithType: DocumentationNodeKind.Safety
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.See
+  name: See
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_See
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.See
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.See
+  nameWithType: DocumentationNodeKind.See
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.SeeAlso
+  name: SeeAlso
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_SeeAlso
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.SeeAlso
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.SeeAlso
+  nameWithType: DocumentationNodeKind.SeeAlso
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Summary
+  name: Summary
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Summary
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Summary
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Summary
+  nameWithType: DocumentationNodeKind.Summary
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Term
+  name: Term
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Term
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Term
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Term
+  nameWithType: DocumentationNodeKind.Term
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Text
+  name: Text
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Text
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Text
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Text
+  nameWithType: DocumentationNodeKind.Text
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.TypeParameter
+  name: TypeParameter
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_TypeParameter
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.TypeParameter
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.TypeParameter
+  nameWithType: DocumentationNodeKind.TypeParameter
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.TypeParameterReference
+  name: TypeParameterReference
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_TypeParameterReference
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.TypeParameterReference
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.TypeParameterReference
+  nameWithType: DocumentationNodeKind.TypeParameterReference
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Underline
+  name: Underline
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Underline
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Underline
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Underline
+  nameWithType: DocumentationNodeKind.Underline
+- uid: Mauve.Cli.Documentation.DocumentationNodeKind.Value
+  name: Value
+  href: api/Mauve.Cli.Documentation.DocumentationNodeKind.html#Mauve_Cli_Documentation_DocumentationNodeKind_Value
+  commentId: F:Mauve.Cli.Documentation.DocumentationNodeKind.Value
+  fullName: Mauve.Cli.Documentation.DocumentationNodeKind.Value
+  nameWithType: DocumentationNodeKind.Value
 - uid: Mauve.Cli.Help
   name: Mauve.Cli.Help
   href: api/Mauve.Cli.Help.html
@@ -4614,6 +5070,18 @@ references:
   commentId: Overload:Mauve.Cli.Help.HelpCommandItem.Description
   fullName: Mauve.Cli.Help.HelpCommandItem.Description
   nameWithType: HelpCommandItem.Description
+- uid: Mauve.Cli.Help.HelpCommandItem.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpCommandItem.html#Mauve_Cli_Help_HelpCommandItem_Documentation
+  commentId: P:Mauve.Cli.Help.HelpCommandItem.Documentation
+  fullName: Mauve.Cli.Help.HelpCommandItem.Documentation
+  nameWithType: HelpCommandItem.Documentation
+- uid: Mauve.Cli.Help.HelpCommandItem.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpCommandItem.html#Mauve_Cli_Help_HelpCommandItem_Documentation_
+  commentId: Overload:Mauve.Cli.Help.HelpCommandItem.Documentation
+  fullName: Mauve.Cli.Help.HelpCommandItem.Documentation
+  nameWithType: HelpCommandItem.Documentation
 - uid: Mauve.Cli.Help.HelpCommandItem.Name
   name: Name
   href: api/Mauve.Cli.Help.HelpCommandItem.html#Mauve_Cli_Help_HelpCommandItem_Name
@@ -4713,6 +5181,18 @@ references:
   commentId: Overload:Mauve.Cli.Help.HelpDocument.Directives
   fullName: Mauve.Cli.Help.HelpDocument.Directives
   nameWithType: HelpDocument.Directives
+- uid: Mauve.Cli.Help.HelpDocument.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpDocument.html#Mauve_Cli_Help_HelpDocument_Documentation
+  commentId: P:Mauve.Cli.Help.HelpDocument.Documentation
+  fullName: Mauve.Cli.Help.HelpDocument.Documentation
+  nameWithType: HelpDocument.Documentation
+- uid: Mauve.Cli.Help.HelpDocument.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpDocument.html#Mauve_Cli_Help_HelpDocument_Documentation_
+  commentId: Overload:Mauve.Cli.Help.HelpDocument.Documentation
+  fullName: Mauve.Cli.Help.HelpDocument.Documentation
+  nameWithType: HelpDocument.Documentation
 - uid: Mauve.Cli.Help.HelpDocument.Examples
   name: Examples
   href: api/Mauve.Cli.Help.HelpDocument.html#Mauve_Cli_Help_HelpDocument_Examples
@@ -4725,6 +5205,18 @@ references:
   commentId: Overload:Mauve.Cli.Help.HelpDocument.Examples
   fullName: Mauve.Cli.Help.HelpDocument.Examples
   nameWithType: HelpDocument.Examples
+- uid: Mauve.Cli.Help.HelpDocument.HandlerDocumentation
+  name: HandlerDocumentation
+  href: api/Mauve.Cli.Help.HelpDocument.html#Mauve_Cli_Help_HelpDocument_HandlerDocumentation
+  commentId: P:Mauve.Cli.Help.HelpDocument.HandlerDocumentation
+  fullName: Mauve.Cli.Help.HelpDocument.HandlerDocumentation
+  nameWithType: HelpDocument.HandlerDocumentation
+- uid: Mauve.Cli.Help.HelpDocument.HandlerDocumentation*
+  name: HandlerDocumentation
+  href: api/Mauve.Cli.Help.HelpDocument.html#Mauve_Cli_Help_HelpDocument_HandlerDocumentation_
+  commentId: Overload:Mauve.Cli.Help.HelpDocument.HandlerDocumentation
+  fullName: Mauve.Cli.Help.HelpDocument.HandlerDocumentation
+  nameWithType: HelpDocument.HandlerDocumentation
 - uid: Mauve.Cli.Help.HelpDocument.LongDescription
   name: LongDescription
   href: api/Mauve.Cli.Help.HelpDocument.html#Mauve_Cli_Help_HelpDocument_LongDescription
@@ -4791,6 +5283,18 @@ references:
   commentId: Overload:Mauve.Cli.Help.HelpOptionGroup.Description
   fullName: Mauve.Cli.Help.HelpOptionGroup.Description
   nameWithType: HelpOptionGroup.Description
+- uid: Mauve.Cli.Help.HelpOptionGroup.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpOptionGroup.html#Mauve_Cli_Help_HelpOptionGroup_Documentation
+  commentId: P:Mauve.Cli.Help.HelpOptionGroup.Documentation
+  fullName: Mauve.Cli.Help.HelpOptionGroup.Documentation
+  nameWithType: HelpOptionGroup.Documentation
+- uid: Mauve.Cli.Help.HelpOptionGroup.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpOptionGroup.html#Mauve_Cli_Help_HelpOptionGroup_Documentation_
+  commentId: Overload:Mauve.Cli.Help.HelpOptionGroup.Documentation
+  fullName: Mauve.Cli.Help.HelpOptionGroup.Documentation
+  nameWithType: HelpOptionGroup.Documentation
 - uid: Mauve.Cli.Help.HelpOptionGroup.IsPack
   name: IsPack
   href: api/Mauve.Cli.Help.HelpOptionGroup.html#Mauve_Cli_Help_HelpOptionGroup_IsPack
@@ -4881,6 +5385,18 @@ references:
   commentId: Overload:Mauve.Cli.Help.HelpOptionItem.Description
   fullName: Mauve.Cli.Help.HelpOptionItem.Description
   nameWithType: HelpOptionItem.Description
+- uid: Mauve.Cli.Help.HelpOptionItem.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpOptionItem.html#Mauve_Cli_Help_HelpOptionItem_Documentation
+  commentId: P:Mauve.Cli.Help.HelpOptionItem.Documentation
+  fullName: Mauve.Cli.Help.HelpOptionItem.Documentation
+  nameWithType: HelpOptionItem.Documentation
+- uid: Mauve.Cli.Help.HelpOptionItem.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpOptionItem.html#Mauve_Cli_Help_HelpOptionItem_Documentation_
+  commentId: Overload:Mauve.Cli.Help.HelpOptionItem.Documentation
+  fullName: Mauve.Cli.Help.HelpOptionItem.Documentation
+  nameWithType: HelpOptionItem.Documentation
 - uid: Mauve.Cli.Help.HelpOptionItem.EnvironmentVariableName
   name: EnvironmentVariableName
   href: api/Mauve.Cli.Help.HelpOptionItem.html#Mauve_Cli_Help_HelpOptionItem_EnvironmentVariableName
@@ -4992,6 +5508,18 @@ references:
   commentId: Overload:Mauve.Cli.Help.HelpPositionalItem.Description
   fullName: Mauve.Cli.Help.HelpPositionalItem.Description
   nameWithType: HelpPositionalItem.Description
+- uid: Mauve.Cli.Help.HelpPositionalItem.Documentation
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpPositionalItem.html#Mauve_Cli_Help_HelpPositionalItem_Documentation
+  commentId: P:Mauve.Cli.Help.HelpPositionalItem.Documentation
+  fullName: Mauve.Cli.Help.HelpPositionalItem.Documentation
+  nameWithType: HelpPositionalItem.Documentation
+- uid: Mauve.Cli.Help.HelpPositionalItem.Documentation*
+  name: Documentation
+  href: api/Mauve.Cli.Help.HelpPositionalItem.html#Mauve_Cli_Help_HelpPositionalItem_Documentation_
+  commentId: Overload:Mauve.Cli.Help.HelpPositionalItem.Documentation
+  fullName: Mauve.Cli.Help.HelpPositionalItem.Documentation
+  nameWithType: HelpPositionalItem.Documentation
 - uid: Mauve.Cli.Help.HelpPositionalItem.IsRequired
   name: IsRequired
   href: api/Mauve.Cli.Help.HelpPositionalItem.html#Mauve_Cli_Help_HelpPositionalItem_IsRequired
@@ -5361,6 +5889,15 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CliHostOptions.New(Boolean, System.IO.TextWriter, System.IO.TextWriter, Integer, System.Func(Of Mauve.Cli.Help.HelpDocument, Integer, String), Integer, Integer, Integer, String, System.Func(Of Mauve.Cli.Help.HelpTreeDocument, String), Mauve.Cli.Conversion.ConverterRegistry, System.Globalization.CultureInfo, Mauve.Cli.Definitions.CliSyntaxOptions, Boolean, String, System.Func(Of String, String), Char, Boolean, Mauve.Cli.Invocation.ExceptionMappingRegistry, System.Func(Of Mauve.Cli.Invocation.CliExceptionRenderingContext, String))
   nameWithType: CliHostOptions.CliHostOptions(bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
   nameWithType.vb: CliHostOptions.New(Boolean, TextWriter, TextWriter, Integer, Func(Of HelpDocument, Integer, String), Integer, Integer, Integer, String, Func(Of HelpTreeDocument, String), ConverterRegistry, CultureInfo, CliSyntaxOptions, Boolean, String, Func(Of String, String), Char, Boolean, ExceptionMappingRegistry, Func(Of CliExceptionRenderingContext, String))
+- uid: Mauve.Cli.Invocation.CliHostOptions.#ctor(System.IO.TextWriter)
+  name: CliHostOptions(TextWriter?)
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions__ctor_System_IO_TextWriter_
+  commentId: M:Mauve.Cli.Invocation.CliHostOptions.#ctor(System.IO.TextWriter)
+  name.vb: New(TextWriter)
+  fullName: Mauve.Cli.Invocation.CliHostOptions.CliHostOptions(System.IO.TextWriter?)
+  fullName.vb: Mauve.Cli.Invocation.CliHostOptions.New(System.IO.TextWriter)
+  nameWithType: CliHostOptions.CliHostOptions(TextWriter?)
+  nameWithType.vb: CliHostOptions.New(TextWriter)
 - uid: Mauve.Cli.Invocation.CliHostOptions.#ctor(System.IO.TextWriter,System.IO.TextWriter,System.Int32,System.Func{Mauve.Cli.Help.HelpDocument,System.Int32,System.String},System.Int32,System.Int32,System.Int32,System.String,System.Func{Mauve.Cli.Help.HelpTreeDocument,System.String},Mauve.Cli.Conversion.ConverterRegistry,System.Globalization.CultureInfo,Mauve.Cli.Definitions.CliSyntaxOptions,System.Boolean,System.String,System.Func{System.String,System.String},System.Char,System.Boolean,Mauve.Cli.Invocation.ExceptionMappingRegistry,System.Func{Mauve.Cli.Invocation.CliExceptionRenderingContext,System.String})
   name: CliHostOptions(TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
   href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions__ctor_System_IO_TextWriter_System_IO_TextWriter_System_Int32_System_Func_Mauve_Cli_Help_HelpDocument_System_Int32_System_String__System_Int32_System_Int32_System_Int32_System_String_System_Func_Mauve_Cli_Help_HelpTreeDocument_System_String__Mauve_Cli_Conversion_ConverterRegistry_System_Globalization_CultureInfo_Mauve_Cli_Definitions_CliSyntaxOptions_System_Boolean_System_String_System_Func_System_String_System_String__System_Char_System_Boolean_Mauve_Cli_Invocation_ExceptionMappingRegistry_System_Func_Mauve_Cli_Invocation_CliExceptionRenderingContext_System_String__
@@ -5403,6 +5940,21 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.Converters
   fullName: Mauve.Cli.Invocation.CliHostOptions.Converters
   nameWithType: CliHostOptions.Converters
+- uid: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider,System.Boolean,System.IO.TextWriter,System.IO.TextWriter,System.Int32,System.Func{Mauve.Cli.Help.HelpDocument,System.Int32,System.String},System.Int32,System.Int32,System.Int32,System.String,System.Func{Mauve.Cli.Help.HelpTreeDocument,System.String},Mauve.Cli.Conversion.ConverterRegistry,System.Globalization.CultureInfo,Mauve.Cli.Definitions.CliSyntaxOptions,System.Boolean,System.String,System.Func{System.String,System.String},System.Char,System.Boolean,Mauve.Cli.Invocation.ExceptionMappingRegistry,System.Func{Mauve.Cli.Invocation.CliExceptionRenderingContext,System.String})
+  name: CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_CreateWithServices_System_IServiceProvider_System_Boolean_System_IO_TextWriter_System_IO_TextWriter_System_Int32_System_Func_Mauve_Cli_Help_HelpDocument_System_Int32_System_String__System_Int32_System_Int32_System_Int32_System_String_System_Func_Mauve_Cli_Help_HelpTreeDocument_System_String__Mauve_Cli_Conversion_ConverterRegistry_System_Globalization_CultureInfo_Mauve_Cli_Definitions_CliSyntaxOptions_System_Boolean_System_String_System_Func_System_String_System_String__System_Char_System_Boolean_Mauve_Cli_Invocation_ExceptionMappingRegistry_System_Func_Mauve_Cli_Invocation_CliExceptionRenderingContext_System_String__
+  commentId: M:Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider,System.Boolean,System.IO.TextWriter,System.IO.TextWriter,System.Int32,System.Func{Mauve.Cli.Help.HelpDocument,System.Int32,System.String},System.Int32,System.Int32,System.Int32,System.String,System.Func{Mauve.Cli.Help.HelpTreeDocument,System.String},Mauve.Cli.Conversion.ConverterRegistry,System.Globalization.CultureInfo,Mauve.Cli.Definitions.CliSyntaxOptions,System.Boolean,System.String,System.Func{System.String,System.String},System.Char,System.Boolean,Mauve.Cli.Invocation.ExceptionMappingRegistry,System.Func{Mauve.Cli.Invocation.CliExceptionRenderingContext,System.String})
+  name.vb: CreateWithServices(IServiceProvider, Boolean, TextWriter, TextWriter, Integer, Func(Of HelpDocument, Integer, String), Integer, Integer, Integer, String, Func(Of HelpTreeDocument, String), ConverterRegistry, CultureInfo, CliSyntaxOptions, Boolean, String, Func(Of String, String), Char, Boolean, ExceptionMappingRegistry, Func(Of CliExceptionRenderingContext, String))
+  fullName: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider?, bool, System.IO.TextWriter?, System.IO.TextWriter?, int, System.Func<Mauve.Cli.Help.HelpDocument, int, string>?, int, int, int, string?, System.Func<Mauve.Cli.Help.HelpTreeDocument, string>?, Mauve.Cli.Conversion.ConverterRegistry?, System.Globalization.CultureInfo?, Mauve.Cli.Definitions.CliSyntaxOptions?, bool, string?, System.Func<string, string?>?, char, bool, Mauve.Cli.Invocation.ExceptionMappingRegistry?, System.Func<Mauve.Cli.Invocation.CliExceptionRenderingContext, string>?)
+  fullName.vb: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider, Boolean, System.IO.TextWriter, System.IO.TextWriter, Integer, System.Func(Of Mauve.Cli.Help.HelpDocument, Integer, String), Integer, Integer, Integer, String, System.Func(Of Mauve.Cli.Help.HelpTreeDocument, String), Mauve.Cli.Conversion.ConverterRegistry, System.Globalization.CultureInfo, Mauve.Cli.Definitions.CliSyntaxOptions, Boolean, String, System.Func(Of String, String), Char, Boolean, Mauve.Cli.Invocation.ExceptionMappingRegistry, System.Func(Of Mauve.Cli.Invocation.CliExceptionRenderingContext, String))
+  nameWithType: CliHostOptions.CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
+  nameWithType.vb: CliHostOptions.CreateWithServices(IServiceProvider, Boolean, TextWriter, TextWriter, Integer, Func(Of HelpDocument, Integer, String), Integer, Integer, Integer, String, Func(Of HelpTreeDocument, String), ConverterRegistry, CultureInfo, CliSyntaxOptions, Boolean, String, Func(Of String, String), Char, Boolean, ExceptionMappingRegistry, Func(Of CliExceptionRenderingContext, String))
+- uid: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices*
+  name: CreateWithServices
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_CreateWithServices_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.CreateWithServices
+  fullName: Mauve.Cli.Invocation.CliHostOptions.CreateWithServices
+  nameWithType: CliHostOptions.CreateWithServices
 - uid: Mauve.Cli.Invocation.CliHostOptions.EnableEnvironmentVariables
   name: EnableEnvironmentVariables
   href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_EnableEnvironmentVariables
@@ -5583,6 +6135,18 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.NumericCulture
   fullName: Mauve.Cli.Invocation.CliHostOptions.NumericCulture
   nameWithType: CliHostOptions.NumericCulture
+- uid: Mauve.Cli.Invocation.CliHostOptions.Services
+  name: Services
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_Services
+  commentId: P:Mauve.Cli.Invocation.CliHostOptions.Services
+  fullName: Mauve.Cli.Invocation.CliHostOptions.Services
+  nameWithType: CliHostOptions.Services
+- uid: Mauve.Cli.Invocation.CliHostOptions.Services*
+  name: Services
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_Services_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.Services
+  fullName: Mauve.Cli.Invocation.CliHostOptions.Services
+  nameWithType: CliHostOptions.Services
 - uid: Mauve.Cli.Invocation.CliHostOptions.StandardError
   name: StandardError
   href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_StandardError
@@ -5835,6 +6399,21 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithNumericCulture
   fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithNumericCulture
   nameWithType: CliHostOptionsBuilder.WithNumericCulture
+- uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider)
+  name: WithServices(IServiceProvider?)
+  href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithServices_System_IServiceProvider_
+  commentId: M:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider)
+  name.vb: WithServices(IServiceProvider)
+  fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider?)
+  fullName.vb: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider)
+  nameWithType: CliHostOptionsBuilder.WithServices(IServiceProvider?)
+  nameWithType.vb: CliHostOptionsBuilder.WithServices(IServiceProvider)
+- uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices*
+  name: WithServices
+  href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithServices_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices
+  fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices
+  nameWithType: CliHostOptionsBuilder.WithServices
 - uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardError(System.IO.TextWriter)
   name: WithStandardError(TextWriter)
   href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithStandardError_System_IO_TextWriter_
@@ -6054,6 +6633,18 @@ references:
   commentId: T:Mauve.Cli.Invocation.CommandInvocationContext
   fullName: Mauve.Cli.Invocation.CommandInvocationContext
   nameWithType: CommandInvocationContext
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  name: CancellationToken
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_CancellationToken
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  nameWithType: CommandInvocationContext.CancellationToken
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken*
+  name: CancellationToken
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_CancellationToken_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.CancellationToken
+  nameWithType: CommandInvocationContext.CancellationToken
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.Command
   name: Command
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_Command
@@ -6117,6 +6708,15 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue(Of T)(Mauve.Cli.Definitions.OptionDefinition)
   nameWithType: CommandInvocationContext.GetOptionValue<T>(OptionDefinition)
   nameWithType.vb: CommandInvocationContext.GetOptionValue(Of T)(OptionDefinition)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue``1(System.String)
+  name: GetOptionValue<T>(string)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetOptionValue__1_System_String_
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue``1(System.String)
+  name.vb: GetOptionValue(Of T)(String)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue<T>(string)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetOptionValue(Of T)(String)
+  nameWithType: CommandInvocationContext.GetOptionValue<T>(string)
+  nameWithType.vb: CommandInvocationContext.GetOptionValue(Of T)(String)
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.GetPositionalValue*
   name: GetPositionalValue
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetPositionalValue_
@@ -6132,6 +6732,66 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetPositionalValue(Of T)(Mauve.Cli.Definitions.PositionalDefinition)
   nameWithType: CommandInvocationContext.GetPositionalValue<T>(PositionalDefinition)
   nameWithType.vb: CommandInvocationContext.GetPositionalValue(Of T)(PositionalDefinition)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService*
+  name: GetRequiredService
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService
+  nameWithType: CommandInvocationContext.GetRequiredService
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1
+  name: GetRequiredService<T>()
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService__1
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1
+  name.vb: GetRequiredService(Of T)()
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService<T>()
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService(Of T)()
+  nameWithType: CommandInvocationContext.GetRequiredService<T>()
+  nameWithType.vb: CommandInvocationContext.GetRequiredService(Of T)()
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1(System.String)
+  name: GetRequiredService<T>(string)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetRequiredService__1_System_String_
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService``1(System.String)
+  name.vb: GetRequiredService(Of T)(String)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService<T>(string)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetRequiredService(Of T)(String)
+  nameWithType: CommandInvocationContext.GetRequiredService<T>(string)
+  nameWithType.vb: CommandInvocationContext.GetRequiredService(Of T)(String)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetService*
+  name: GetService
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetService_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.GetService
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetService
+  nameWithType: CommandInvocationContext.GetService
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetService``1
+  name: GetService<T>()
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetService__1
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetService``1
+  name.vb: GetService(Of T)()
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetService<T>()
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetService(Of T)()
+  nameWithType: CommandInvocationContext.GetService<T>()
+  nameWithType.vb: CommandInvocationContext.GetService(Of T)()
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.GetService``1(System.String)
+  name: GetService<T>(string)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_GetService__1_System_String_
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.GetService``1(System.String)
+  name.vb: GetService(Of T)(String)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.GetService<T>(string)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.GetService(Of T)(String)
+  nameWithType: CommandInvocationContext.GetService<T>(string)
+  nameWithType.vb: CommandInvocationContext.GetService(Of T)(String)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  name: HostOptions
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_HostOptions
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  nameWithType: CommandInvocationContext.HostOptions
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions*
+  name: HostOptions
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_HostOptions_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.HostOptions
+  nameWithType: CommandInvocationContext.HostOptions
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.ParseResult
   name: ParseResult
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_ParseResult
@@ -6144,6 +6804,42 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.ParseResult
   fullName: Mauve.Cli.Invocation.CommandInvocationContext.ParseResult
   nameWithType: CommandInvocationContext.ParseResult
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.Services
+  name: Services
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_Services
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.Services
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.Services
+  nameWithType: CommandInvocationContext.Services
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.Services*
+  name: Services
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_Services_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.Services
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.Services
+  nameWithType: CommandInvocationContext.Services
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  name: StandardError
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardError
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  nameWithType: CommandInvocationContext.StandardError
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardError*
+  name: StandardError
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardError_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardError
+  nameWithType: CommandInvocationContext.StandardError
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  name: StandardOutput
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardOutput
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  nameWithType: CommandInvocationContext.StandardOutput
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput*
+  name: StandardOutput
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardOutput_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
+  nameWithType: CommandInvocationContext.StandardOutput
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue*
   name: TryGetOptionValue
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue_
@@ -6159,6 +6855,15 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue(Of T)(Mauve.Cli.Definitions.OptionDefinition, T)
   nameWithType: CommandInvocationContext.TryGetOptionValue<T>(OptionDefinition, out T?)
   nameWithType.vb: CommandInvocationContext.TryGetOptionValue(Of T)(OptionDefinition, T)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue``1(System.String,``0@)
+  name: TryGetOptionValue<T>(string, out T?)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetOptionValue__1_System_String___0__
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue``1(System.String,``0@)
+  name.vb: TryGetOptionValue(Of T)(String, T)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue<T>(string, out T?)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetOptionValue(Of T)(String, T)
+  nameWithType: CommandInvocationContext.TryGetOptionValue<T>(string, out T?)
+  nameWithType.vb: CommandInvocationContext.TryGetOptionValue(Of T)(String, T)
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetPositionalValue*
   name: TryGetPositionalValue
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetPositionalValue_
@@ -6174,6 +6879,21 @@ references:
   fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetPositionalValue(Of T)(Mauve.Cli.Definitions.PositionalDefinition, T)
   nameWithType: CommandInvocationContext.TryGetPositionalValue<T>(PositionalDefinition, out T?)
   nameWithType.vb: CommandInvocationContext.TryGetPositionalValue(Of T)(PositionalDefinition, T)
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService*
+  name: TryGetService
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetService_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.TryGetService
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService
+  nameWithType: CommandInvocationContext.TryGetService
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService``1(``0@)
+  name: TryGetService<T>(out T?)
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_TryGetService__1___0__
+  commentId: M:Mauve.Cli.Invocation.CommandInvocationContext.TryGetService``1(``0@)
+  name.vb: TryGetService(Of T)(T)
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService<T>(out T?)
+  fullName.vb: Mauve.Cli.Invocation.CommandInvocationContext.TryGetService(Of T)(T)
+  nameWithType: CommandInvocationContext.TryGetService<T>(out T?)
+  nameWithType.vb: CommandInvocationContext.TryGetService(Of T)(T)
 - uid: Mauve.Cli.Invocation.DirectiveInvocationContext
   name: DirectiveInvocationContext
   href: api/Mauve.Cli.Invocation.DirectiveInvocationContext.html

@@ -43,7 +43,7 @@
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 
-  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/FEATURES.html">
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.2.0/FEATURES.html">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -83,7 +83,7 @@
 <p>This guide describes the choices available when building a typed command-line
 application with Mauve.Cli. The commands run from the repository root with the
 .NET 11 SDK. Each example links to the project and source that demonstrate it.
-Mauve.Cli 1.0.0 is available on NuGet.org; see the
+Mauve.Cli 1.1.0 is available on NuGet.org; see the
 <a href="index.html#install">installation instructions</a>.</p>
 <h2 id="define-a-command">Define a command</h2>
 <p>There are two ways to define an application:</p>
@@ -327,6 +327,13 @@ visibility settings, XML documentation, and inert command examples. XML
 summaries and remarks provide default descriptions; explicit attribute
 values override them. Generated help can include shell code examples from
 XML documentation; other XML example text remains documentation. The
+generator also supports XML line breaks, lists, code blocks and links in
+descriptions, and exposes sanitized structured metadata to custom renderers.
+An option or positional's <code>&lt;value&gt;</code> supplies its description when <code>&lt;summary&gt;</code>
+is absent, <code>&lt;inheritdoc&gt;</code> can reuse compilation-provided documentation, and
+<code>&lt;include&gt;</code> can reuse enrolled project-local XML files.
+The <a href="docs/xml-documentation.html">XML documentation guide</a> describes
+the supported syntax and its limitations. The
 explicit <code>CommandBuilder.AddExample</code> method adds a single-line help example.
 A standalone <code>$0</code> in a help example can be replaced with the executable
 display name. Examples are display text: they are never parsed or run. Hosts
@@ -472,10 +479,26 @@ and is responsible for redacting it. Low-level <code>InvokeAsync</code> returns 
 invocation result and does not apply these exception mappings. Direct
 <code>CliParser.Parse</code> parses only the supplied argument vector; it does not read
 environment variables.</p>
+<p>For application dependencies, pass an <code>IServiceProvider</code> to <code>CliHostOptions</code>
+or <code>CliHostOptionsBuilder.WithServices</code>. A handler receives the same
+per-invocation host configuration through <code>CommandInvocationContext</code>, including
+<code>StandardOutput</code>, <code>StandardError</code>, <code>CancellationToken</code>, and typed service
+lookups. Providers and writers are caller-owned; the library does not dispose
+or share them across invocations. This keeps declarative binding, parsing,
+help, and dispatch while avoiding static or ambient invocation state.
+Generated command constructors and <code>[CliHandler]</code> methods can receive typed
+services automatically, marked with <code>[FromService]</code> or the standard MVC
+<code>[FromServices]</code> attribute when preferred. Use the standard
+<code>FromKeyedServicesAttribute(&quot;stdout&quot;)</code> or <code>(&quot;stderr&quot;)</code> parameter form for the
+configured writers, or supply exact custom names for a caller-owned
+<code>IKeyedServiceProvider</code>, such as the standard Microsoft DI provider.</p>
 <pre><code class="lang-sh">dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=missing
+dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
 </code></pre>
 <p>See the <a href="examples/16-ExceptionHandling/README.html">Exception handling example</a>
-for direct exit errors, central mappings, and a custom renderer.</p>
+for direct exit errors, central mappings, and a custom renderer. See the
+<a href="examples/18-InvocationHostServices/README.html">Invocation host services example</a>
+for invocation-local writers, cancellation and application services.</p>
 <h2 id="dispatch-one-executable-to-multiple-commands">Dispatch one executable to multiple commands</h2>
 <p>Multicall dispatch selects a root by the invoked executable's filename;
 root aliases work as executable names too. An explicit route can map another
@@ -504,7 +527,7 @@ published and run with trimming and NativeAOT on Linux x64. Other operating
 systems and processor architectures are not yet verified.</p>
 <pre><code class="lang-sh">bash scripts/verify-aot.sh
 </code></pre>
-<p>See the <a href="examples/02-Commands/README.html">Commands example</a> and <a href="https://github.com/mauve/Mauve.Cli/blob/v1.1.0/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md">AOT feature
+<p>See the <a href="examples/02-Commands/README.html">Commands example</a> and <a href="https://github.com/mauve/Mauve.Cli/blob/v1.2.0/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md">AOT feature
 specification</a> for the
 support check.</p>
 <h2 id="try-a-complete-sample-application">Try a complete sample application</h2>

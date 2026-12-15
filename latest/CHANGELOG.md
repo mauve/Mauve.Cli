@@ -6,6 +6,51 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Added
+
+- Invocation-local host services in declarative and explicit handlers:
+  `CliHostOptions` and `CliHostOptionsBuilder` can supply a caller-owned
+  `IServiceProvider`, while `CommandInvocationContext` exposes the configured
+  output/error writers, cancellation token, and typed service lookups without
+  static or ambient state. Generated constructors and `[CliHandler]` methods
+  also accept typed services and standard keyed
+  `FromKeyedServicesAttribute` parameters plus Mauve `FromServiceAttribute`
+  and MVC `FromServicesAttribute`; `"stdout"` and `"stderr"` resolve the
+  configured invocation writers, and custom keys use the standard
+  `IKeyedServiceProvider`. The invocation host-services example
+  covers both generated and manual command models.
+- Exact canonical or alias lookup for effective inherited options through
+  `CommandInvocationContext`, with existing owner/definition lookup and
+  provenance preserved.
+- Structured XML documentation metadata for generated and explicit command
+  models and sanitized custom help renderers, including lists, code, links,
+  member sections, and separate handler documentation.
+- Bounded `<inheritdoc>` and enrolled project-local `<include>` expansion for
+  generated documentation, with `MCLI002` diagnostics for invalid reuse.
+  Include handling has been verified on Linux; Windows and macOS remain
+  unverified.
+- An [XML documentation guide](docs/xml-documentation.md) and expanded
+  declarative and manual examples.
+- A versioned documentation site at <https://mauve.github.io/Mauve.Cli/> with
+  guides, examples and API reference for each release, `latest` and a `main`
+  preview.
+- `llms.txt` and `llms-full.txt` for AI coding agents, published with the site
+  and linked from the README. Both packages contain `llms.txt` with links for
+  their exact version.
+
+### Changed
+
+- Upgrade Mauve.Governance and derive NuGet package release notes from the
+  versioned changelog.
+- Upgrade Mauve.Governance to 0.22.0: import MTP and NativeAOT test reports
+  with the pinned Tool as target-scoped evidence and use combined requirement
+  metadata in tests.
+- Render structured summaries and remarks with nested list and code layout;
+  preserve existing description APIs and explicit metadata overrides.
+- The package project URL now points to the documentation site.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
@@ -68,6 +113,7 @@ Initial release of Mauve.Cli for .NET 11 and C# 15.
   per-requirement test evidence. Missing observations remain `NotObserved`;
   package publication is a separate release step.
 
-[Unreleased]: https://github.com/mauve/Mauve.Cli/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mauve/Mauve.Cli/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.2.0
 [1.1.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.1.0
 [1.0.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.0.0

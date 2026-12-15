@@ -43,7 +43,7 @@
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 
-  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Invocation.CliHostOptions.html">
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Invocation.CliHostOptions.html">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
@@ -234,6 +234,39 @@
 </dd>
     <dt><code>exceptionRenderer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CliExceptionRenderingContext.html">CliExceptionRenderingContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
     <dd><p>A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CliHostOptions__ctor_" data-uid="Mauve.Cli.Invocation.CliHostOptions.#ctor*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CliHostOptions__ctor_System_IO_TextWriter_" data-uid="Mauve.Cli.Invocation.CliHostOptions.#ctor(System.IO.TextWriter)">
+    <span dir="auto">CliHostOptions(TextWriter?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates host settings with an explicit standard-output writer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CliHostOptions(TextWriter? standardOutput)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>standardOutput</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.textwriter">TextWriter</a></dt>
+    <dd><p>The sink for rendered help.</p>
 </dd>
   </dl>
 
@@ -889,6 +922,41 @@
 
 
 
+  <a id="Mauve_Cli_Invocation_CliHostOptions_Services_" data-uid="Mauve.Cli.Invocation.CliHostOptions.Services*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CliHostOptions_Services" data-uid="Mauve.Cli.Invocation.CliHostOptions.Services">
+    <span dir="auto">Services</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the optional invocation-local host service provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IServiceProvider? Services { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iserviceprovider">IServiceProvider</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Mauve_Cli_Invocation_CliHostOptions_Services_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The provider remains caller-owned; invocation hosting does not dispose or share it automatically.</p>
+</div>
+
+
+
+
   <a id="Mauve_Cli_Invocation_CliHostOptions_StandardError_" data-uid="Mauve.Cli.Invocation.CliHostOptions.StandardError*" data-overload></a>
 
   <h3 id="Mauve_Cli_Invocation_CliHostOptions_StandardError" data-uid="Mauve.Cli.Invocation.CliHostOptions.StandardError">
@@ -977,6 +1045,108 @@
     <dt><a class="xref" href="Mauve.Cli.Definitions.CliSyntaxOptions.html">CliSyntaxOptions</a></dt>
     <dd></dd>
   </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Mauve_Cli_Invocation_CliHostOptions_CreateWithServices_" data-uid="Mauve.Cli.Invocation.CliHostOptions.CreateWithServices*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CliHostOptions_CreateWithServices_System_IServiceProvider_System_Boolean_System_IO_TextWriter_System_IO_TextWriter_System_Int32_System_Func_Mauve_Cli_Help_HelpDocument_System_Int32_System_String__System_Int32_System_Int32_System_Int32_System_String_System_Func_Mauve_Cli_Help_HelpTreeDocument_System_String__Mauve_Cli_Conversion_ConverterRegistry_System_Globalization_CultureInfo_Mauve_Cli_Definitions_CliSyntaxOptions_System_Boolean_System_String_System_Func_System_String_System_String__System_Char_System_Boolean_Mauve_Cli_Invocation_ExceptionMappingRegistry_System_Func_Mauve_Cli_Invocation_CliExceptionRenderingContext_System_String__" data-uid="Mauve.Cli.Invocation.CliHostOptions.CreateWithServices(System.IServiceProvider,System.Boolean,System.IO.TextWriter,System.IO.TextWriter,System.Int32,System.Func{Mauve.Cli.Help.HelpDocument,System.Int32,System.String},System.Int32,System.Int32,System.Int32,System.String,System.Func{Mauve.Cli.Help.HelpTreeDocument,System.String},Mauve.Cli.Conversion.ConverterRegistry,System.Globalization.CultureInfo,Mauve.Cli.Definitions.CliSyntaxOptions,System.Boolean,System.String,System.Func{System.String,System.String},System.Char,System.Boolean,Mauve.Cli.Invocation.ExceptionMappingRegistry,System.Func{Mauve.Cli.Invocation.CliExceptionRenderingContext,System.String})">
+    <span dir="auto">CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func&lt;HelpDocument, int, string&gt;?, int, int, int, string?, Func&lt;HelpTreeDocument, string&gt;?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func&lt;string, string?&gt;?, char, bool, ExceptionMappingRegistry?, Func&lt;CliExceptionRenderingContext, string&gt;?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates host settings with an invocation-local service provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static CliHostOptions CreateWithServices(IServiceProvider? services, bool includeArgumentTextInDiagnostics = true, TextWriter? standardOutput = null, TextWriter? standardError = null, int helpWidth = 80, Func&lt;HelpDocument, int, string&gt;? helpRenderer = null, int invalidInputExitCode = 2, int noHandlerExitCode = 1, int cancelledExitCode = 130, string? executableName = null, Func&lt;HelpTreeDocument, string&gt;? helpTreeRenderer = null, ConverterRegistry? converters = null, CultureInfo? numericCulture = null, CliSyntaxOptions? syntax = null, bool enableEnvironmentVariables = false, string? environmentVariablePrefix = null, Func&lt;string, string?&gt;? environmentVariableLookup = null, char environmentVariableDelimiter = &#39;,&#39;, bool environmentVariablesEnabledByDefault = true, ExceptionMappingRegistry? exceptionMappings = null, Func&lt;CliExceptionRenderingContext, string&gt;? exceptionRenderer = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>services</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iserviceprovider">IServiceProvider</a></dt>
+    <dd><p>The optional caller-owned invocation-local service provider.</p>
+</dd>
+    <dt><code>includeArgumentTextInDiagnostics</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether host diagnostics include escaped, bounded unexpected positional text.</p>
+</dd>
+    <dt><code>standardOutput</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.textwriter">TextWriter</a></dt>
+    <dd><p>The sink for rendered help.</p>
+</dd>
+    <dt><code>standardError</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.textwriter">TextWriter</a></dt>
+    <dd><p>The sink for input and invocation diagnostics.</p>
+</dd>
+    <dt><code>helpWidth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The preferred width passed to the help renderer.</p>
+</dd>
+    <dt><code>helpRenderer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Mauve.Cli.Help.HelpDocument.html">HelpDocument</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>An optional custom renderer for sanitized help documents.</p>
+</dd>
+    <dt><code>invalidInputExitCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The returned code for malformed command input.</p>
+</dd>
+    <dt><code>noHandlerExitCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The returned code when the selected command has no handler.</p>
+</dd>
+    <dt><code>cancelledExitCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The returned code for caller cancellation.</p>
+</dd>
+    <dt><code>executableName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The executable name used for help and multicall route selection, defaulting to process argv zero.</p>
+</dd>
+    <dt><code>helpTreeRenderer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Mauve.Cli.Help.HelpTreeDocument.html">HelpTreeDocument</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>An optional custom renderer for sanitized help trees.</p>
+</dd>
+    <dt><code>converters</code> <a class="xref" href="Mauve.Cli.Conversion.ConverterRegistry.html">ConverterRegistry</a></dt>
+    <dd><p>Additional host converters; exact model/host conflicts are rejected.</p>
+</dd>
+    <dt><code>numericCulture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.globalization.cultureinfo">CultureInfo</a></dt>
+    <dd><p>The optional explicit numeric decimal-separator culture.</p>
+</dd>
+    <dt><code>syntax</code> <a class="xref" href="Mauve.Cli.Definitions.CliSyntaxOptions.html">CliSyntaxOptions</a></dt>
+    <dd><p>The option prefixes.</p>
+</dd>
+    <dt><code>enableEnvironmentVariables</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether environment-variable option binding is enabled.</p>
+</dd>
+    <dt><code>environmentVariablePrefix</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The environment-variable prefix, defaulting to the normalized root command name.</p>
+</dd>
+    <dt><code>environmentVariableLookup</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>An optional environment-variable lookup; defaults to the process environment.</p>
+</dd>
+    <dt><code>environmentVariableDelimiter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a></dt>
+    <dd><p>The delimiter used by CSV-encoded collection values.</p>
+</dd>
+    <dt><code>environmentVariablesEnabledByDefault</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether options inheriting host policy are eligible for environment binding.</p>
+</dd>
+    <dt><code>exceptionMappings</code> <a class="xref" href="Mauve.Cli.Invocation.ExceptionMappingRegistry.html">ExceptionMappingRegistry</a></dt>
+    <dd><p>High-level host exception mappings; unmatched faults propagate unchanged.</p>
+</dd>
+    <dt><code>exceptionRenderer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Mauve.Cli.Invocation.CliExceptionRenderingContext.html">CliExceptionRenderingContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Invocation.CliHostOptions.html">CliHostOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
 
 
 

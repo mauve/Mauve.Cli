@@ -43,7 +43,7 @@
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 
-  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/CHANGELOG.html">
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.2.0/CHANGELOG.html">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -83,9 +83,53 @@
 <p>All notable changes to this project will be documented here. The format is
 based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and
 versions follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
-<h2 id="unreleased"><a href="https://github.com/mauve/Mauve.Cli/compare/v1.1.0...HEAD">Unreleased</a></h2>
-<h2 id="110---2026-12-05"><a href="https://github.com/mauve/Mauve.Cli/releases/tag/v1.1.0">1.1.0</a> - 2026-12-05</h2>
+<h2 id="unreleased"><a href="https://github.com/mauve/Mauve.Cli/compare/v1.2.0...HEAD">Unreleased</a></h2>
+<h2 id="120---2026-12-15"><a href="https://github.com/mauve/Mauve.Cli/releases/tag/v1.2.0">1.2.0</a> - 2026-12-15</h2>
 <h3 id="added">Added</h3>
+<ul>
+<li>Invocation-local host services in declarative and explicit handlers:
+<code>CliHostOptions</code> and <code>CliHostOptionsBuilder</code> can supply a caller-owned
+<code>IServiceProvider</code>, while <code>CommandInvocationContext</code> exposes the configured
+output/error writers, cancellation token, and typed service lookups without
+static or ambient state. Generated constructors and <code>[CliHandler]</code> methods
+also accept typed services and standard keyed
+<code>FromKeyedServicesAttribute</code> parameters plus Mauve <code>FromServiceAttribute</code>
+and MVC <code>FromServicesAttribute</code>; <code>&quot;stdout&quot;</code> and <code>&quot;stderr&quot;</code> resolve the
+configured invocation writers, and custom keys use the standard
+<code>IKeyedServiceProvider</code>. The invocation host-services example
+covers both generated and manual command models.</li>
+<li>Exact canonical or alias lookup for effective inherited options through
+<code>CommandInvocationContext</code>, with existing owner/definition lookup and
+provenance preserved.</li>
+<li>Structured XML documentation metadata for generated and explicit command
+models and sanitized custom help renderers, including lists, code, links,
+member sections, and separate handler documentation.</li>
+<li>Bounded <code>&lt;inheritdoc&gt;</code> and enrolled project-local <code>&lt;include&gt;</code> expansion for
+generated documentation, with <code>MCLI002</code> diagnostics for invalid reuse.
+Include handling has been verified on Linux; Windows and macOS remain
+unverified.</li>
+<li>An <a href="docs/xml-documentation.html">XML documentation guide</a> and expanded
+declarative and manual examples.</li>
+<li>A versioned documentation site at <a href="https://mauve.github.io/Mauve.Cli/">https://mauve.github.io/Mauve.Cli/</a> with
+guides, examples and API reference for each release, <code>latest</code> and a <code>main</code>
+preview.</li>
+<li><code>llms.txt</code> and <code>llms-full.txt</code> for AI coding agents, published with the site
+and linked from the README. Both packages contain <code>llms.txt</code> with links for
+their exact version.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Upgrade Mauve.Governance and derive NuGet package release notes from the
+versioned changelog.</li>
+<li>Upgrade Mauve.Governance to 0.22.0: import MTP and NativeAOT test reports
+with the pinned Tool as target-scoped evidence and use combined requirement
+metadata in tests.</li>
+<li>Render structured summaries and remarks with nested list and code layout;
+preserve existing description APIs and explicit metadata overrides.</li>
+<li>The package project URL now points to the documentation site.</li>
+</ul>
+<h2 id="110---2026-12-05"><a href="https://github.com/mauve/Mauve.Cli/releases/tag/v1.1.0">1.1.0</a> - 2026-12-05</h2>
+<h3 id="added-1">Added</h3>
 <ul>
 <li>Add a .NET 10 runtime asset while retaining .NET 11 support. The generator
 remains a build-time-only <code>netstandard2.0</code> analyzer. Union conversion remains
@@ -93,7 +137,7 @@ supported only on .NET 11 and later.</li>
 </ul>
 <h2 id="100---2026-12-04"><a href="https://github.com/mauve/Mauve.Cli/releases/tag/v1.0.0">1.0.0</a> - 2026-12-04</h2>
 <p>Initial release of Mauve.Cli for .NET 11 and C# 15.</p>
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li>Equivalent declarative and explicit command models, with nested commands,
 aliases, visibility settings, and deterministic command-path selection.</li>

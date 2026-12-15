@@ -1,0 +1,2079 @@
+{
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "source_base_path": "/home/runner/work/_temp/docs/staging",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "CHANGELOG.md",
+      "output": {
+        ".html": {
+          "relative_path": "CHANGELOG.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "FEATURES.md",
+      "output": {
+        ".html": {
+          "relative_path": "FEATURES.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionCandidate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionCandidate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionCandidate",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionCandidate.yml\" sourcestartlinenumber=\"1\">A logical completion candidate and the token segment it replaces.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionCandidateKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionCandidateKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionCandidateKind",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionCandidateKind.yml\" sourcestartlinenumber=\"1\">Identifies the kind of completion candidate.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionContext",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionContext.yml\" sourcestartlinenumber=\"1\">Exposes only explicitly allowed values from completed input to a provider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionDependency.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionDependency.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionDependency",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionDependency.yml\" sourcestartlinenumber=\"1\">Identifies one explicitly allowed value dependency for a provider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionOutcome",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionOutcome.yml\" sourcestartlinenumber=\"1\">Identifies the result of a completion request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionProvider.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionProvider.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionProvider",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionProvider.yml\" sourcestartlinenumber=\"1\">Provides bounded asynchronous values for one completion target.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionProviderRegistry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionProviderRegistry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionProviderRegistry",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionProviderRegistry.yml\" sourcestartlinenumber=\"1\">An immutable registry of explicitly scoped completion providers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionProviderRegistryBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionProviderRegistryBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionProviderRegistryBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionProviderRegistryBuilder.yml\" sourcestartlinenumber=\"1\">Builds an immutable registry of explicitly scoped completion providers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionRequest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionRequest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionRequest",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionRequest.yml\" sourcestartlinenumber=\"1\">Defines an already-tokenized completion request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionResult",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionResult.yml\" sourcestartlinenumber=\"1\">An immutable completion outcome with explicit completeness status.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionService.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionService.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionService",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionService.yml\" sourcestartlinenumber=\"1\">Completes already-tokenized arguments without invoking application handlers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.CompletionValue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.CompletionValue.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion.CompletionValue",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Completion.CompletionValue.yml\" sourcestartlinenumber=\"1\">A logical value suggested by an application completion provider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Completion.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Completion.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Completion",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ConversionContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ConversionContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ConversionContext",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ConversionContext.yml\" sourcestartlinenumber=\"1\">Provides bounded metadata to an explicitly registered converter.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ConverterRegistry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ConverterRegistry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ConverterRegistry",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ConverterRegistry.yml\" sourcestartlinenumber=\"1\">An immutable registry of explicitly declared value converters.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ConverterRegistryBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ConverterRegistryBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ConverterRegistryBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ConverterRegistryBuilder.yml\" sourcestartlinenumber=\"1\">Builds an immutable registry of explicitly declared converters.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ICliValueConverter-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ICliValueConverter-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ICliValueConverter<T>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ICliValueConverter-1.yml\" sourcestartlinenumber=\"1\">Provides a statically referenced converter without runtime discovery.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.UnionConverterBuilder-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.UnionConverterBuilder-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.UnionConverterBuilder<TUnion>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.UnionConverterBuilder-1.yml\" sourcestartlinenumber=\"1\">Registers ordered, statically referenced case factories for a union.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ValueConversion-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ValueConversion-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ValueConversion<T>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ValueConversion-1.yml\" sourcestartlinenumber=\"1\">The result of a value conversion.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ValueConversion.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ValueConversion.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ValueConversion",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ValueConversion.yml\" sourcestartlinenumber=\"1\">Creates generic conversion outcomes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ValueConverter-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ValueConverter-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ValueConverter<T>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ValueConverter-1.yml\" sourcestartlinenumber=\"1\">Converts one complete token to a declared type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.ValueConverterRegistration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.ValueConverterRegistration.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion.ValueConverterRegistration",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Conversion.ValueConverterRegistration.yml\" sourcestartlinenumber=\"1\">An immutable, typed converter for one scalar or collection element definition.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Conversion.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Conversion.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Conversion",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliAllowedValuesAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliAllowedValuesAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliAllowedValuesAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliAllowedValuesAttribute.yml\" sourcestartlinenumber=\"1\">Restricts a string to a fixed, case-sensitive set of accepted values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliArgumentAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliArgumentAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliArgumentAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliArgumentAttribute.yml\" sourcestartlinenumber=\"1\">Binds an unnamed command-line value to a property according to its position.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliChildAttribute-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliChildAttribute-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliChildAttribute<TCommand>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliChildAttribute-1.yml\" sourcestartlinenumber=\"1\">Adds another command below the command carrying this attribute.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliCommandAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliCommandAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliCommandAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliCommandAttribute.yml\" sourcestartlinenumber=\"1\">Turns a partial class into a command whose options, arguments and handler are generated at build time.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliConverterAttribute-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliConverterAttribute-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliConverterAttribute<TConverter>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliConverterAttribute-1.yml\" sourcestartlinenumber=\"1\">Chooses how command-line text is converted into a property value.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliCrossValidatorAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliCrossValidatorAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliCrossValidatorAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliCrossValidatorAttribute.yml\" sourcestartlinenumber=\"1\">Checks a relationship between several bound properties before the selected command handler runs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliDirectiveAttribute-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliDirectiveAttribute-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliDirectiveAttribute<TDirective>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliDirectiveAttribute-1.yml\" sourcestartlinenumber=\"1\">Makes a standalone directive available to a root command and all of its children.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliDirectiveAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliDirectiveAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliDirectiveAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliDirectiveAttribute.yml\" sourcestartlinenumber=\"1\">Declares an action that can run before normal command processing, using bracket syntax such as <code>[notice]</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliHandlerAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliHandlerAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliHandlerAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliHandlerAttribute.yml\" sourcestartlinenumber=\"1\">Selects the instance method to run after the command's input has been converted and validated.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliLengthAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliLengthAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliLengthAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliLengthAttribute.yml\" sourcestartlinenumber=\"1\">Requires a string length or collection item count to fall between two limits, including both limits.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliMaxLengthAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliMaxLengthAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliMaxLengthAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliMaxLengthAttribute.yml\" sourcestartlinenumber=\"1\">Limits the length of a string or the number of items in a collection.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliMaxValueAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliMaxValueAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliMaxValueAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliMaxValueAttribute.yml\" sourcestartlinenumber=\"1\">Requires a numeric, date, time or duration value to be no greater than a specified bound.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliMinLengthAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliMinLengthAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliMinLengthAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliMinLengthAttribute.yml\" sourcestartlinenumber=\"1\">Requires at least a specified string length or number of collection items.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliMinValueAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliMinValueAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliMinValueAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliMinValueAttribute.yml\" sourcestartlinenumber=\"1\">Requires a numeric, date, time or duration value to be at least a specified bound.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliNotEmptyAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliNotEmptyAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliNotEmptyAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliNotEmptyAttribute.yml\" sourcestartlinenumber=\"1\">Rejects null, empty or whitespace-only strings, or null and empty collections.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliOptionAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliOptionAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliOptionAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliOptionAttribute.yml\" sourcestartlinenumber=\"1\">Binds a named option, such as <code>--output file.txt</code>, to a property.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliOptionPackAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliOptionPackAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliOptionPackAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliOptionPackAttribute.yml\" sourcestartlinenumber=\"1\">Groups reusable option properties into a partial class that commands receive through their constructors.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliParentAttribute-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliParentAttribute-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliParentAttribute<TCommand>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliParentAttribute-1.yml\" sourcestartlinenumber=\"1\">Attaches the command carrying this attribute below another command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliRangeAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliRangeAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliRangeAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliRangeAttribute.yml\" sourcestartlinenumber=\"1\">Requires a numeric, date, time or duration value to be between two bounds, including both endpoints.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliValidationTarget.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliValidationTarget.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliValidationTarget",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliValidationTarget.yml\" sourcestartlinenumber=\"1\">Chooses whether a validation rule checks the complete property value or each item in a collection.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.CliValidatorAttribute-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.CliValidatorAttribute-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.CliValidatorAttribute<TProvider>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.CliValidatorAttribute-1.yml\" sourcestartlinenumber=\"1\">Uses your own rule to validate a converted property value or each item in a collection.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.FromServiceAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.FromServiceAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.FromServiceAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.FromServiceAttribute.yml\" sourcestartlinenumber=\"1\">Marks a generated constructor or handler parameter for typed invocation-local service injection.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.BareValuePolicy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.BareValuePolicy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.BareValuePolicy",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.BareValuePolicy.yml\" sourcestartlinenumber=\"1\">Defines the value assigned to an optional option used without an inline value.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.CliLimits.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.CliLimits.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.CliLimits",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.CliLimits.yml\" sourcestartlinenumber=\"1\">Configures bounded model and argument processing limits.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.CliSyntaxOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.CliSyntaxOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.CliSyntaxOptions",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.CliSyntaxOptions.yml\" sourcestartlinenumber=\"1\">Configures option prefixes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.CommandBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.CommandBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.CommandBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.CommandBuilder.yml\" sourcestartlinenumber=\"1\">Builds a command graph that can be validated into an immutable model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.CommandDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.CommandDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.CommandDefinition",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.CommandDefinition.yml\" sourcestartlinenumber=\"1\">An immutable command in a validated model snapshot.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.CommandModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.CommandModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.CommandModel",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.CommandModel.yml\" sourcestartlinenumber=\"1\">An immutable, validated snapshot of a command graph.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.DefaultValuePolicy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.DefaultValuePolicy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.DefaultValuePolicy",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.DefaultValuePolicy.yml\" sourcestartlinenumber=\"1\">Defines how a definition obtains a value when it is absent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.DirectiveBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.DirectiveBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.DirectiveBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.DirectiveBuilder.yml\" sourcestartlinenumber=\"1\">Builds one directive registration on a command model root.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.DirectiveDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.DirectiveDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.DirectiveDefinition",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.DirectiveDefinition.yml\" sourcestartlinenumber=\"1\">An immutable directive registration on a command model root.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.DirectiveValueDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.DirectiveValueDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.DirectiveValueDefinition",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.DirectiveValueDefinition.yml\" sourcestartlinenumber=\"1\">Describes one ordered bare value accepted by a directive.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.EnvironmentVariableBinding.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.EnvironmentVariableBinding.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.EnvironmentVariableBinding",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.EnvironmentVariableBinding.yml\" sourcestartlinenumber=\"1\">Controls whether an option may receive a value from an environment variable.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.OptionAlias.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.OptionAlias.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.OptionAlias",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.OptionAlias.yml\" sourcestartlinenumber=\"1\">An explicitly registered spelling for an option.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.OptionAliasKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.OptionAliasKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.OptionAliasKind",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.OptionAliasKind.yml\" sourcestartlinenumber=\"1\">Describes the meaning of an option alias.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.OptionArity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.OptionArity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.OptionArity",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.OptionArity.yml\" sourcestartlinenumber=\"1\">Describes how an option occurrence consumes and stores values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.OptionDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.OptionDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.OptionDefinition",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.OptionDefinition.yml\" sourcestartlinenumber=\"1\">Describes one option independently of any parse invocation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.OptionDisplayGroup.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.OptionDisplayGroup.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.OptionDisplayGroup",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.OptionDisplayGroup.yml\" sourcestartlinenumber=\"1\">Defines stable grouping metadata for an option in generated help.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.OptionPackBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.OptionPackBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.OptionPackBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.OptionPackBuilder.yml\" sourcestartlinenumber=\"1\">Builds a reusable group of options and nested pack inclusions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.OptionScope.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.OptionScope.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.OptionScope",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.OptionScope.yml\" sourcestartlinenumber=\"1\">Controls whether an option is visible only to its owner or inherited by descendants.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.PositionalDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.PositionalDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions.PositionalDefinition",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Definitions.PositionalDefinition.yml\" sourcestartlinenumber=\"1\">Describes one ordered positional argument.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Definitions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Definitions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Definitions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.CliDocumentation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.CliDocumentation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation.CliDocumentation",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Documentation.CliDocumentation.yml\" sourcestartlinenumber=\"1\">Immutable structured documentation for a CLI declaration.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.DocumentationNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.DocumentationNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation.DocumentationNode",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Documentation.DocumentationNode.yml\" sourcestartlinenumber=\"1\">An immutable part of structured CLI documentation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.DocumentationNodeKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.DocumentationNodeKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation.DocumentationNodeKind",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Documentation.DocumentationNodeKind.yml\" sourcestartlinenumber=\"1\">Identifies a part of structured documentation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpCommandItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpCommandItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpCommandItem",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpCommandItem.yml\" sourcestartlinenumber=\"1\">A visible child command summary in a help document.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpDirectiveItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpDirectiveItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpDirectiveItem",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpDirectiveItem.yml\" sourcestartlinenumber=\"1\">A visible directive syntax and sanitized description.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpDocument.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpDocument.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpDocument",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpDocument.yml\" sourcestartlinenumber=\"1\">Sanitized, sensitivity-filtered help data projected from a command model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpOptionGroup.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpOptionGroup.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpOptionGroup",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpOptionGroup.yml\" sourcestartlinenumber=\"1\">A stable help group with ordered visible options.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpOptionItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpOptionItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpOptionItem",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpOptionItem.yml\" sourcestartlinenumber=\"1\">A visible option summary in a help document.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpOutput",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpOutput.yml\" sourcestartlinenumber=\"1\">Writes help through an application-selected text renderer and sink.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpPositionalItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpPositionalItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpPositionalItem",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpPositionalItem.yml\" sourcestartlinenumber=\"1\">A visible positional summary in a help document.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpTextRenderer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpTextRenderer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpTextRenderer",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpTextRenderer.yml\" sourcestartlinenumber=\"1\">Renders sanitized help documents as deterministic plain text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpTreeDocument.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpTreeDocument.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpTreeDocument",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpTreeDocument.yml\" sourcestartlinenumber=\"1\">A sanitized, ordered projection of a command tree.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpTreeItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpTreeItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpTreeItem",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpTreeItem.yml\" sourcestartlinenumber=\"1\">A sanitized command or omission marker in a help tree.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpTreeOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpTreeOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpTreeOutput",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpTreeOutput.yml\" sourcestartlinenumber=\"1\">Writes a sanitized help tree through a renderer and sink.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.HelpTreeRenderer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.HelpTreeRenderer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help.HelpTreeRenderer",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Help.HelpTreeRenderer.yml\" sourcestartlinenumber=\"1\">Renders a sanitized command tree with Unicode relationship connectors.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Help.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Help.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Help",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CliExceptionRenderingContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CliExceptionRenderingContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CliExceptionRenderingContext",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliExceptionRenderingContext.yml\" sourcestartlinenumber=\"1\">Provides mapped failure data to a host-owned exception renderer.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CliExceptionResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CliExceptionResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CliExceptionResult",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliExceptionResult.yml\" sourcestartlinenumber=\"1\">Contains a failure exit code and an explicitly safe public message.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CliExitCodeException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CliExitCodeException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CliExitCodeException",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliExitCodeException.yml\" sourcestartlinenumber=\"1\">Describes an application failure that high-level CLI hosts can render safely.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CliHostOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CliHostOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CliHostOptions",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliHostOptions.yml\" sourcestartlinenumber=\"1\">Configures host output, parsing and high-level exception/exit-code policy.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CliHostOptionsBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CliHostOptionsBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliHostOptionsBuilder.yml\" sourcestartlinenumber=\"1\">Builds reusable immutable host-option snapshots with constructor-equivalent defaults.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CliInvoker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CliInvoker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CliInvoker",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliInvoker.yml\" sourcestartlinenumber=\"1\">Parses and invokes one selected command without terminating the process.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CliMulticallRoute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CliMulticallRoute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CliMulticallRoute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliMulticallRoute.yml\" sourcestartlinenumber=\"1\">Maps an executable name to a command path in a supplied multicall model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.CommandInvocationContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.CommandInvocationContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.CommandInvocationContext",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CommandInvocationContext.yml\" sourcestartlinenumber=\"1\">Provides typed values for one validated command invocation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.DirectiveInvocationContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.DirectiveInvocationContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.DirectiveInvocationContext",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.DirectiveInvocationContext.yml\" sourcestartlinenumber=\"1\">Provides the validated values and selected command for one directive occurrence.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.DirectiveResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.DirectiveResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.DirectiveResult",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.DirectiveResult.yml\" sourcestartlinenumber=\"1\">Controls whether directive processing continues.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.ExceptionMappingRegistry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.ExceptionMappingRegistry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.ExceptionMappingRegistry",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.ExceptionMappingRegistry.yml\" sourcestartlinenumber=\"1\">Contains immutable, host-local exception mappings with most-specific class matching.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.ExceptionMappingRegistryBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.ExceptionMappingRegistryBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.ExceptionMappingRegistryBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.ExceptionMappingRegistryBuilder.yml\" sourcestartlinenumber=\"1\">Builds immutable snapshots of explicitly typed exception mappings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.IGeneratedCliCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.IGeneratedCliCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.IGeneratedCliCommand",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.IGeneratedCliCommand.yml\" sourcestartlinenumber=\"1\">Identifies a command root with a source-generated model factory.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.IGeneratedCliCommandBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.IGeneratedCliCommandBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.IGeneratedCliCommandBuilder",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.IGeneratedCliCommandBuilder.yml\" sourcestartlinenumber=\"1\">Identifies a generated root that can create a mutable command builder.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.ISynchronousGeneratedCliCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.ISynchronousGeneratedCliCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.ISynchronousGeneratedCliCommand",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.ISynchronousGeneratedCliCommand.yml\" sourcestartlinenumber=\"1\">Identifies a generated command root whose entire command tree is synchronous.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.InvocationOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.InvocationOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.InvocationOutcome",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.InvocationOutcome.yml\" sourcestartlinenumber=\"1\">Describes the result of a high-level command invocation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.InvocationResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.InvocationResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.InvocationResult",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.InvocationResult.yml\" sourcestartlinenumber=\"1\">Contains an invocation outcome and its parse result, when available.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.OptionPackContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.OptionPackContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.OptionPackContext",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.OptionPackContext.yml\" sourcestartlinenumber=\"1\">Provides invocation-local values for one included option pack.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.PredefinedDirectives.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.PredefinedDirectives.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation.PredefinedDirectives",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.PredefinedDirectives.yml\" sourcestartlinenumber=\"1\">Creates opt-in root directives for debugging and command-line completion.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Invocation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Invocation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Invocation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.CliParser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.CliParser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.CliParser",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.CliParser.yml\" sourcestartlinenumber=\"1\">Parses an already-tokenized argument vector against a validated command model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.CliValue-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.CliValue-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.CliValue<T>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.CliValue-1.yml\" sourcestartlinenumber=\"1\">A typed CLI value together with its availability and provenance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ParseDiagnostic.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ParseDiagnostic.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ParseDiagnostic",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ParseDiagnostic.yml\" sourcestartlinenumber=\"1\">A structured parse diagnostic with original token coordinates.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ParseDiagnosticCode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ParseDiagnosticCode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ParseDiagnosticCode",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ParseDiagnosticCode.yml\" sourcestartlinenumber=\"1\">Identifies a deterministic input or model diagnostic category.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ParseOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ParseOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ParseOutcome",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ParseOutcome.yml\" sourcestartlinenumber=\"1\">Describes the overall parsing outcome.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ParseResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ParseResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ParseResult",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ParseResult.yml\" sourcestartlinenumber=\"1\">An immutable parse outcome with diagnostics, coordinates, and typed values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ParsedDirective.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ParsedDirective.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ParsedDirective",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ParsedDirective.yml\" sourcestartlinenumber=\"1\">A validated directive occurrence and its typed values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ParsedValue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ParsedValue.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ParsedValue",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ParsedValue.yml\" sourcestartlinenumber=\"1\">An immutable value entry bound to a definition and owner.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.UnmatchedToken.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.UnmatchedToken.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.UnmatchedToken",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.UnmatchedToken.yml\" sourcestartlinenumber=\"1\">A caller-inspectable token that was not assigned to a definition.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ValueOrigin.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ValueOrigin.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ValueOrigin",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ValueOrigin.yml\" sourcestartlinenumber=\"1\">Describes where a parsed value came from.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.ValuePresence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.ValuePresence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing.ValuePresence",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Parsing.ValuePresence.yml\" sourcestartlinenumber=\"1\">Describes whether and how a value was supplied.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Parsing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Parsing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Parsing",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.CliValidationException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.CliValidationException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.CliValidationException",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.CliValidationException.yml\" sourcestartlinenumber=\"1\">Signals an expected validation rejection, not an application fault.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.CliValidators.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.CliValidators.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.CliValidators",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.CliValidators.yml\" sourcestartlinenumber=\"1\">Creates reusable, statically typed validation rules.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.CrossValueValidator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.CrossValueValidator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.CrossValueValidator",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.CrossValueValidator.yml\" sourcestartlinenumber=\"1\">Validates relationships among values of one selected command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.ICliValidator-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.ICliValidator-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.ICliValidator<T>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.ICliValidator-1.yml\" sourcestartlinenumber=\"1\">Provides validation through a statically referenced implementation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.IValueValidator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.IValueValidator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.IValueValidator",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.IValueValidator.yml\" sourcestartlinenumber=\"1\">Represents a value validator with an explicit target type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.ValidationContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.ValidationContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.ValidationContext",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.ValidationContext.yml\" sourcestartlinenumber=\"1\">Read-only values and presence for one validation stage.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.ValueValidationOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.ValueValidationOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.ValueValidationOutcome",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.ValueValidationOutcome.yml\" sourcestartlinenumber=\"1\">The result of a value or cross-value validation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.ValueValidator-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.ValueValidator-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.ValueValidator<T>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.ValueValidator-1.yml\" sourcestartlinenumber=\"1\">A typed value validator.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.ValueValidatorCallback-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.ValueValidatorCallback-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation.ValueValidatorCallback<T>",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Validation.ValueValidatorCallback-1.yml\" sourcestartlinenumber=\"1\">Validates one typed value after conversion and default application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Validation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Validation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Validation",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "api/toc.json"
+        },
+        ".html": {
+          "relative_path": "api/toc.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/xml-documentation.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/xml-documentation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/00-FileUtilities/Declarative/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/00-FileUtilities/Declarative/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/00-FileUtilities/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/00-FileUtilities/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/01-Hello/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/01-Hello/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/02-Commands/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/02-Commands/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/03-Values/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/03-Values/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/04-ValueShapes/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/04-ValueShapes/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/05-Validation/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/05-Validation/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/06-HelpAndErrors/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/06-HelpAndErrors/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/07-OptionScope/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/07-OptionScope/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/08-OptionPacks/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/08-OptionPacks/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/09-Completion/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/09-Completion/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/10-Directives/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/10-Directives/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/11-XmlDocumentation/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/11-XmlDocumentation/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/12-BuiltInTypes/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/12-BuiltInTypes/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/13-CustomConverters/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/13-CustomConverters/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/14-ShortOptions/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/14-ShortOptions/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/15-OptionSources/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/15-OptionSources/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/16-ExceptionHandling/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/16-ExceptionHandling/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/17-Multicall/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/17-Multicall/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/18-InvocationHostServices/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/18-InvocationHostServices/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "examples/toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "examples/toc.json"
+        },
+        ".html": {
+          "relative_path": "examples/toc.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "llms-full.txt",
+      "output": {
+        "resource": {
+          "relative_path": "llms-full.txt"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "llms.txt",
+      "output": {
+        "resource": {
+          "relative_path": "llms.txt"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "toc.json"
+        },
+        ".html": {
+          "relative_path": "toc.html"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

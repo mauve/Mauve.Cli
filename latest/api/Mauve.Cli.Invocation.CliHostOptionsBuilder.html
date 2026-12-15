@@ -43,7 +43,7 @@
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 
-  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html">
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
@@ -747,6 +747,45 @@
   <dl class="parameters">
     <dt><code>culture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.globalization.cultureinfo">CultureInfo</a></dt>
     <dd><p>The explicit decimal-separator culture.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Invocation.CliHostOptionsBuilder.html">CliHostOptionsBuilder</a></dt>
+    <dd><p>This builder.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Invocation_CliHostOptionsBuilder_WithServices_" data-uid="Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Invocation_CliHostOptionsBuilder_WithServices_System_IServiceProvider_" data-uid="Mauve.Cli.Invocation.CliHostOptionsBuilder.WithServices(System.IServiceProvider)">
+    <span dir="auto">WithServices(IServiceProvider?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the caller-owned invocation-local service provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CliHostOptionsBuilder WithServices(IServiceProvider? services)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>services</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iserviceprovider">IServiceProvider</a></dt>
+    <dd><p>The provider used by invocation contexts. Null removes a previously configured provider.</p>
 </dd>
   </dl>
 

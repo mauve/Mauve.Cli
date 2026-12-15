@@ -43,7 +43,7 @@
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 
-  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/index.html">
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.2.0/index.html">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -84,6 +84,19 @@
 Describe commands with C# attributes and use the source generator, or build
 the command model directly in C#. Both approaches use the same parser and
 runtime.</p>
+<p>📖 <strong>Documentation:</strong> <a href="https://mauve.github.io/Mauve.Cli/">https://mauve.github.io/Mauve.Cli/</a> — guides, examples
+and API reference for the latest release and every published version.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p><strong>AI coding agents:</strong> before writing or reviewing code that uses Mauve.Cli,
+read <a href="https://mauve.github.io/Mauve.Cli/latest/llms.txt"><code>llms.txt</code></a>. It lists
+the rules for using the API as intended and links to the relevant guides.
+<a href="https://mauve.github.io/Mauve.Cli/latest/llms-full.txt"><code>llms-full.txt</code></a>
+contains the complete guides, example sources and a public API summary in a
+single file. Replace <code>latest</code> with a version, such as <code>1.1.0</code>, to match the
+package version you use. Each NuGet package also contains <code>llms.txt</code> for its
+exact version.</p>
+</div>
 <h2 id="try-a-command">Try a command</h2>
 <p>Run these examples from the repository root with the .NET 11 SDK:</p>
 <pre><code class="lang-sh">dotnet run --project examples/01-Hello/Declarative
@@ -132,21 +145,25 @@ if (result.Outcome == ParseOutcome.Validated
 </code></pre>
 <h2 id="explore">Explore</h2>
 <ul>
+<li><a href="https://mauve.github.io/Mauve.Cli/">Documentation site</a> — the guides below
+and the API reference, published for each release.</li>
 <li><a href="FEATURES.html">Features</a> — a user-facing guide to what the library can do,
 with runnable commands and links to the matching examples.</li>
 <li><a href="examples/README.html">Examples</a> — all example applications, each with
 Declarative and Manual versions.</li>
-<li><a href="https://github.com/mauve/Mauve.Cli/blob/v1.1.0/CONTRIBUTING.md">Contributor guide</a> — repository setup and development
+<li><a href="docs/xml-documentation.html">XML documentation</a> — using XML comments for
+generated help.</li>
+<li><a href="https://github.com/mauve/Mauve.Cli/blob/v1.2.0/CONTRIBUTING.md">Contributor guide</a> — repository setup and development
 workflow.</li>
 </ul>
 <h2 id="install">Install</h2>
-<p>Version 1.0.0 is available on NuGet.org for .NET 11. The next release will
-also include a .NET 10 runtime asset. Install <code>Mauve.Cli</code> for the explicit API:</p>
-<pre><code class="lang-sh">dotnet add package Mauve.Cli --version 1.0.0
+<p>Version 1.1.0 is available on NuGet.org for .NET 10 and .NET 11.
+Install <code>Mauve.Cli</code> for the explicit API:</p>
+<pre><code class="lang-sh">dotnet add package Mauve.Cli --version 1.1.0
 </code></pre>
 <p>For the declarative API, install the generator package instead; it depends
 on the matching runtime version:</p>
-<pre><code class="lang-sh">dotnet add package Mauve.Cli.Generators --version 1.0.0
+<pre><code class="lang-sh">dotnet add package Mauve.Cli.Generators --version 1.1.0
 </code></pre>
 <p>The runtime package supports .NET 10 and .NET 11. Union declarations and
 <code>RegisterUnion</code> require .NET 11 or later; union support is unavailable when

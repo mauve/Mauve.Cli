@@ -43,7 +43,7 @@
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 
-  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.1.0/examples/11-XmlDocumentation/README.html">
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Cli/1.2.0/examples/11-XmlDocumentation/README.html">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -95,11 +95,11 @@
 <h1 id="11---xml-documentation-and-help-examples">11 - XML documentation and help examples</h1>
 
 <blockquote>
-<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.1.0/examples/11-XmlDocumentation">examples/11-XmlDocumentation</a></p>
+<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.2.0/examples/11-XmlDocumentation">examples/11-XmlDocumentation</a></p>
 </blockquote>
 <p>The declarative application derives help metadata from XML comments. The manual
-application builds the equivalent metadata with descriptions and <code>AddExample</code>.
-Neither writes todo data or contacts services.</p>
+application builds equivalent descriptions, structured nodes, handler metadata,
+and <code>AddExample</code> entries. Neither writes todo data or contacts services.</p>
 <pre><code class="lang-sh">dotnet run --project examples/11-XmlDocumentation/Declarative -- --help
 dotnet run --project examples/11-XmlDocumentation/Declarative -- item add --help
 dotnet run --project examples/11-XmlDocumentation/Manual -- item add --help
@@ -109,7 +109,18 @@ dotnet run --project examples/11-XmlDocumentation/Declarative -- item add --text
 Option and positional <code>&lt;summary&gt;</code> becomes their description. Pack <code>&lt;summary&gt;</code>
 becomes its title and <code>&lt;remarks&gt;</code> its description. Explicit attribute arguments
 win, including empty text or null; <code>--dry-run</code> therefore displays
-<code>Attribute description wins.</code> rather than its XML description.</p>
+<code>Attribute description wins.</code> rather than its XML description.
+If an option or positional has no <code>&lt;summary&gt;</code>, its <code>&lt;value&gt;</code> is used instead.
+See the <a href="../../docs/xml-documentation.html">XML documentation guide</a> for
+supported inline tags, lists, and current limitations.</p>
+<p>The root summary comes from the enrolled <code>Declarative/docs.xml</code> file via
+<code>&lt;include&gt;</code>. The item command inherits its summary from <code>IItemDocumentation</code>. The add
+command demonstrates paragraphs, inline code, a line break, a link, a bullet
+list, a multiline code block and a related reference. Its handler's summary and
+return description are separate structured metadata: custom renderers can
+inspect <code>HelpDocument.HandlerDocumentation</code>, but built-in help omits them.
+The manual version constructs the equivalent <code>CliDocumentation</code> nodes and
+derives its long description with <code>GetText</code>.</p>
 <p>One invocation per <code>&lt;example&gt;&lt;code&gt;...&lt;/code&gt;&lt;/example&gt;</code> is a shell example by
 default. <code>language=&quot;shell&quot;</code> states this explicitly. Other languages, including
 the example's <code>language=&quot;csharp&quot;</code> block, stay in XML documentation and do not
@@ -121,6 +132,14 @@ nonempty line, optionally surrounded by documentation indentation.</p>
   Add a todo item.
 
   Attribute metadata overrides XML text when both are present.
+  Use --dry-run to preview.
+  Consult the guide.
+
+  - work: Work tasks.
+  - home: Personal tasks.
+
+      var item = &quot;Buy milk&quot;;
+      Console.WriteLine(item);
 
 Examples:
   todo item add --text AAA

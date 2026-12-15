@@ -1,6 +1,6 @@
 # Custom converters
 
-> Source code: [examples/13-CustomConverters](https://github.com/mauve/Mauve.Cli/tree/v1.1.0/examples/13-CustomConverters)
+> Source code: [examples/13-CustomConverters](https://github.com/mauve/Mauve.Cli/tree/v1.2.0/examples/13-CustomConverters)
 
 Both applications use statically referenced providers implementing
 `ICliValueConverter<T>`. They only print converted values; they perform no

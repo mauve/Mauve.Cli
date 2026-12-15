@@ -1,6 +1,6 @@
 # 15 - Option sources
 
-> Source code: [examples/15-OptionSources](https://github.com/mauve/Mauve.Cli/tree/v1.1.0/examples/15-OptionSources)
+> Source code: [examples/15-OptionSources](https://github.com/mauve/Mauve.Cli/tree/v1.2.0/examples/15-OptionSources)
 
 Both applications print where each option value came from. `--mode` uses its
 declared default, `--region` reads `SOURCE_REGION`, and required `--profile`

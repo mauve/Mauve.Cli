@@ -2,7 +2,7 @@
 
 > Mauve.Cli is a typed, NativeAOT-compatible command-line parsing and invocation library for .NET 10 and .NET 11. Commands are declared with C# attributes and a build-time source generator (declarative API), or built directly with `CommandBuilder` and definition objects (explicit API). Both share one parser, converter, validation, help and invocation runtime.
 
-This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Cli; most mistakes come from assuming System.CommandLine-style or reflection-based behavior. The linked pages describe the same version as this file. A single-file version with full guides, example sources and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Cli/1.1.0/llms-full.txt).
+This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Cli; most mistakes come from assuming System.CommandLine-style or reflection-based behavior. The linked pages describe the same version as this file. A single-file version with full guides, example sources and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Cli/1.2.0/llms-full.txt).
 
 ## Rules for correct usage
 
@@ -32,33 +32,34 @@ This file is for AI coding agents. Read the rules below before writing or review
 
 ## Docs
 
-- [README](https://mauve.github.io/Mauve.Cli/1.1.0/README.md): installation and minimal declarative and explicit examples.
-- [Features guide](https://mauve.github.io/Mauve.Cli/1.1.0/FEATURES.md): every capability, with grammar, semantics and limitations.
-- [Documentation site](https://mauve.github.io/Mauve.Cli/1.1.0/): rendered guides and API reference.
+- [README](https://mauve.github.io/Mauve.Cli/1.2.0/README.md): installation and minimal declarative and explicit examples.
+- [Features guide](https://mauve.github.io/Mauve.Cli/1.2.0/FEATURES.md): every capability, with grammar, semantics and limitations.
+- [XML documentation guide](https://mauve.github.io/Mauve.Cli/1.2.0/docs/xml-documentation.md): how XML comments become generated help.
+- [Documentation site](https://mauve.github.io/Mauve.Cli/1.2.0/): rendered guides and API reference.
 
 ## Examples
 
 Each example has a Declarative and a Manual (explicit API) project with identical behavior.
 
-- [Examples index](https://mauve.github.io/Mauve.Cli/1.1.0/examples/README.md)
-- [Hello](https://mauve.github.io/Mauve.Cli/1.1.0/examples/01-Hello/README.md): minimal command and entry point.
-- [Commands](https://mauve.github.io/Mauve.Cli/1.1.0/examples/02-Commands/README.md): child commands and aliases.
-- [Values](https://mauve.github.io/Mauve.Cli/1.1.0/examples/03-Values/README.md) and [Value shapes](https://mauve.github.io/Mauve.Cli/1.1.0/examples/04-ValueShapes/README.md): options, positionals, flags, optional values and collections.
-- [Validation](https://mauve.github.io/Mauve.Cli/1.1.0/examples/05-Validation/README.md): validation attributes and cross-value validation.
-- [Option scope](https://mauve.github.io/Mauve.Cli/1.1.0/examples/07-OptionScope/README.md) and [Option packs](https://mauve.github.io/Mauve.Cli/1.1.0/examples/08-OptionPacks/README.md): global options and reusable option groups.
-- [Exception handling](https://mauve.github.io/Mauve.Cli/1.1.0/examples/16-ExceptionHandling/README.md): exit codes and safe error messages.
-- [File utilities](https://mauve.github.io/Mauve.Cli/1.1.0/examples/00-FileUtilities/README.md): a complete application combining most features.
+- [Examples index](https://mauve.github.io/Mauve.Cli/1.2.0/examples/README.md)
+- [Hello](https://mauve.github.io/Mauve.Cli/1.2.0/examples/01-Hello/README.md): minimal command and entry point.
+- [Commands](https://mauve.github.io/Mauve.Cli/1.2.0/examples/02-Commands/README.md): child commands and aliases.
+- [Values](https://mauve.github.io/Mauve.Cli/1.2.0/examples/03-Values/README.md) and [Value shapes](https://mauve.github.io/Mauve.Cli/1.2.0/examples/04-ValueShapes/README.md): options, positionals, flags, optional values and collections.
+- [Validation](https://mauve.github.io/Mauve.Cli/1.2.0/examples/05-Validation/README.md): validation attributes and cross-value validation.
+- [Option scope](https://mauve.github.io/Mauve.Cli/1.2.0/examples/07-OptionScope/README.md) and [Option packs](https://mauve.github.io/Mauve.Cli/1.2.0/examples/08-OptionPacks/README.md): global options and reusable option groups.
+- [Exception handling](https://mauve.github.io/Mauve.Cli/1.2.0/examples/16-ExceptionHandling/README.md): exit codes and safe error messages.
+- [File utilities](https://mauve.github.io/Mauve.Cli/1.2.0/examples/00-FileUtilities/README.md): a complete application combining most features.
 
 ## API reference
 
-- [Mauve.Cli.Declarations](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Declarations.html): attributes for the declarative API.
-- [Mauve.Cli.Definitions](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Definitions.html): `CommandBuilder`, `OptionDefinition`, `PositionalDefinition`, `CommandModel`.
-- [Mauve.Cli.Invocation](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Invocation.html): `CliInvoker`, `CliHostOptionsBuilder`, `CommandInvocationContext`.
-- [Mauve.Cli.Parsing](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Parsing.html): `CliParser`, `ParseResult`, `CliValue<T>`.
-- [Mauve.Cli.Validation](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Validation.html), [Conversion](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Conversion.html), [Completion](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Completion.html), [Help](https://mauve.github.io/Mauve.Cli/1.1.0/api/Mauve.Cli.Help.html)
+- [Mauve.Cli.Declarations](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Declarations.html): attributes for the declarative API.
+- [Mauve.Cli.Definitions](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Definitions.html): `CommandBuilder`, `OptionDefinition`, `PositionalDefinition`, `CommandModel`.
+- [Mauve.Cli.Invocation](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Invocation.html): `CliInvoker`, `CliHostOptionsBuilder`, `CommandInvocationContext`.
+- [Mauve.Cli.Parsing](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Parsing.html): `CliParser`, `ParseResult`, `CliValue<T>`.
+- [Mauve.Cli.Validation](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Validation.html), [Conversion](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Conversion.html), [Completion](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Completion.html), [Help](https://mauve.github.io/Mauve.Cli/1.2.0/api/Mauve.Cli.Help.html)
 
 ## Optional
 
-- [Changelog](https://mauve.github.io/Mauve.Cli/1.1.0/CHANGELOG.md)
-- [All examples](https://mauve.github.io/Mauve.Cli/1.1.0/examples/README.md)
+- [Changelog](https://mauve.github.io/Mauve.Cli/1.2.0/CHANGELOG.md)
+- [All examples](https://mauve.github.io/Mauve.Cli/1.2.0/examples/README.md)
 - [Source repository](https://github.com/mauve/Mauve.Cli)

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Custom converters | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Custom converters | Mauve.Cli ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="custom-converters">Custom converters</h1>
+
+<blockquote>
+<p>Source code: <a href="https://github.com/mauve/Mauve.Cli/tree/v1.2.0/examples/13-CustomConverters">examples/13-CustomConverters</a></p>
+</blockquote>
+<p>Both applications use statically referenced providers implementing
+<code>ICliValueConverter&lt;T&gt;</code>. They only print converted values; they perform no
+filesystem or network operations.</p>
+<h2 id="run-both-versions">Run both versions</h2>
+<p>Run these complete commands from the repository root:</p>
+<pre><code class="lang-sh">for variant in Declarative Manual; do
+  dotnet run --project &quot;examples/13-CustomConverters/$variant&quot; -- \
+    '[audit:B-7' '0x0F]' --code B-42 --mask 0xFF --count 10 B-9
+done
+</code></pre>
+<p>Both versions print:</p>
+<pre><code class="lang-text">audit: code=7; mask=15
+code=42; mask=255; count=10; input=9
+</code></pre>
+<p>The brackets delimit a directive span. The colon separates its name from
+the values; subsequent values are separate argv tokens, not colon-separated.
+Here the shell quotes protect the opening and closing bracket tokens.
+The audit handler runs before the command handler.</p>
+<p>Run without the directive:</p>
+<pre><code class="lang-sh">dotnet run --project examples/13-CustomConverters/Declarative -- \
+  --code B-42 --mask 0xFF --count 10 B-9
+dotnet run --project examples/13-CustomConverters/Manual -- \
+  --code B-42 --mask 0xFF --count 10 B-9
+</code></pre>
+<h2 id="converter-ownership">Converter ownership</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Declarative registration</th>
+<th>Explicit registration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--code</code>, positional <code>input</code>, audit <code>code</code></td>
+<td><code>[CliConverter&lt;BuildCodeConverter&gt;(CompletionSafe = true)]</code> on <code>BuildCode</code> automatically registers the type in the generated root.</td>
+<td><code>root.RegisterConverter&lt;BuildCode, BuildCodeConverter&gt;(completionSafe: true)</code> registers the model-wide provider.</td>
+</tr>
+<tr>
+<td><code>--mask</code>, audit <code>mask</code></td>
+<td><code>[CliConverter&lt;HexIntConverter&gt;(CompletionSafe = true)]</code> on the bound property overrides just that definition.</td>
+<td><code>ValueConverterRegistration.Create&lt;int, HexIntConverter&gt;(completionSafe: true)</code> is passed to the option or directive value definition.</td>
+</tr>
+<tr>
+<td><code>--count</code></td>
+<td>No override; uses built-in decimal <code>int</code> parsing.</td>
+<td>No override; uses the same built-in parsing.</td>
+</tr>
+</tbody>
+</table>
+<p>Standalone declarative directive properties use <code>[CliOption]</code> to declare
+ordered bare directive values; they do not become ordinary <code>--options</code>.
+The custom positional is declared with <code>[CliArgument]</code> on the command.
+The manual model uses <code>PositionalDefinition</code> and <code>DirectiveValueDefinition</code>
+with explicit types, and has no source-generator/analyzer project reference.</p>
+<p>The providers are readonly structs with static <code>Convert</code> methods. No
+provider instance, reflective method lookup, or runtime discovery is needed.
+They return <code>ValueConversion.FromValue(...)</code> on success or a bounded reason
+code through <code>ValueConversion.Failure&lt;T&gt;(...)</code> on expected invalid input.
+Unexpected callback exceptions remain application faults, not parse failures.
+<code>CompletionSafe = true</code> permits these side-effect-free providers to participate
+in completion context conversion; it does not supply completion candidates.</p>
+<p>Definition-local overrides take precedence over model registrations.
+Optional host registries can be passed in
+<code>CliHostOptions(converters: registry)</code>, but an exact-type model/host collision
+is rejected instead of silently overriding either registration.</p>
+<h2 id="formats-and-failures">Formats and failures</h2>
+<ul>
+<li><code>BuildCode</code>: exact uppercase <code>B-</code> prefix followed by a positive decimal
+<code>int</code>, without a sign, spaces or grouping separators. <code>B-42</code> succeeds;
+<code>B-0</code>, <code>b-42</code> and <code>B-bad</code> fail.</li>
+<li>Hex mask: exact lowercase <code>0x</code> prefix followed by hexadecimal digits that
+fit a nonnegative <code>int</code>. <code>0xFF</code> means 255; <code>FF</code>, <code>0xGG</code> and <code>0xFFFFFFFF</code>
+fail. Hex digits may be uppercase or lowercase.</li>
+<li>Count: an ordinary decimal <code>int</code>. The hexadecimal override is local to
+the mask definitions, so <code>--count 0x10</code> fails.</li>
+</ul>
+<p>Each command below fails with exit code 2, prints a safe diagnostic to
+standard error, and runs neither directive nor command handler:</p>
+<pre><code class="lang-sh">for variant in Declarative Manual; do
+  dotnet run --project &quot;examples/13-CustomConverters/$variant&quot; -- \
+    --code B-bad --mask 0xFF --count 10 B-9
+  dotnet run --project &quot;examples/13-CustomConverters/$variant&quot; -- \
+    --code B-42 --mask 0xGG --count 10 B-9
+  dotnet run --project &quot;examples/13-CustomConverters/$variant&quot; -- \
+    --code B-42 --mask 0xFF --count 0x10 B-9
+  dotnet run --project &quot;examples/13-CustomConverters/$variant&quot; -- \
+    --code B-42 --mask 0xFF --count 10 B-bad
+  dotnet run --project &quot;examples/13-CustomConverters/$variant&quot; -- \
+    '[audit:B-7' '0xGG]' --code B-42 --mask 0xFF --count 10 B-9
+done
+</code></pre>
+<p>Use <code>--help</code> to inspect the options, custom positional and audit directive.</p>
+<p>For persistent trimmed managed and NativeAOT publish/run verification of both
+pairs, use the <a href="../12-BuiltInTypes/README.html#publishrun-verification">shared verification procedure</a>.
+It compares exact command/directive stdout, checks all five custom failure
+cases, and records source and compiled-output hashes without reporting these
+process smokes as MSTest/Governance test evidence.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

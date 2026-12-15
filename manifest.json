@@ -649,6 +649,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Declarations.FromServiceAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Declarations.FromServiceAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Declarations.FromServiceAttribute",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Declarations.FromServiceAttribute.yml\" sourcestartlinenumber=\"1\">Marks a generated constructor or handler parameter for typed invocation-local service injection.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/Mauve.Cli.Declarations.yml",
       "output": {
         ".html": {
@@ -939,6 +953,62 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Mauve.Cli.Definitions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.CliDocumentation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.CliDocumentation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation.CliDocumentation",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Documentation.CliDocumentation.yml\" sourcestartlinenumber=\"1\">Immutable structured documentation for a CLI declaration.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.DocumentationNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.DocumentationNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation.DocumentationNode",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Documentation.DocumentationNode.yml\" sourcestartlinenumber=\"1\">An immutable part of structured CLI documentation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.DocumentationNodeKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.DocumentationNodeKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation.DocumentationNodeKind",
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Documentation.DocumentationNodeKind.yml\" sourcestartlinenumber=\"1\">Identifies a part of structured documentation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Cli.Documentation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Cli.Documentation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Cli.Documentation",
       "Summary": null
     },
     {
@@ -1726,6 +1796,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/xml-documentation.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/xml-documentation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "examples/00-FileUtilities/Declarative/README.md",
       "output": {
         ".html": {
@@ -1910,6 +1990,16 @@
       "output": {
         ".html": {
           "relative_path": "examples/17-Multicall/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/18-InvocationHostServices/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/18-InvocationHostServices/README.html"
         }
       },
       "version": ""

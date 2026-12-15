@@ -1,10 +1,10 @@
 # 11 - XML documentation and help examples
 
-> Source code: [examples/11-XmlDocumentation](https://github.com/mauve/Mauve.Cli/tree/v1.1.0/examples/11-XmlDocumentation)
+> Source code: [examples/11-XmlDocumentation](https://github.com/mauve/Mauve.Cli/tree/v1.2.0/examples/11-XmlDocumentation)
 
 The declarative application derives help metadata from XML comments. The manual
-application builds the equivalent metadata with descriptions and `AddExample`.
-Neither writes todo data or contacts services.
+application builds equivalent descriptions, structured nodes, handler metadata,
+and `AddExample` entries. Neither writes todo data or contacts services.
 
 ```sh
 dotnet run --project examples/11-XmlDocumentation/Declarative -- --help
@@ -18,6 +18,18 @@ Option and positional `<summary>` becomes their description. Pack `<summary>`
 becomes its title and `<remarks>` its description. Explicit attribute arguments
 win, including empty text or null; `--dry-run` therefore displays
 `Attribute description wins.` rather than its XML description.
+If an option or positional has no `<summary>`, its `<value>` is used instead.
+See the [XML documentation guide](../../docs/xml-documentation.md) for
+supported inline tags, lists, and current limitations.
+
+The root summary comes from the enrolled `Declarative/docs.xml` file via
+`<include>`. The item command inherits its summary from `IItemDocumentation`. The add
+command demonstrates paragraphs, inline code, a line break, a link, a bullet
+list, a multiline code block and a related reference. Its handler's summary and
+return description are separate structured metadata: custom renderers can
+inspect `HelpDocument.HandlerDocumentation`, but built-in help omits them.
+The manual version constructs the equivalent `CliDocumentation` nodes and
+derives its long description with `GetText`.
 
 One invocation per `<example><code>...</code></example>` is a shell example by
 default. `language="shell"` states this explicitly. Other languages, including
@@ -33,6 +45,14 @@ Usage: <actual-executable> item add [OPTIONS] [category]
   Add a todo item.
 
   Attribute metadata overrides XML text when both are present.
+  Use --dry-run to preview.
+  Consult the guide.
+
+  - work: Work tasks.
+  - home: Personal tasks.
+
+      var item = "Buy milk";
+      Console.WriteLine(item);
 
 Examples:
   todo item add --text AAA

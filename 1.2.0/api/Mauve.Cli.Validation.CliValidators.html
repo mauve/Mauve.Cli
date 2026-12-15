@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CliValidators | Mauve.Cli </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CliValidators | Mauve.Cli ">
+      
+      <meta name="description" content="Creates reusable, statically typed validation rules.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Mauve.Cli">
+            Mauve.Cli
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mauve.Cli.Validation.CliValidators">
+
+
+
+  <h1 id="Mauve_Cli_Validation_CliValidators" data-uid="Mauve.Cli.Validation.CliValidators" class="text-break">
+    <span dir="auto">Class CliValidators</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Mauve</span>.<span class="xref">Cli</span>.<a class="xref" href="Mauve.Cli.Validation.html">Validation</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Mauve.Cli.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Creates reusable, statically typed validation rules.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class CliValidators</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CliValidators</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_AllowedValues_" data-uid="Mauve.Cli.Validation.CliValidators.AllowedValues*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_AllowedValues_System_String___" data-uid="Mauve.Cli.Validation.CliValidators.AllowedValues(System.String[])">
+    <span dir="auto">AllowedValues(params string[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a validator for an ordinal set of allowed string values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IValueValidator AllowedValues(params string[] values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd><p>Distinct allowed values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.IValueValidator.html">IValueValidator</a></dt>
+    <dd><p>A string validator that also supplies completion metadata.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_CollectionLength_" data-uid="Mauve.Cli.Validation.CliValidators.CollectionLength*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_CollectionLength__1_System_Int32_System_Int32_" data-uid="Mauve.Cli.Validation.CliValidators.CollectionLength``1(System.Int32,System.Int32)">
+    <span dir="auto">CollectionLength&lt;T&gt;(int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a collection count validator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;IReadOnlyList&lt;T&gt;&gt; CollectionLength&lt;T&gt;(int minimum, int maximum)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>minimum</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The inclusive minimum count.</p>
+</dd>
+    <dt><code>maximum</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The inclusive maximum count.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;T&gt;&gt;</dt>
+    <dd><p>A collection validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The collection element type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_Each_" data-uid="Mauve.Cli.Validation.CliValidators.Each*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_Each__1_Mauve_Cli_Validation_IValueValidator_" data-uid="Mauve.Cli.Validation.CliValidators.Each``1(Mauve.Cli.Validation.IValueValidator)">
+    <span dir="auto">Each&lt;T&gt;(IValueValidator)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies an element validator to each item of a collection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IValueValidator Each&lt;T&gt;(IValueValidator validator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>validator</code> <a class="xref" href="Mauve.Cli.Validation.IValueValidator.html">IValueValidator</a></dt>
+    <dd><p>The validator for each item.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.IValueValidator.html">IValueValidator</a></dt>
+    <dd><p>A collection validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The collection element type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_Maximum_" data-uid="Mauve.Cli.Validation.CliValidators.Maximum*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_Maximum__1___0_" data-uid="Mauve.Cli.Validation.CliValidators.Maximum``1(``0)">
+    <span dir="auto">Maximum&lt;T&gt;(T)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an inclusive maximum validator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;T&gt; Maximum&lt;T&gt;(T maximum) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maximum</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive maximum.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;T&gt;</dt>
+    <dd><p>A typed value validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The comparable value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_Minimum_" data-uid="Mauve.Cli.Validation.CliValidators.Minimum*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_Minimum__1___0_" data-uid="Mauve.Cli.Validation.CliValidators.Minimum``1(``0)">
+    <span dir="auto">Minimum&lt;T&gt;(T)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an inclusive minimum validator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;T&gt; Minimum&lt;T&gt;(T minimum) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>minimum</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive minimum.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;T&gt;</dt>
+    <dd><p>A typed value validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The comparable value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_NotEmpty_" data-uid="Mauve.Cli.Validation.CliValidators.NotEmpty*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_NotEmpty" data-uid="Mauve.Cli.Validation.CliValidators.NotEmpty">
+    <span dir="auto">NotEmpty()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rejects empty or whitespace-only strings.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;string&gt; NotEmpty()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A string validator.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_NotEmptyCollection_" data-uid="Mauve.Cli.Validation.CliValidators.NotEmptyCollection*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_NotEmptyCollection__1" data-uid="Mauve.Cli.Validation.CliValidators.NotEmptyCollection``1">
+    <span dir="auto">NotEmptyCollection&lt;T&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rejects empty collections.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;IReadOnlyList&lt;T&gt;&gt; NotEmptyCollection&lt;T&gt;()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;T&gt;&gt;</dt>
+    <dd><p>A collection validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The collection element type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_Nullable_" data-uid="Mauve.Cli.Validation.CliValidators.Nullable*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_Nullable__1_Mauve_Cli_Validation_ValueValidator___0__" data-uid="Mauve.Cli.Validation.CliValidators.Nullable``1(Mauve.Cli.Validation.ValueValidator{``0})">
+    <span dir="auto">Nullable&lt;T&gt;(ValueValidator&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a validator for nullable values using an underlying validator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;T?&gt; Nullable&lt;T&gt;(ValueValidator&lt;T&gt; validator) where T : struct</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>validator</code> <a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;T&gt;</dt>
+    <dd><p>The non-null validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;T?&gt;</dt>
+    <dd><p>A nullable value validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The underlying value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_Provider_" data-uid="Mauve.Cli.Validation.CliValidators.Provider*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_Provider__2" data-uid="Mauve.Cli.Validation.CliValidators.Provider``2">
+    <span dir="auto">Provider&lt;T, TProvider&gt;()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adapts a static validator provider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;T&gt; Provider&lt;T, TProvider&gt;() where TProvider : ICliValidator&lt;T&gt;</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;T&gt;</dt>
+    <dd><p>A typed validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The provider's value type.</p>
+</dd>
+    <dt><code>TProvider</code></dt>
+    <dd><p>The static provider.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_Range_" data-uid="Mauve.Cli.Validation.CliValidators.Range*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_Range__1___0___0_" data-uid="Mauve.Cli.Validation.CliValidators.Range``1(``0,``0)">
+    <span dir="auto">Range&lt;T&gt;(T, T)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an inclusive range validator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;T&gt; Range&lt;T&gt;(T minimum, T maximum) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>minimum</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive minimum.</p>
+</dd>
+    <dt><code>maximum</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive maximum.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;T&gt;</dt>
+    <dd><p>An ordered value validator.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The comparable value type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mauve_Cli_Validation_CliValidators_StringLength_" data-uid="Mauve.Cli.Validation.CliValidators.StringLength*" data-overload></a>
+
+  <h3 id="Mauve_Cli_Validation_CliValidators_StringLength_System_Int32_System_Int32_" data-uid="Mauve.Cli.Validation.CliValidators.StringLength(System.Int32,System.Int32)">
+    <span dir="auto">StringLength(int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a string length validator using UTF-16 code units.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ValueValidator&lt;string&gt; StringLength(int minimum, int maximum)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>minimum</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The inclusive minimum length.</p>
+</dd>
+    <dt><code>maximum</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The inclusive maximum length.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Mauve.Cli.Validation.ValueValidator-1.html">ValueValidator</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A string validator.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Cli documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

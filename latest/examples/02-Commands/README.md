@@ -1,6 +1,6 @@
 # 02 - Commands
 
-> Source code: [examples/02-Commands](https://github.com/mauve/Mauve.Cli/tree/v1.1.0/examples/02-Commands)
+> Source code: [examples/02-Commands](https://github.com/mauve/Mauve.Cli/tree/v1.2.0/examples/02-Commands)
 
 Both projects define `greet` (also `hi`) and `goodbye` subcommands with one
 required name argument. They print the selected message and do not change
