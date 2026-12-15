@@ -1,6 +1,6 @@
 # 07 - Option Scope
 
-> Source code: [examples/07-OptionScope](https://github.com/mauve/Mauve.Cli/tree/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/examples/07-OptionScope)
+> Source code: [examples/07-OptionScope](https://github.com/mauve/Mauve.Cli/tree/0b5b812873adedc6787ded1ddff6f0608d307af9/examples/07-OptionScope)
 
 Both command trees expose `--environment` only because it is explicitly
 inherited from the root. The root-local `--root-only` option is not visible

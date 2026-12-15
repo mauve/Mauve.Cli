@@ -86,7 +86,7 @@ if (result.Outcome == ParseOutcome.Validated
   Declarative and Manual versions.
 - [XML documentation](docs/xml-documentation.md) — using XML comments for
   generated help.
-- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/CONTRIBUTING.md) — repository setup and development
+- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/CONTRIBUTING.md) — repository setup and development
   workflow.
 
 ## Install

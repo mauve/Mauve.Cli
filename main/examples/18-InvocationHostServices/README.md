@@ -1,6 +1,6 @@
 # 18 - Invocation host services
 
-> Source code: [examples/18-InvocationHostServices](https://github.com/mauve/Mauve.Cli/tree/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/examples/18-InvocationHostServices)
+> Source code: [examples/18-InvocationHostServices](https://github.com/mauve/Mauve.Cli/tree/0b5b812873adedc6787ded1ddff6f0608d307af9/examples/18-InvocationHostServices)
 
 Two applications show how a handler receives writer and application-service
 dependencies for one invocation. `Declarative` uses generated handler binding;

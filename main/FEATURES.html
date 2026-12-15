@@ -104,6 +104,18 @@ constant initializers can also supply requiredness and defaults.</li>
 </ul>
 <p>Both use the same runtime parser, validation, converters, and invocation
 rules. The Hello example has one of each:</p>
+<p>For example, a generated root and its entry point can be:</p>
+<pre><code class="lang-csharp">[CliCommand(IsRoot = true)]
+partial class HelloCommand
+{
+    [CliHandler]
+    void Run() =&gt; Console.WriteLine(&quot;Hello!&quot;);
+}
+
+static int Main(string[] args) =&gt; CliInvoker.Run&lt;HelloCommand&gt;(args);
+</code></pre>
+<p>The snippets in this guide are independent fragments; add the appropriate
+namespace imports and surrounding types where needed.</p>
 <pre><code class="lang-sh">dotnet run --project examples/01-Hello/Declarative
 dotnet run --project examples/01-Hello/Manual
 </code></pre>
@@ -305,6 +317,11 @@ common rules. Applications can add typed validators with <code>Provider</code> o
 <code>CommandBuilder.AddCrossValidator</code> or <code>[CliCrossValidator]</code>. Allowed-value
 sets can feed both help and completion. Conversion or validation failure
 prevents handler dispatch; a failed value is never replaced by a default.</p>
+<p>For example, a generated option can combine a default with a range:</p>
+<pre><code class="lang-csharp">[CliOption]
+[CliRange(1, 50)]
+public int Limit { get; init; } = 10;
+</code></pre>
 <p>Collection results are read-only and stored per parse. Typed value access
 requires a validated parse; an invalid result exposes diagnostics and
 unmatched tokens, not partially converted values.</p>
@@ -374,6 +391,25 @@ scope is the global-option pattern. Once the owner command is selected, the
 inherited option can appear before or after child-command words. The child
 handler reads the owning option through the invocation context; the value is
 not copied onto the child.</p>
+<p>For example, inject a reusable pack into a command:</p>
+<pre><code class="lang-csharp">[CliOptionPack]
+partial class NetworkOptions
+{
+    [CliOption]
+    public required string Endpoint { get; init; }
+}
+
+[CliCommand(IsRoot = true)]
+partial class AppCommand(NetworkOptions network)
+{
+    [CliHandler]
+    void Run() =&gt; Console.WriteLine(network.Endpoint);
+}
+</code></pre>
+<p>To make a root option visible to descendants, declare its scope explicitly:</p>
+<pre><code class="lang-csharp">[CliOption(Scope = OptionScope.Inherited)]
+public string? Environment { get; init; }
+</code></pre>
 <pre><code class="lang-sh">dotnet run --project examples/08-OptionPacks/Declarative -- fetch --endpoint https://example.test --retries 2
 dotnet run --project examples/07-OptionScope/Declarative -- --environment=dev show --brief
 </code></pre>
@@ -405,6 +441,9 @@ help, or completion.</p>
 Then an ordinary <code>--log-level</code> option reads <code>MY_APP_LOG_LEVEL</code>; setting
 <code>EnvironmentVariableName = &quot;SERVICE_ENDPOINT&quot;</code> on an option uses that full
 name instead and does not add the prefix.</p>
+<pre><code class="lang-csharp">[CliOption(EnvironmentVariableName = &quot;SERVICE_ENDPOINT&quot;)]
+public CliValue&lt;string?&gt; Endpoint { get; init; }
+</code></pre>
 <pre><code class="lang-sh">SOURCE_REGION=west dotnet run --project examples/15-OptionSources/Declarative -- --profile local
 </code></pre>
 <p>See the <a href="examples/15-OptionSources/README.html">Option sources example</a> for
@@ -426,6 +465,11 @@ provides explicit continue/stop results. Valid directives also run before
 ordinary help or input-error handling, so use a normal option for values
 needed by the command handler. The opt-in <code>[debug]</code> directive waits for an
 attached debugger but does not launch one.</p>
+<p>For example, add a directive method to a generated root command with a
+parameterless constructor:</p>
+<pre><code class="lang-csharp">[CliDirective(&quot;notice&quot;)]
+int Notice() { Console.WriteLine(&quot;Notice&quot;); return 0; }
+</code></pre>
 <pre><code class="lang-sh">dotnet run --project examples/10-Directives/Declarative -- '[notice]' run
 dotnet run --project examples/13-CustomConverters/Declarative -- '[audit:B-7' '0x0F]' --code B-42 --mask 0xFF --count 10 B-9
 </code></pre>
@@ -450,6 +494,10 @@ they do not expand variables, execute input, or support every shell-specific
 form or mid-word replacement. Bash, Zsh, and Fish also require <code>base64</code>;
 Bash requires version 4 or later. A provider or adapter failure is reported,
 not silently presented as an empty successful result.</p>
+<p>To opt a generated root into shell completion:</p>
+<pre><code class="lang-csharp">return CliInvoker.RunAsync&lt;AppCommand&gt;(
+    args, [PredefinedDirectives.CreateCompletion(&quot;app&quot;)]);
+</code></pre>
 <pre><code class="lang-sh">dotnet run --project examples/09-Completion/Declarative -- --demo-completion
 dotnet run --project examples/09-Completion/Declarative -- '[completion:bash]'
 </code></pre>
@@ -491,6 +539,66 @@ services automatically, marked with <code>[FromService]</code> or the standard M
 <code>FromKeyedServicesAttribute(&quot;stdout&quot;)</code> or <code>(&quot;stderr&quot;)</code> parameter form for the
 configured writers, or supply exact custom names for a caller-owned
 <code>IKeyedServiceProvider</code>, such as the standard Microsoft DI provider.</p>
+<p>Common handler and host variants:</p>
+<ul>
+<li><p><strong>Synchronous generated handler:</strong> return an exit code, or use <code>void</code> for
+success.</p>
+<pre><code class="lang-csharp">[CliHandler]
+int Run() =&gt; 0;
+</code></pre>
+</li>
+<li><p><strong>Asynchronous generated handler:</strong> accept the caller's cancellation token.
+<code>Task</code>, <code>Task&lt;int&gt;</code>, <code>ValueTask</code>, and <code>ValueTask&lt;int&gt;</code> are supported.</p>
+<pre><code class="lang-csharp">[CliHandler]
+async Task&lt;int&gt; Run(CancellationToken token)
+{
+    await Task.Delay(1, token);
+    return 0;
+}
+</code></pre>
+</li>
+<li><p><strong>Explicit handler:</strong> use the invocation context and cancellation token.</p>
+<pre><code class="lang-csharp">CommandBuilder root = new CommandBuilder(&quot;app&quot;)
+    .SetHandler((context, token) =&gt; { context.StandardOutput.WriteLine(&quot;Ready&quot;); return 0; });
+CommandModel model = CommandModel.Create(root, includeStandardHelp: true);
+</code></pre>
+</li>
+<li><p><strong>Run the application:</strong> use <code>Run</code> only for an entirely synchronous tree;
+<code>RunAsync</code> also handles synchronous trees. Pass the original <code>args</code>.</p>
+<pre><code class="lang-csharp">int exitCode = CliInvoker.Run&lt;AppCommand&gt;(args);
+int asyncExitCode = await CliInvoker.RunAsync&lt;AppCommand&gt;(args, cancellationToken: token);
+int manualExitCode = await CliInvoker.RunAsync(model, args, cancellationToken: token);
+</code></pre>
+</li>
+<li><p><strong>Signal an expected failure:</strong> throw an exit-code exception with a safe
+message from a handler.</p>
+<pre><code class="lang-csharp">throw new CliExitCodeException(65, &quot;The operation cannot be completed.&quot;);
+</code></pre>
+</li>
+<li><p><strong>Configure errors and output:</strong> map exception types centrally and, if
+needed, replace the renderer without exposing the original exception.</p>
+<pre><code class="lang-csharp">CliHostOptions options = new CliHostOptionsBuilder()
+    .WithStandardError(errorWriter)
+    .MapException&lt;IOException&gt;(74, &quot;The file is unavailable.&quot;)
+    .WithExceptionRenderer(context =&gt; &quot;Error: &quot; + context.Result.SafeMessage)
+    .Build();
+int exitCode = await CliInvoker.RunAsync&lt;AppCommand&gt;(args, options);
+</code></pre>
+</li>
+<li><p><strong>Use invocation-local services:</strong> supply a caller-owned provider and
+request services and the configured writer in a generated handler.</p>
+<pre><code class="lang-csharp">CliHostOptions options = new CliHostOptionsBuilder().WithServices(services).Build();
+int exitCode = await CliInvoker.RunAsync&lt;AppCommand&gt;(args, options);
+</code></pre>
+<pre><code class="lang-csharp">[CliHandler]
+void Run(CommandInvocationContext context, [FromService] GreetingService greeting,
+    [FromKeyedServices(&quot;stdout&quot;)] TextWriter output)
+    =&gt; output.WriteLine(greeting.Create(&quot;Ada&quot;));
+</code></pre>
+<p>Explicit handlers can instead use <code>context.GetRequiredService&lt;GreetingService&gt;()</code>,
+<code>context.StandardOutput</code>, and <code>context.CancellationToken</code>.</p>
+</li>
+</ul>
 <pre><code class="lang-sh">dotnet run --project examples/16-ExceptionHandling/Declarative -- --scenario=missing
 dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
 </code></pre>
@@ -509,6 +617,13 @@ dispatch, and an unmatched executable name has no fallback route.</p>
 matching is exact on Unix. On Windows, matching ignores case and a trailing
 <code>.exe</code>; command path segments remain case-sensitive. The library uses the
 invoked symlink name, not the resolved binary path.</p>
+<p>For example, expose two generated roots and map a third executable name to
+a child command, assuming <code>AppCommand</code> defines the <code>app child</code> path:</p>
+<pre><code class="lang-csharp">return CliInvoker.DispatchMulticallAsync(
+    [AppCommand.CreateModel(includeStandardHelp: true), OtherCommand.CreateModel(includeStandardHelp: true)],
+    routes: [new CliMulticallRoute(&quot;short-name&quot;, [&quot;app&quot;, &quot;child&quot;])],
+    arguments: args);
+</code></pre>
 <pre><code class="lang-sh">dotnet publish examples/17-Multicall/Declarative -c Release -r linux-x64 \
   -p:PublishAot=false -p:PublishTrimmed=true -p:SelfContained=true \
   -o artifacts/multicall-declarative
@@ -526,7 +641,7 @@ published and run with trimming and NativeAOT on Linux x64. Other operating
 systems and processor architectures are not yet verified.</p>
 <pre><code class="lang-sh">bash scripts/verify-aot.sh
 </code></pre>
-<p>See the <a href="examples/02-Commands/README.html">Commands example</a> and <a href="https://github.com/mauve/Mauve.Cli/blob/2a2ec7a76d16eb9ca5a3d53cb886f621878c3be2/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md">AOT feature
+<p>See the <a href="examples/02-Commands/README.html">Commands example</a> and <a href="https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md">AOT feature
 specification</a> for the
 support check.</p>
 <h2 id="try-a-complete-sample-application">Try a complete sample application</h2>
