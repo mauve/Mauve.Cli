@@ -6,6 +6,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
 ### Added
 
 - Invocation-local host services in declarative and explicit handlers:
@@ -111,6 +113,7 @@ Initial release of Mauve.Cli for .NET 11 and C# 15.
   per-requirement test evidence. Missing observations remain `NotObserved`;
   package publication is a separate release step.
 
-[Unreleased]: https://github.com/mauve/Mauve.Cli/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mauve/Mauve.Cli/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.2.0
 [1.1.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.1.0
 [1.0.0]: https://github.com/mauve/Mauve.Cli/releases/tag/v1.0.0
