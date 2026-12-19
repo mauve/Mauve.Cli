@@ -56,8 +56,8 @@ Render mapped exceptions using a host-configured callback receiving the original
 **Security:** Raw exception messages, stacks and inner exceptions are not displayed by default. Custom renderers and message factories own redaction and thread safety; rendering contexts contain no command arguments or parsed values.
 
 ### FEAT-09-008 - Fluent host configuration
-Provide a reusable CliHostOptionsBuilder covering all constructor settings, typed mapping composition and exception rendering; retain the constructor as an equally supported API.
-**Acceptance:** Equivalent constructor and builder settings produce equivalent help, diagnostics, conversion, environment binding and exception handling. Each Build creates a fresh snapshot isolated from later builder registrations and settings changes; validation uses the constructor's rules.
+Provide a reusable host-options builder for composing immutable settings; retain existing constructors and service factories for source compatibility.
+**Acceptance:** Equivalent builder and compatibility-constructor settings produce equivalent help, diagnostics, conversion, environment binding and exception handling. Each Build creates one fresh snapshot isolated from later builder registrations and settings changes, using the same validation rules.
 **Security:** Immutable snapshots do not own or dispose caller writers or callback state. Duplicate mapping composition fails atomically. Builder configuration is not process-global or thread-safe.
 
 ### FEAT-09-009 - Invocation-local host services
@@ -155,15 +155,17 @@ inheritance chain, so most-specific assignable class matching is unambiguous.
 Mapping and rendering callback faults propagate without recursive handling.
 Handled exceptions never become public `Completed` invocation results.
 
-`CliHostOptionsBuilder` exposes output/help settings, outcome exit codes,
-executable naming, conversion and syntax, grouped environment binding,
-registry composition and typed mappings, and exception rendering. Build
-reuses constructor validation; null required references and duplicate/invalid
-mapping registrations fail at configuration time. Factory-produced safe
-messages are validated when invoked. Mutable numeric culture is copied;
-writers and callback closure state remain caller-owned references. The
-standard exception constructors use nonzero exit code one, never an implicit
-success.
+`CliHostOptionsBuilder` is the preferred entry point for new host configuration.
+It exposes output/help settings, outcome exit codes, executable naming,
+conversion and syntax, grouped environment binding, registry composition and
+typed mappings, and exception rendering. Existing constructors and service
+factories remain supported for source compatibility. Build applies the same
+validation rules and creates one immutable snapshot; null required references
+and duplicate/invalid mapping registrations fail at configuration time.
+Factory-produced safe messages are validated when invoked. Mutable numeric
+culture is copied; writers and callback closure state remain caller-owned
+references. The standard exception constructors use nonzero exit code one,
+never an implicit success.
 
 ## Metrics Impact
 **Instruments:** none - invocation introduces no runtime metrics.

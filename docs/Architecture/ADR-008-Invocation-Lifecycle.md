@@ -48,9 +48,10 @@ the library.
   executable display name, but owns redaction. Mapping, renderer and writer
   faults propagate without recursive remapping. Do not catch setup faults or
   convert handled exceptions into successful public invocation outcomes.
-- Provide a separate reusable `CliHostOptionsBuilder` with immutable Build
-  snapshots and constructor-equivalent defaults and validation. Keep the
-  constructor supported; preserve caller ownership of writers and callbacks.
+- Prefer the reusable `CliHostOptionsBuilder` for new host configuration,
+  producing immutable snapshots with validated defaults. Retain the existing
+  constructors and service factory for source compatibility; preserve caller
+  ownership of readers, writers and callbacks.
 - Permit opt-in environment option binding through `CliHostOptions` and the
   shared parser pipeline under
   [ADR-016](ADR-016-Environment-Option-Binding.md); do not introduce

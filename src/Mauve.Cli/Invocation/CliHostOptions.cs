@@ -12,13 +12,34 @@ namespace Mauve.Cli.Invocation;
 public sealed class CliHostOptions
 {
     /// <summary>Creates host settings with an explicit standard-output writer.</summary>
+    /// <remarks>This compatibility constructor remains supported. Prefer <see cref="CliHostOptionsBuilder"/> for new host configuration.</remarks>
     /// <param name="standardOutput">The sink for rendered help.</param>
     public CliHostOptions(TextWriter? standardOutput)
         : this(standardOutput, null)
     {
     }
 
-    /// <summary>Creates host settings with the original constructor signature.</summary>
+    /// <summary>Creates host settings with console defaults and conventional exit codes.</summary>
+    /// <remarks>This compatibility constructor remains supported. Prefer <see cref="CliHostOptionsBuilder"/> to compose host settings, including standard input.</remarks>
+    /// <param name="standardOutput">The caller-owned sink for rendered help; defaults to <see cref="Console.Out"/>.</param>
+    /// <param name="standardError">The caller-owned sink for diagnostics; defaults to <see cref="Console.Error"/>.</param>
+    /// <param name="helpWidth">The preferred width passed to the help renderer.</param>
+    /// <param name="helpRenderer">An optional custom renderer for sanitized help documents.</param>
+    /// <param name="invalidInputExitCode">The returned code for malformed command input.</param>
+    /// <param name="noHandlerExitCode">The returned code when the selected command has no handler.</param>
+    /// <param name="cancelledExitCode">The returned code for caller cancellation.</param>
+    /// <param name="executableName">The executable name used for help and multicall route selection; defaults to process argv zero.</param>
+    /// <param name="helpTreeRenderer">An optional custom renderer for sanitized help trees.</param>
+    /// <param name="converters">Additional host converters; exact model/host conflicts are rejected.</param>
+    /// <param name="numericCulture">The optional explicit numeric decimal-separator culture.</param>
+    /// <param name="syntax">The option prefixes.</param>
+    /// <param name="enableEnvironmentVariables">Whether environment-variable option binding is enabled.</param>
+    /// <param name="environmentVariablePrefix">The environment-variable prefix, defaulting to the normalized root command name.</param>
+    /// <param name="environmentVariableLookup">An optional environment-variable lookup; defaults to the process environment.</param>
+    /// <param name="environmentVariableDelimiter">The delimiter used by CSV-encoded collection values.</param>
+    /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
+    /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
+    /// <param name="exceptionRenderer">A replacement renderer receives the original exception; the host owns redaction. Defaults to the safe mapped message.</param>
     public CliHostOptions(
         TextWriter? standardOutput = null,
         TextWriter? standardError = null,
@@ -48,7 +69,29 @@ public sealed class CliHostOptions
     {
     }
 
-    /// <summary>Creates host settings with an invocation-local service provider and the original factory signature.</summary>
+    /// <summary>Creates host settings with an invocation-local service provider and console defaults.</summary>
+    /// <remarks>This compatibility factory remains supported. Prefer <see cref="CliHostOptionsBuilder"/> with <c>WithServices</c> for new host configuration.</remarks>
+    /// <param name="services">The optional caller-owned invocation-local service provider; the invocation host does not dispose it.</param>
+    /// <param name="includeArgumentTextInDiagnostics">Whether diagnostics include escaped, bounded unexpected positional text. Disable this when output may contain secrets or be logged.</param>
+    /// <param name="standardOutput">The caller-owned sink for rendered help; defaults to <see cref="Console.Out"/>.</param>
+    /// <param name="standardError">The caller-owned sink for diagnostics; defaults to <see cref="Console.Error"/>.</param>
+    /// <param name="helpWidth">The preferred width passed to the help renderer.</param>
+    /// <param name="helpRenderer">An optional custom renderer for sanitized help documents.</param>
+    /// <param name="invalidInputExitCode">The returned code for malformed command input.</param>
+    /// <param name="noHandlerExitCode">The returned code when the selected command has no handler.</param>
+    /// <param name="cancelledExitCode">The returned code for caller cancellation.</param>
+    /// <param name="executableName">The executable name used for help and multicall route selection; defaults to process argv zero.</param>
+    /// <param name="helpTreeRenderer">An optional custom renderer for sanitized help trees.</param>
+    /// <param name="converters">Additional host converters; exact model/host conflicts are rejected.</param>
+    /// <param name="numericCulture">The optional explicit numeric decimal-separator culture.</param>
+    /// <param name="syntax">The option prefixes.</param>
+    /// <param name="enableEnvironmentVariables">Whether environment-variable option binding is enabled.</param>
+    /// <param name="environmentVariablePrefix">The environment-variable prefix, defaulting to the normalized root command name.</param>
+    /// <param name="environmentVariableLookup">An optional environment-variable lookup; defaults to the process environment.</param>
+    /// <param name="environmentVariableDelimiter">The delimiter used by CSV-encoded collection values.</param>
+    /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
+    /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
+    /// <param name="exceptionRenderer">A replacement renderer receives the original exception; the host owns redaction. Defaults to the safe mapped message.</param>
     public static CliHostOptions CreateWithServices(
         IServiceProvider? services,
         bool includeArgumentTextInDiagnostics = true,
@@ -80,7 +123,28 @@ public sealed class CliHostOptions
             exceptionMappings, exceptionRenderer);
     }
 
-    /// <summary>Creates host settings with an explicit policy for unexpected positional text.</summary>
+    /// <summary>Creates host settings with an explicit diagnostic-text policy.</summary>
+    /// <remarks>This compatibility constructor remains supported. Prefer <see cref="CliHostOptionsBuilder"/> for new host configuration.</remarks>
+    /// <param name="includeArgumentTextInDiagnostics">Whether diagnostics include escaped, bounded unexpected positional text. Disable this when output may contain secrets or be logged.</param>
+    /// <param name="standardOutput">The caller-owned sink for rendered help; defaults to <see cref="Console.Out"/>.</param>
+    /// <param name="standardError">The caller-owned sink for diagnostics; defaults to <see cref="Console.Error"/>.</param>
+    /// <param name="helpWidth">The preferred width passed to the help renderer.</param>
+    /// <param name="helpRenderer">An optional custom renderer for sanitized help documents.</param>
+    /// <param name="invalidInputExitCode">The returned code for malformed command input.</param>
+    /// <param name="noHandlerExitCode">The returned code when the selected command has no handler.</param>
+    /// <param name="cancelledExitCode">The returned code for caller cancellation.</param>
+    /// <param name="executableName">The executable name used for help and multicall route selection; defaults to process argv zero.</param>
+    /// <param name="helpTreeRenderer">An optional custom renderer for sanitized help trees.</param>
+    /// <param name="converters">Additional host converters; exact model/host conflicts are rejected.</param>
+    /// <param name="numericCulture">The optional explicit numeric decimal-separator culture.</param>
+    /// <param name="syntax">The option prefixes.</param>
+    /// <param name="enableEnvironmentVariables">Whether environment-variable option binding is enabled.</param>
+    /// <param name="environmentVariablePrefix">The environment-variable prefix, defaulting to the normalized root command name.</param>
+    /// <param name="environmentVariableLookup">An optional environment-variable lookup; defaults to the process environment.</param>
+    /// <param name="environmentVariableDelimiter">The delimiter used by CSV-encoded collection values.</param>
+    /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
+    /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
+    /// <param name="exceptionRenderer">A replacement renderer receives the original exception; the host owns redaction. Defaults to the safe mapped message.</param>
     public CliHostOptions(
         bool includeArgumentTextInDiagnostics,
         TextWriter? standardOutput = null,

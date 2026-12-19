@@ -7,8 +7,8 @@ using Mauve.Cli.Help;
 
 namespace Mauve.Cli.Invocation;
 
-/// <summary>Builds reusable immutable host-option snapshots with constructor-equivalent defaults.</summary>
-/// <remarks>Builders are not thread-safe. Writers and callback state remain caller-owned across snapshots.</remarks>
+/// <summary>Builds reusable immutable host-option snapshots; prefer this builder for new host configuration.</summary>
+/// <remarks>Builders are not thread-safe. Writers and callback state remain caller-owned across snapshots. Use this builder for new host configuration; the options constructors remain available for compatibility.</remarks>
 public sealed class CliHostOptionsBuilder
 {
     private TextWriter? _standardOutput;
@@ -231,11 +231,10 @@ public sealed class CliHostOptionsBuilder
 
     /// <summary>Validates configuration and creates a fresh immutable snapshot without consuming the builder.</summary>
     /// <returns>The host options; subsequent builder changes do not modify these settings.</returns>
-    public CliHostOptions Build()
-    {
-        CliHostOptions options = new(
+    public CliHostOptions Build() => new(
             includeArgumentTextInDiagnostics: _includeArgumentTextInDiagnostics,
-            standardInput: null,
+            services: _services,
+            standardInput: _standardInput,
             standardOutput: _standardOutput,
             standardError: _standardError,
             helpWidth: _helpWidth,
@@ -254,8 +253,5 @@ public sealed class CliHostOptionsBuilder
             environmentVariableDelimiter: _environmentVariableDelimiter,
             environmentVariablesEnabledByDefault: _environmentVariablesEnabledByDefault,
             exceptionMappings: _exceptionMappings.Build(),
-            exceptionRenderer: _exceptionRenderer,
-            services: _services);
-        return _standardInput is null ? options : options.WithStandardInput(_standardInput);
-    }
+            exceptionRenderer: _exceptionRenderer);
 }
