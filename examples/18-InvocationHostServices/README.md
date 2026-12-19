@@ -14,7 +14,9 @@ printf 'Ada\n' | dotnet run --project examples/18-InvocationHostServices/Manual 
 
 Both print `Hello, Ada.` to the configured standard output and do not write
 to standard error. With no positional name, they read one line from the
-invocation's configured standard input. The manual example resolves its host service through
+invocation's configured standard input. Empty input returns exit code 64 and
+prints a safe missing-name message to standard error. The manual example
+resolves its host service through
 `CommandInvocationContext.GetRequiredService<T>`. The context also exposes
 `StandardInput`, `StandardOutput`, `StandardError`, and `CancellationToken`.
 
