@@ -517,8 +517,9 @@ does not install Ctrl+C handling or terminate the process.</p>
 <p>Host options control help and diagnostic writers, renderers, non-handler exit
 codes (2 for invalid input, 1 for no handler, and 130 for cancellation by
 default), converters, syntax, numeric culture, and environment binding.
-<code>CliHostOptionsBuilder</code> offers a fluent way to compose an immutable settings
-snapshot. High-level <code>Run</code> and <code>RunAsync</code> can map selected exception types to
+Prefer <code>CliHostOptionsBuilder</code> to compose immutable settings snapshots; the
+constructors and service factory remain supported for source compatibility.
+High-level <code>Run</code> and <code>RunAsync</code> can map selected exception types to
 nonzero exit codes and safe messages; the most-specific matching type wins.
 Unmapped exceptions propagate. The default renderer prints only the mapped
 safe message. A custom exception renderer receives the original exception
@@ -641,7 +642,7 @@ published and run with trimming and NativeAOT on Linux x64. Other operating
 systems and processor architectures are not yet verified.</p>
 <pre><code class="lang-sh">bash scripts/verify-aot.sh
 </code></pre>
-<p>See the <a href="examples/02-Commands/README.html">Commands example</a> and <a href="https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md">AOT feature
+<p>See the <a href="examples/02-Commands/README.html">Commands example</a> and <a href="https://github.com/mauve/Mauve.Cli/blob/1a9bf3e62498513145da5e4f7bb7582dfc25399b/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md">AOT feature
 specification</a> for the
 support check.</p>
 <h2 id="try-a-complete-sample-application">Try a complete sample application</h2>

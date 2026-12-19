@@ -7,6 +7,7 @@ This file is for AI coding agents. Read the rules below before writing or review
 ## Rules for correct usage
 
 - Packages: reference `Mauve.Cli.Generators` for the declarative API (it brings the matching `Mauve.Cli` runtime). Reference only `Mauve.Cli` for the explicit API. Keep both at the same version. The generator is build-time only.
+- Host configuration: prefer `CliHostOptionsBuilder` for new settings. Existing `CliHostOptions` constructors and `CreateWithServices` remain supported for source compatibility.
 - Prefer the declarative API for applications. Do not hand-build a `CommandModel` for generated commands; use `CliInvoker.RunAsync<TRoot>(args)`, `CliInvoker.Run<TRoot>(args)` (only when every handler is synchronous) or `TRoot.CreateModel(includeStandardHelp: true)`.
 - Entry point: `static Task<int> Main(string[] args) => CliInvoker.RunAsync<RootCommand>(args);`. Return the exit code; do not call `Environment.Exit`, do not parse, split, join or pre-process `args`, and do not pass `Environment.CommandLine`.
 - Declarative commands are top-level, non-generic `partial` classes. Each command tree has exactly one class with `[CliCommand(IsRoot = true)]`; every other command is connected with `[CliChild<T>]` on the parent or `[CliParent<T>]` on the child. Unconnected commands are not part of any tree. Several roots in one application are only for multicall dispatch: pass each root's `CreateModel(includeStandardHelp: true)` to `CliInvoker.DispatchMulticallAsync`, which selects a root by executable name.
@@ -26,6 +27,22 @@ This file is for AI coding agents. Read the rules below before writing or review
 - Environment variables are opt-in through host options: `new CliHostOptionsBuilder().WithEnvironmentVariables(enabled: true, prefix: "MY_APP").Build()`, passed to `Run`/`RunAsync`. Do not call `Environment.GetEnvironmentVariable` for option values. Precedence is default < environment < command line.
 - Errors: throw `CliExitCodeException(exitCode, safeMessage)` for expected failures, and map exception types with `CliHostOptionsBuilder.MapException<TException>(exitCode, safeMessage)`. Do not wrap handlers in catch-all blocks that print exception details. Default exit codes are 2 for invalid input, 1 for no handler and 130 for cancellation.
 - Cancellation: the library passes the caller's token to handlers but never installs Ctrl+C handling or terminates the process.
+- Invocation I/O: configure text input with
+  `CliHostOptionsBuilder.WithStandardInput` (or
+  `CliHostOptions.WithStandardInput` on an existing options snapshot);
+  `CommandInvocationContext.StandardInput`
+  and `[FromKeyedServices("stdin")] TextReader` use that invocation's reader.
+  Input defaults to `Console.In`; `stdout` and `stderr` retain their configured
+  text writers and console defaults. Matching reserved names prefer configured
+  channels before keyed DI, with keyed lookup used when the configured channel
+  does not match the requested type; any keyed service found is a separate
+  registration, not a stream inferred from the configured text object. This
+  API exposes no binary streams or native handles and never substitutes
+  process-global streams for injected channels. The host owns readers and
+  writers, their encoding, buffering and
+  flushing, and synchronization. Synchronous reads are not cancelled by the
+  invocation token; asynchronous handlers can pass it to a cancellation-aware
+  reader method.
 - Directives (`[name:value]`) and shell completion are opt-in: register them with `[CliDirective]` or `PredefinedDirectives.CreateCompletion("app")` / `PredefinedDirectives.CreateDebug()`. They are not named options.
 - NativeAOT and trimming: do not use reflection, `Activator` or runtime type discovery with Mauve.Cli; converters, validators and providers are statically referenced.
 - `IsHidden` and `IsSensitive` are not access control: hidden and sensitive inputs are still accepted. `IsHidden` removes the input from help, completion and spelling suggestions, and diagnostics refer to it generically (for example "hidden option") instead of by name. `IsSensitive` suppresses values, defaults, allowed values and completion candidates but not the name. For both, parse diagnostics omit custom validation messages.
@@ -160,7 +177,7 @@ if (result.Outcome == ParseOutcome.Validated
   Declarative and Manual versions.
 - [XML documentation](https://mauve.github.io/Mauve.Cli/main/docs/xml-documentation.md) — using XML comments for
   generated help.
-- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/CONTRIBUTING.md) — repository setup and development
+- [Contributor guide](https://github.com/mauve/Mauve.Cli/blob/1a9bf3e62498513145da5e4f7bb7582dfc25399b/CONTRIBUTING.md) — repository setup and development
   workflow.
 
 ## Install
@@ -721,8 +738,9 @@ does not install Ctrl+C handling or terminate the process.
 Host options control help and diagnostic writers, renderers, non-handler exit
 codes (2 for invalid input, 1 for no handler, and 130 for cancellation by
 default), converters, syntax, numeric culture, and environment binding.
-`CliHostOptionsBuilder` offers a fluent way to compose an immutable settings
-snapshot. High-level `Run` and `RunAsync` can map selected exception types to
+Prefer `CliHostOptionsBuilder` to compose immutable settings snapshots; the
+constructors and service factory remain supported for source compatibility.
+High-level `Run` and `RunAsync` can map selected exception types to
 nonzero exit codes and safe messages; the most-specific matching type wins.
 Unmapped exceptions propagate. The default renderer prints only the mapped
 safe message. A custom exception renderer receives the original exception
@@ -880,7 +898,7 @@ bash scripts/verify-aot.sh
 ```
 
 See the [Commands example](https://mauve.github.io/Mauve.Cli/main/examples/02-Commands/README.md) and [AOT feature
-specification](https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
+specification](https://github.com/mauve/Mauve.Cli/blob/1a9bf3e62498513145da5e4f7bb7582dfc25399b/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
 support check.
 
 ## Try a complete sample application
@@ -1159,7 +1177,7 @@ rebuilds. The build host, project and intermediate directory must be trusted
 and protected against untrusted writers; hash checks do not make a hostile
 build directory a sandbox. Project references to the generator instead of the package must
 explicitly import its `.props` and `.targets`, as the
-[example project](https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
+[example project](https://github.com/mauve/Mauve.Cli/blob/1a9bf3e62498513145da5e4f7bb7582dfc25399b/examples/11-XmlDocumentation/Declarative/XmlDocumentation.Declarative.csproj)
 does. Snapshots on Unix are owner-only; on Windows they inherit the
 intermediate directory's ACL. Ensure that directory is appropriately protected.
 Linux is tested; Windows and macOS include handling is not yet verified.
@@ -2244,7 +2262,7 @@ Invalid paths, duplicate normalized executable names, and unmatched invocation
 names throw before any directive or handler runs. There is no fallback root.
 
 The repository gate runs this pair through actual symlinks after trimmed and
-NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
+NativeAOT publication. See [FEAT-17](https://github.com/mauve/Mauve.Cli/blob/1a9bf3e62498513145da5e4f7bb7582dfc25399b/docs/Requirements/FEAT-17-Multicall-Dispatch.md).
 
 ---
 
@@ -2260,22 +2278,47 @@ the host options and is not stored in static or ambient state.
 ```sh
 dotnet run --project examples/18-InvocationHostServices/Declarative -- Ada
 dotnet run --project examples/18-InvocationHostServices/Manual -- Ada
+printf 'Ada\n' | dotnet run --project examples/18-InvocationHostServices/Declarative --
+printf 'Ada\n' | dotnet run --project examples/18-InvocationHostServices/Manual --
 ```
 
 Both print `Hello, Ada.` to the configured standard output and do not write
-to standard error. The manual example resolves its host service through
+to standard error. With no positional name, they read one line from the
+invocation's configured standard input. Empty input returns exit code 64 and
+prints a safe missing-name message to standard error. The manual example
+resolves its host service through
 `CommandInvocationContext.GetRequiredService<T>`. The context also exposes
-`StandardOutput`, `StandardError`, and `CancellationToken`.
+`StandardInput`, `StandardOutput`, `StandardError`, and `CancellationToken`.
 
 The declarative application additionally shows standard keyed DI injection:
 the command constructor receives a `GreetingService` registered under
 `"formal"` in Microsoft DI, and a `[CliHandler]` parameter uses
 `[FromKeyedServices("stdout")] TextWriter` to receive the configured
-invocation writer. `[FromService]` receives the unkeyed registration.
+invocation writer. Its `[FromKeyedServices("stdin")] TextReader` parameter
+receives the configured reader. `[FromService]` receives the unkeyed
+registration.
 
 The examples use caller-owned `StringWriter` instances and service providers.
-The library does not create, own, or dispose them, and concurrent invocations
-can receive different instances.
+New hosts should use `CliHostOptionsBuilder` to configure the invocation's
+reader, writers, and services in one place. The host explicitly supplies
+`Console.In` as this example's input reader and relays captured text output
+through process `Console.Out` and `Console.Error`. Existing
+`CliHostOptions` constructors and `CreateWithServices` factory remain
+supported for source compatibility; call `WithStandardInput` on the resulting
+options snapshot if using those APIs.
+The library does not confuse those process streams with injected invocation
+channels, create or dispose caller-owned objects, or synchronize them across
+concurrent invocations.
+
+Invocation I/O is text-only. `TextReader` and `TextWriter` values do not imply
+an underlying `Stream` or native handle; no binary or handle access is
+provided, and the library never substitutes `Console.OpenStandard*` for an
+injected channel. A keyed service used after a type mismatch is a separate
+caller registration, not a stream inferred from the configured text object.
+Readers and writers keep their own encoding, buffering and flush behavior.
+Synchronous reads do not observe the invocation cancellation token;
+asynchronous handlers can pass it to a cancellation-aware reader method. The
+host must coordinate a reader or writer shared by concurrent calls.
 
 ---
 
@@ -5700,19 +5743,29 @@ namespace InvocationHostServices.Declarative;
 [CliCommand("greet", IsRoot = true, Description = "Greet a name using invocation-local services.")]
 internal sealed partial class GreetCommand([FromKeyedServices("formal")] GreetingService greeting)
 {
-    [CliArgument(Description = "The name to greet.")]
-    public required string Name { get; init; }
+    [CliArgument(MinimumValues = 0, Description = "The name to greet, or read from standard input.")]
+    public string? Name { get; init; }
 
     [CliHandler]
-    internal int Run(
+    internal async Task<int> Run(
         CommandInvocationContext context,
         [FromKeyedServices("stdout")] TextWriter output,
+        [FromKeyedServices("stdin")] TextReader input,
         [FromService] GreetingService handlerGreeting)
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(handlerGreeting);
-        output.WriteLine(greeting.Create(Name));
+        string? name = Name
+            ?? await input.ReadLineAsync(context.CancellationToken).ConfigureAwait(false);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new CliExitCodeException(64, "A name must be provided as an argument or on standard input.");
+        }
+        await output.WriteLineAsync(
+            greeting.Create(name).AsMemory(),
+            context.CancellationToken).ConfigureAwait(false);
         return 0;
     }
 }
@@ -5732,10 +5785,12 @@ internal static class Program
             .AddSingleton(new GreetingService())
             .AddKeyedSingleton("formal", new GreetingService())
             .BuildServiceProvider();
-        CliHostOptions options = CliHostOptions.CreateWithServices(
-            standardOutput: output,
-            standardError: error,
-            services: services);
+        CliHostOptions options = new CliHostOptionsBuilder()
+            .WithServices(services)
+            .WithStandardOutput(output)
+            .WithStandardError(error)
+            .WithStandardInput(Console.In)
+            .Build();
 
         int exitCode = await CliInvoker.RunAsync<GreetCommand>(
             args,
@@ -5779,32 +5834,38 @@ internal static class Program
         PositionalDefinition name = new(
             "name",
             typeof(string),
-            minimumValues: 1,
+            minimumValues: 0,
             maximumValues: 1,
-            description: "The name to greet.");
+            allowsNull: true,
+            description: "The name to greet, or read from standard input.");
         CommandBuilder root = new CommandBuilder("greet")
         {
             Description = "Greet a name using invocation-local services."
-        }.AddPositional(name).SetHandler((context, cancellationToken) =>
+        }.AddPositional(name).SetTaskHandlerWithExitCode(async (context, cancellationToken) =>
         {
-            _ = cancellationToken;
-            if (!context.TryGetPositionalValue(name, out string? value))
+            _ = context.TryGetPositionalValue(name, out string? value);
+            value ??= await context.StandardInput.ReadLineAsync(cancellationToken).ConfigureAwait(false);
+            if (string.IsNullOrWhiteSpace(value))
             {
-                throw new InvalidOperationException("The validated name is unavailable.");
+                throw new CliExitCodeException(64, "A name must be provided as an argument or on standard input.");
             }
 
             _ = context.GetRequiredService<GreetingService>();
-            context.StandardOutput.WriteLine(GreetingService.Create(value ?? throw new InvalidOperationException("The validated name is unavailable.")));
+            await context.StandardOutput.WriteLineAsync(
+                GreetingService.Create(value).AsMemory(),
+                cancellationToken).ConfigureAwait(false);
             return 0;
         });
         CommandModel model = CommandModel.Create(root, includeStandardHelp: true);
 
         using StringWriter output = new();
         using StringWriter error = new();
-        CliHostOptions options = CliHostOptions.CreateWithServices(
-            standardOutput: output,
-            standardError: error,
-            services: new ExampleServiceProvider());
+        CliHostOptions options = new CliHostOptionsBuilder()
+            .WithServices(new ExampleServiceProvider())
+            .WithStandardOutput(output)
+            .WithStandardError(error)
+            .WithStandardInput(Console.In)
+            .Build();
 
         int exitCode = await CliInvoker.RunAsync(
             model,
@@ -7055,11 +7116,15 @@ public string SafeMessage { get; }
 
 ## Class CliHostOptions
 
-Configures host output, parsing and high-level exception/exit-code policy.
+Configures invocation text I/O, parsing and high-level exception/exit-code policy.
 
 ```csharp
 public sealed class CliHostOptions
 ```
+
+### Remarks
+
+Configured text readers and writers remain caller-owned; the host does not expose binary streams or native handles for them.
 
 ### Constructors
 
@@ -7073,7 +7138,7 @@ public CliHostOptions(TextWriter? standardOutput)
 
 #### CliHostOptions(TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
 
-Creates host settings, defaulting to console output and conventional exit codes.
+Creates host settings with console defaults and conventional exit codes.
 
 ```csharp
 public CliHostOptions(TextWriter? standardOutput = null, TextWriter? standardError = null, int helpWidth = 80, Func<HelpDocument, int, string>? helpRenderer = null, int invalidInputExitCode = 2, int noHandlerExitCode = 1, int cancelledExitCode = 130, string? executableName = null, Func<HelpTreeDocument, string>? helpTreeRenderer = null, ConverterRegistry? converters = null, CultureInfo? numericCulture = null, CliSyntaxOptions? syntax = null, bool enableEnvironmentVariables = false, string? environmentVariablePrefix = null, Func<string, string?>? environmentVariableLookup = null, char environmentVariableDelimiter = ',', bool environmentVariablesEnabledByDefault = true, ExceptionMappingRegistry? exceptionMappings = null, Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
@@ -7081,7 +7146,7 @@ public CliHostOptions(TextWriter? standardOutput = null, TextWriter? standardErr
 
 #### CliHostOptions(bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
 
-Creates host settings with an explicit policy for unexpected positional text in diagnostics.
+Creates host settings with an explicit diagnostic-text policy.
 
 ```csharp
 public CliHostOptions(bool includeArgumentTextInDiagnostics, TextWriter? standardOutput = null, TextWriter? standardError = null, int helpWidth = 80, Func<HelpDocument, int, string>? helpRenderer = null, int invalidInputExitCode = 2, int noHandlerExitCode = 1, int cancelledExitCode = 130, string? executableName = null, Func<HelpTreeDocument, string>? helpTreeRenderer = null, ConverterRegistry? converters = null, CultureInfo? numericCulture = null, CliSyntaxOptions? syntax = null, bool enableEnvironmentVariables = false, string? environmentVariablePrefix = null, Func<string, string?>? environmentVariableLookup = null, char environmentVariableDelimiter = ',', bool environmentVariablesEnabledByDefault = true, ExceptionMappingRegistry? exceptionMappings = null, Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
@@ -7241,6 +7306,14 @@ Gets the sink for input and invocation diagnostics.
 public TextWriter StandardError { get; }
 ```
 
+#### StandardInput
+
+Gets the text reader configured for this invocation, defaulting to <xref href="System.Console.In" data-throw-if-not-resolved="false"></xref>.
+
+```csharp
+public TextReader StandardInput { get; }
+```
+
 #### StandardOutput
 
 Gets the sink for rendered help.
@@ -7261,15 +7334,23 @@ public CliSyntaxOptions Syntax { get; }
 
 #### CreateWithServices(IServiceProvider?, bool, TextWriter?, TextWriter?, int, Func<HelpDocument, int, string>?, int, int, int, string?, Func<HelpTreeDocument, string>?, ConverterRegistry?, CultureInfo?, CliSyntaxOptions?, bool, string?, Func<string, string?>?, char, bool, ExceptionMappingRegistry?, Func<CliExceptionRenderingContext, string>?)
 
-Creates host settings with an invocation-local service provider.
+Creates host settings with an invocation-local service provider and console defaults.
 
 ```csharp
 public static CliHostOptions CreateWithServices(IServiceProvider? services, bool includeArgumentTextInDiagnostics = true, TextWriter? standardOutput = null, TextWriter? standardError = null, int helpWidth = 80, Func<HelpDocument, int, string>? helpRenderer = null, int invalidInputExitCode = 2, int noHandlerExitCode = 1, int cancelledExitCode = 130, string? executableName = null, Func<HelpTreeDocument, string>? helpTreeRenderer = null, ConverterRegistry? converters = null, CultureInfo? numericCulture = null, CliSyntaxOptions? syntax = null, bool enableEnvironmentVariables = false, string? environmentVariablePrefix = null, Func<string, string?>? environmentVariableLookup = null, char environmentVariableDelimiter = ',', bool environmentVariablesEnabledByDefault = true, ExceptionMappingRegistry? exceptionMappings = null, Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
 ```
 
+#### WithStandardInput(TextReader)
+
+Creates a host-options snapshot that uses the specified caller-owned text input.
+
+```csharp
+public CliHostOptions WithStandardInput(TextReader reader)
+```
+
 ## Class CliHostOptionsBuilder
 
-Builds reusable immutable host-option snapshots with constructor-equivalent defaults.
+Builds reusable immutable host-option snapshots; prefer this builder for new host configuration.
 
 ```csharp
 public sealed class CliHostOptionsBuilder
@@ -7277,7 +7358,7 @@ public sealed class CliHostOptionsBuilder
 
 ### Remarks
 
-Builders are not thread-safe. Writers and callback state remain caller-owned across snapshots.
+Builders are not thread-safe. Writers and callback state remain caller-owned across snapshots. Use this builder for new host configuration; the options constructors remain available for compatibility.
 
 ### Constructors
 
@@ -7415,6 +7496,14 @@ Sets the diagnostic and exception-output writer.
 
 ```csharp
 public CliHostOptionsBuilder WithStandardError(TextWriter writer)
+```
+
+#### WithStandardInput(TextReader)
+
+Sets the caller-owned text source for command input.
+
+```csharp
+public CliHostOptionsBuilder WithStandardInput(TextReader reader)
 ```
 
 #### WithStandardOutput(TextWriter)
@@ -7625,6 +7714,14 @@ Gets the error writer configured for this invocation.
 
 ```csharp
 public TextWriter StandardError { get; }
+```
+
+#### StandardInput
+
+Gets the input reader configured for this invocation.
+
+```csharp
+public TextReader StandardInput { get; }
 ```
 
 #### StandardOutput

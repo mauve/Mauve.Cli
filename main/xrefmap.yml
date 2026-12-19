@@ -6159,6 +6159,18 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.StandardError
   fullName: Mauve.Cli.Invocation.CliHostOptions.StandardError
   nameWithType: CliHostOptions.StandardError
+- uid: Mauve.Cli.Invocation.CliHostOptions.StandardInput
+  name: StandardInput
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_StandardInput
+  commentId: P:Mauve.Cli.Invocation.CliHostOptions.StandardInput
+  fullName: Mauve.Cli.Invocation.CliHostOptions.StandardInput
+  nameWithType: CliHostOptions.StandardInput
+- uid: Mauve.Cli.Invocation.CliHostOptions.StandardInput*
+  name: StandardInput
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_StandardInput_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.StandardInput
+  fullName: Mauve.Cli.Invocation.CliHostOptions.StandardInput
+  nameWithType: CliHostOptions.StandardInput
 - uid: Mauve.Cli.Invocation.CliHostOptions.StandardOutput
   name: StandardOutput
   href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_StandardOutput
@@ -6183,6 +6195,18 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.Syntax
   fullName: Mauve.Cli.Invocation.CliHostOptions.Syntax
   nameWithType: CliHostOptions.Syntax
+- uid: Mauve.Cli.Invocation.CliHostOptions.WithStandardInput(System.IO.TextReader)
+  name: WithStandardInput(TextReader)
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_WithStandardInput_System_IO_TextReader_
+  commentId: M:Mauve.Cli.Invocation.CliHostOptions.WithStandardInput(System.IO.TextReader)
+  fullName: Mauve.Cli.Invocation.CliHostOptions.WithStandardInput(System.IO.TextReader)
+  nameWithType: CliHostOptions.WithStandardInput(TextReader)
+- uid: Mauve.Cli.Invocation.CliHostOptions.WithStandardInput*
+  name: WithStandardInput
+  href: api/Mauve.Cli.Invocation.CliHostOptions.html#Mauve_Cli_Invocation_CliHostOptions_WithStandardInput_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptions.WithStandardInput
+  fullName: Mauve.Cli.Invocation.CliHostOptions.WithStandardInput
+  nameWithType: CliHostOptions.WithStandardInput
 - uid: Mauve.Cli.Invocation.CliHostOptionsBuilder
   name: CliHostOptionsBuilder
   href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html
@@ -6426,6 +6450,18 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardError
   fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardError
   nameWithType: CliHostOptionsBuilder.WithStandardError
+- uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardInput(System.IO.TextReader)
+  name: WithStandardInput(TextReader)
+  href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithStandardInput_System_IO_TextReader_
+  commentId: M:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardInput(System.IO.TextReader)
+  fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardInput(System.IO.TextReader)
+  nameWithType: CliHostOptionsBuilder.WithStandardInput(TextReader)
+- uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardInput*
+  name: WithStandardInput
+  href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithStandardInput_
+  commentId: Overload:Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardInput
+  fullName: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardInput
+  nameWithType: CliHostOptionsBuilder.WithStandardInput
 - uid: Mauve.Cli.Invocation.CliHostOptionsBuilder.WithStandardOutput(System.IO.TextWriter)
   name: WithStandardOutput(TextWriter)
   href: api/Mauve.Cli.Invocation.CliHostOptionsBuilder.html#Mauve_Cli_Invocation_CliHostOptionsBuilder_WithStandardOutput_System_IO_TextWriter_
@@ -6828,6 +6864,18 @@ references:
   commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.StandardError
   fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardError
   nameWithType: CommandInvocationContext.StandardError
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardInput
+  name: StandardInput
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardInput
+  commentId: P:Mauve.Cli.Invocation.CommandInvocationContext.StandardInput
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardInput
+  nameWithType: CommandInvocationContext.StandardInput
+- uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardInput*
+  name: StandardInput
+  href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardInput_
+  commentId: Overload:Mauve.Cli.Invocation.CommandInvocationContext.StandardInput
+  fullName: Mauve.Cli.Invocation.CommandInvocationContext.StandardInput
+  nameWithType: CommandInvocationContext.StandardInput
 - uid: Mauve.Cli.Invocation.CommandInvocationContext.StandardOutput
   name: StandardOutput
   href: api/Mauve.Cli.Invocation.CommandInvocationContext.html#Mauve_Cli_Invocation_CommandInvocationContext_StandardOutput

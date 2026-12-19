@@ -1,6 +1,6 @@
 # 03 - Values
 
-> Source code: [examples/03-Values](https://github.com/mauve/Mauve.Cli/tree/0b5b812873adedc6787ded1ddff6f0608d307af9/examples/03-Values)
+> Source code: [examples/03-Values](https://github.com/mauve/Mauve.Cli/tree/1a9bf3e62498513145da5e4f7bb7582dfc25399b/examples/03-Values)
 
 Each project parses a required integer option (`--count`, alias `-c`), an
 optional boolean flag, and a positional name. The `--` marker ends option

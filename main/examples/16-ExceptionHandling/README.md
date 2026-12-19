@@ -1,6 +1,6 @@
 # 16 - Exception handling
 
-> Source code: [examples/16-ExceptionHandling](https://github.com/mauve/Mauve.Cli/tree/0b5b812873adedc6787ded1ddff6f0608d307af9/examples/16-ExceptionHandling)
+> Source code: [examples/16-ExceptionHandling](https://github.com/mauve/Mauve.Cli/tree/1a9bf3e62498513145da5e4f7bb7582dfc25399b/examples/16-ExceptionHandling)
 
 Two self-contained applications show the same setup: define a command,
 configure exception handling with `CliHostOptionsBuilder`, and call

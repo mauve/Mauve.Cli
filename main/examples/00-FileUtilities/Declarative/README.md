@@ -1,6 +1,6 @@
 # 00 - File utilities (declarative)
 
-> Source code: [examples/00-FileUtilities/Declarative](https://github.com/mauve/Mauve.Cli/tree/0b5b812873adedc6787ded1ddff6f0608d307af9/examples/00-FileUtilities/Declarative)
+> Source code: [examples/00-FileUtilities/Declarative](https://github.com/mauve/Mauve.Cli/tree/1a9bf3e62498513145da5e4f7bb7582dfc25399b/examples/00-FileUtilities/Declarative)
 
 The generated `fileutils` command copies, inspects and compares files. Copy is
 the default behavior; `--dry-run` only previews, and an existing destination

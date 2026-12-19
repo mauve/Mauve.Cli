@@ -7,6 +7,7 @@ This file is for AI coding agents. Read the rules below before writing or review
 ## Rules for correct usage
 
 - Packages: reference `Mauve.Cli.Generators` for the declarative API (it brings the matching `Mauve.Cli` runtime). Reference only `Mauve.Cli` for the explicit API. Keep both at the same version. The generator is build-time only.
+- Host configuration: prefer `CliHostOptionsBuilder` for new settings. Existing `CliHostOptions` constructors and `CreateWithServices` remain supported for source compatibility.
 - Prefer the declarative API for applications. Do not hand-build a `CommandModel` for generated commands; use `CliInvoker.RunAsync<TRoot>(args)`, `CliInvoker.Run<TRoot>(args)` (only when every handler is synchronous) or `TRoot.CreateModel(includeStandardHelp: true)`.
 - Entry point: `static Task<int> Main(string[] args) => CliInvoker.RunAsync<RootCommand>(args);`. Return the exit code; do not call `Environment.Exit`, do not parse, split, join or pre-process `args`, and do not pass `Environment.CommandLine`.
 - Declarative commands are top-level, non-generic `partial` classes. Each command tree has exactly one class with `[CliCommand(IsRoot = true)]`; every other command is connected with `[CliChild<T>]` on the parent or `[CliParent<T>]` on the child. Unconnected commands are not part of any tree. Several roots in one application are only for multicall dispatch: pass each root's `CreateModel(includeStandardHelp: true)` to `CliInvoker.DispatchMulticallAsync`, which selects a root by executable name.
@@ -26,6 +27,22 @@ This file is for AI coding agents. Read the rules below before writing or review
 - Environment variables are opt-in through host options: `new CliHostOptionsBuilder().WithEnvironmentVariables(enabled: true, prefix: "MY_APP").Build()`, passed to `Run`/`RunAsync`. Do not call `Environment.GetEnvironmentVariable` for option values. Precedence is default < environment < command line.
 - Errors: throw `CliExitCodeException(exitCode, safeMessage)` for expected failures, and map exception types with `CliHostOptionsBuilder.MapException<TException>(exitCode, safeMessage)`. Do not wrap handlers in catch-all blocks that print exception details. Default exit codes are 2 for invalid input, 1 for no handler and 130 for cancellation.
 - Cancellation: the library passes the caller's token to handlers but never installs Ctrl+C handling or terminates the process.
+- Invocation I/O: configure text input with
+  `CliHostOptionsBuilder.WithStandardInput` (or
+  `CliHostOptions.WithStandardInput` on an existing options snapshot);
+  `CommandInvocationContext.StandardInput`
+  and `[FromKeyedServices("stdin")] TextReader` use that invocation's reader.
+  Input defaults to `Console.In`; `stdout` and `stderr` retain their configured
+  text writers and console defaults. Matching reserved names prefer configured
+  channels before keyed DI, with keyed lookup used when the configured channel
+  does not match the requested type; any keyed service found is a separate
+  registration, not a stream inferred from the configured text object. This
+  API exposes no binary streams or native handles and never substitutes
+  process-global streams for injected channels. The host owns readers and
+  writers, their encoding, buffering and
+  flushing, and synchronization. Synchronous reads are not cancelled by the
+  invocation token; asynchronous handlers can pass it to a cancellation-aware
+  reader method.
 - Directives (`[name:value]`) and shell completion are opt-in: register them with `[CliDirective]` or `PredefinedDirectives.CreateCompletion("app")` / `PredefinedDirectives.CreateDebug()`. They are not named options.
 - NativeAOT and trimming: do not use reflection, `Activator` or runtime type discovery with Mauve.Cli; converters, validators and providers are statically referenced.
 - `IsHidden` and `IsSensitive` are not access control: hidden and sensitive inputs are still accepted. `IsHidden` removes the input from help, completion and spelling suggestions, and diagnostics refer to it generically (for example "hidden option") instead of by name. `IsSensitive` suppresses values, defaults, allowed values and completion candidates but not the name. For both, parse diagnostics omit custom validation messages.

@@ -1247,7 +1247,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Mauve.Cli.Invocation.CliHostOptions",
-      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliHostOptions.yml\" sourcestartlinenumber=\"1\">Configures host output, parsing and high-level exception/exit-code policy.</p>\n"
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliHostOptions.yml\" sourcestartlinenumber=\"1\">Configures invocation text I/O, parsing and high-level exception/exit-code policy.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1261,7 +1261,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Mauve.Cli.Invocation.CliHostOptionsBuilder",
-      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliHostOptionsBuilder.yml\" sourcestartlinenumber=\"1\">Builds reusable immutable host-option snapshots with constructor-equivalent defaults.</p>\n"
+      "Summary": "<p sourcefile=\"api/Mauve.Cli.Invocation.CliHostOptionsBuilder.yml\" sourcestartlinenumber=\"1\">Builds reusable immutable host-option snapshots; prefer this builder for new host configuration.</p>\n"
     },
     {
       "type": "ManagedReference",

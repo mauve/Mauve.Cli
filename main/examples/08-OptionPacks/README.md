@@ -1,6 +1,6 @@
 # 08 - Option packs
 
-> Source code: [examples/08-OptionPacks](https://github.com/mauve/Mauve.Cli/tree/0b5b812873adedc6787ded1ddff6f0608d307af9/examples/08-OptionPacks)
+> Source code: [examples/08-OptionPacks](https://github.com/mauve/Mauve.Cli/tree/1a9bf3e62498513145da5e4f7bb7582dfc25399b/examples/08-OptionPacks)
 
 Both projects compose a reusable network pack with a nested retry pack. The
 `fetch` and `inspect` commands share that pack, read invocation-local values,

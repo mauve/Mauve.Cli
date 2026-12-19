@@ -525,8 +525,9 @@ does not install Ctrl+C handling or terminate the process.
 Host options control help and diagnostic writers, renderers, non-handler exit
 codes (2 for invalid input, 1 for no handler, and 130 for cancellation by
 default), converters, syntax, numeric culture, and environment binding.
-`CliHostOptionsBuilder` offers a fluent way to compose an immutable settings
-snapshot. High-level `Run` and `RunAsync` can map selected exception types to
+Prefer `CliHostOptionsBuilder` to compose immutable settings snapshots; the
+constructors and service factory remain supported for source compatibility.
+High-level `Run` and `RunAsync` can map selected exception types to
 nonzero exit codes and safe messages; the most-specific matching type wins.
 Unmapped exceptions propagate. The default renderer prints only the mapped
 safe message. A custom exception renderer receives the original exception
@@ -684,7 +685,7 @@ bash scripts/verify-aot.sh
 ```
 
 See the [Commands example](examples/02-Commands/README.md) and [AOT feature
-specification](https://github.com/mauve/Mauve.Cli/blob/0b5b812873adedc6787ded1ddff6f0608d307af9/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
+specification](https://github.com/mauve/Mauve.Cli/blob/1a9bf3e62498513145da5e4f7bb7582dfc25399b/docs/Requirements/FEAT-13-NativeAot-And-Trimming.md) for the
 support check.
 
 ## Try a complete sample application
