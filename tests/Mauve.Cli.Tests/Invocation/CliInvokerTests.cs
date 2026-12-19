@@ -53,6 +53,8 @@ public sealed class CliInvokerTests
         ];
         Assert.IsNotNull(typeof(CliHostOptions).GetConstructor(legacyParameters));
         Assert.IsNotNull(typeof(CliHostOptions).GetConstructor([typeof(bool), .. legacyParameters]));
+        _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new CliHostOptions(null, null, default));
+        _ = CliHostOptions.CreateWithServices(null, default);
         _ = new CliHostOptions(null);
         Assert.AreEqual(100, new CliHostOptions(null, helpWidth: 100).HelpWidth);
     }
@@ -65,7 +67,13 @@ public sealed class CliInvokerTests
         Assert.AreSame(Console.In, new CliHostOptionsBuilder().Build().StandardInput);
 
         using StringReader constructorInput = new("constructor");
-        Assert.AreSame(constructorInput, new CliHostOptions(null, null, constructorInput).StandardInput);
+        Assert.AreSame(constructorInput, new CliHostOptions().WithStandardInput(constructorInput).StandardInput);
+
+        using StringReader policyInput = new("policy");
+        CliHostOptions policyOptions = new CliHostOptions(includeArgumentTextInDiagnostics: false)
+            .WithStandardInput(policyInput);
+        Assert.AreSame(policyInput, policyOptions.StandardInput);
+        Assert.IsFalse(policyOptions.IncludeArgumentTextInDiagnostics);
 
         using StringReader builderInput = new("builder");
         Assert.AreSame(builderInput, new CliHostOptionsBuilder()
@@ -74,7 +82,14 @@ public sealed class CliInvokerTests
             .StandardInput);
 
         using StringReader serviceInput = new("factory");
-        Assert.AreSame(serviceInput, CliHostOptions.CreateWithServices(null, serviceInput).StandardInput);
+        Assert.AreSame(serviceInput, CliHostOptions.CreateWithServices(null).WithStandardInput(serviceInput).StandardInput);
+        using StringReader servicePolicyInput = new("service policy");
+        CliHostOptions servicePolicyOptions = CliHostOptions.CreateWithServices(
+            null,
+            includeArgumentTextInDiagnostics: false)
+            .WithStandardInput(servicePolicyInput);
+        Assert.AreSame(servicePolicyInput, servicePolicyOptions.StandardInput);
+        Assert.IsFalse(servicePolicyOptions.IncludeArgumentTextInDiagnostics);
     }
 
     [TestMethod]
@@ -521,10 +536,10 @@ public sealed class CliInvokerTests
                 new InvocationService("first")))
             .Build();
         CliHostOptions second = CliHostOptions.CreateWithServices(
-            new MapServiceProvider(typeof(InvocationService), new InvocationService("second")),
-            secondInput,
-            secondOutput,
-            secondError);
+            services: new MapServiceProvider(typeof(InvocationService), new InvocationService("second")),
+            standardOutput: secondOutput,
+            standardError: secondError)
+            .WithStandardInput(secondInput);
         using CancellationTokenSource firstCancellation = new();
 
         Task<InvocationResult> firstInvocation = new CliInvoker()
@@ -634,9 +649,8 @@ public sealed class CliInvokerTests
         InvocationResult result = await new CliInvoker()
             .InvokeAsync(model, [], CliHostOptions.CreateWithServices(
                 services: provider,
-                standardInput: input,
                 standardOutput: output,
-                standardError: error), TestContext.CancellationToken)
+                standardError: error).WithStandardInput(input), TestContext.CancellationToken)
             .ConfigureAwait(false);
 
         Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);

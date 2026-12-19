@@ -26,8 +26,10 @@ This file is for AI coding agents. Read the rules below before writing or review
 - Environment variables are opt-in through host options: `new CliHostOptionsBuilder().WithEnvironmentVariables(enabled: true, prefix: "MY_APP").Build()`, passed to `Run`/`RunAsync`. Do not call `Environment.GetEnvironmentVariable` for option values. Precedence is default < environment < command line.
 - Errors: throw `CliExitCodeException(exitCode, safeMessage)` for expected failures, and map exception types with `CliHostOptionsBuilder.MapException<TException>(exitCode, safeMessage)`. Do not wrap handlers in catch-all blocks that print exception details. Default exit codes are 2 for invalid input, 1 for no handler and 130 for cancellation.
 - Cancellation: the library passes the caller's token to handlers but never installs Ctrl+C handling or terminates the process.
-- Invocation I/O: configure text input with `CliHostOptionsBuilder.WithStandardInput`
-  or a host-options construction path; `CommandInvocationContext.StandardInput`
+- Invocation I/O: configure text input with
+  `CliHostOptionsBuilder.WithStandardInput` or
+  `CliHostOptions.WithStandardInput` (which preserves every other host setting);
+  `CommandInvocationContext.StandardInput`
   and `[FromKeyedServices("stdin")] TextReader` use that invocation's reader.
   Input defaults to `Console.In`; `stdout` and `stderr` retain their configured
   text writers and console defaults. Matching reserved names prefer configured

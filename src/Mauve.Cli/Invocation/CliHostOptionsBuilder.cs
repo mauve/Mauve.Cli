@@ -231,27 +231,31 @@ public sealed class CliHostOptionsBuilder
 
     /// <summary>Validates configuration and creates a fresh immutable snapshot without consuming the builder.</summary>
     /// <returns>The host options; subsequent builder changes do not modify these settings.</returns>
-    public CliHostOptions Build() => new(
-        includeArgumentTextInDiagnostics: _includeArgumentTextInDiagnostics,
-        standardInput: _standardInput,
-        standardOutput: _standardOutput,
-        standardError: _standardError,
-        helpWidth: _helpWidth,
-        helpRenderer: _helpRenderer,
-        invalidInputExitCode: _invalidInputExitCode,
-        noHandlerExitCode: _noHandlerExitCode,
-        cancelledExitCode: _cancelledExitCode,
-        executableName: _executableName,
-        helpTreeRenderer: _helpTreeRenderer,
-        converters: _converters,
-        numericCulture: _numericCulture,
-        syntax: _syntax,
-        enableEnvironmentVariables: _enableEnvironmentVariables,
-        environmentVariablePrefix: _environmentVariablePrefix,
-        environmentVariableLookup: _environmentVariableLookup,
-        environmentVariableDelimiter: _environmentVariableDelimiter,
-        environmentVariablesEnabledByDefault: _environmentVariablesEnabledByDefault,
-        exceptionMappings: _exceptionMappings.Build(),
-        exceptionRenderer: _exceptionRenderer,
-        services: _services);
+    public CliHostOptions Build()
+    {
+        CliHostOptions options = new(
+            includeArgumentTextInDiagnostics: _includeArgumentTextInDiagnostics,
+            standardInput: null,
+            standardOutput: _standardOutput,
+            standardError: _standardError,
+            helpWidth: _helpWidth,
+            helpRenderer: _helpRenderer,
+            invalidInputExitCode: _invalidInputExitCode,
+            noHandlerExitCode: _noHandlerExitCode,
+            cancelledExitCode: _cancelledExitCode,
+            executableName: _executableName,
+            helpTreeRenderer: _helpTreeRenderer,
+            converters: _converters,
+            numericCulture: _numericCulture,
+            syntax: _syntax,
+            enableEnvironmentVariables: _enableEnvironmentVariables,
+            environmentVariablePrefix: _environmentVariablePrefix,
+            environmentVariableLookup: _environmentVariableLookup,
+            environmentVariableDelimiter: _environmentVariableDelimiter,
+            environmentVariablesEnabledByDefault: _environmentVariablesEnabledByDefault,
+            exceptionMappings: _exceptionMappings.Build(),
+            exceptionRenderer: _exceptionRenderer,
+            services: _services);
+        return _standardInput is null ? options : options.WithStandardInput(_standardInput);
+    }
 }

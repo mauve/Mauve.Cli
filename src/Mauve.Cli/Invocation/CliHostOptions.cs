@@ -14,44 +14,11 @@ public sealed class CliHostOptions
     /// <summary>Creates host settings with an explicit standard-output writer.</summary>
     /// <param name="standardOutput">The sink for rendered help.</param>
     public CliHostOptions(TextWriter? standardOutput)
-        : this(standardOutput, null, null)
+        : this(standardOutput, null)
     {
     }
 
-    /// <summary>Creates host settings with configured text input, output and error channels.</summary>
-    /// <param name="standardOutput">The sink for rendered help.</param>
-    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
-    /// <param name="standardInput">The source for command input.</param>
-    public CliHostOptions(
-        TextWriter? standardOutput,
-        TextWriter? standardError,
-        TextReader? standardInput)
-        : this(
-            true, null, standardInput, standardOutput, standardError, 80, null, 2, 1, 130, null, null,
-            null, null, null, false, null, null, ',', true, null, null)
-    {
-    }
-
-    /// <summary>Creates host settings, defaulting to console output and conventional exit codes.</summary>
-    /// <param name="standardOutput">The sink for rendered help.</param>
-    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
-    /// <param name="helpWidth">The preferred width passed to the help renderer.</param>
-    /// <param name="helpRenderer">An optional custom renderer for sanitized help documents.</param>
-    /// <param name="invalidInputExitCode">The returned code for malformed command input.</param>
-    /// <param name="noHandlerExitCode">The returned code when the selected command has no handler.</param>
-    /// <param name="cancelledExitCode">The returned code for caller cancellation.</param>
-    /// <param name="executableName">The executable name used for help and multicall route selection, defaulting to process argv zero.</param>
-    /// <param name="helpTreeRenderer">An optional custom renderer for sanitized help trees.</param>
-    /// <param name="converters">Additional host converters; exact model/host conflicts are rejected.</param>
-    /// <param name="numericCulture">The optional explicit numeric decimal-separator culture.</param>
-    /// <param name="syntax">The option prefixes.</param>
-    /// <param name="enableEnvironmentVariables">Whether environment-variable option binding is enabled.</param>
-    /// <param name="environmentVariablePrefix">The environment-variable prefix, defaulting to the normalized root command name.</param>
-    /// <param name="environmentVariableLookup">An optional environment-variable lookup; defaults to the process environment.</param>
-    /// <param name="environmentVariableDelimiter">The delimiter used by CSV-encoded collection values.</param>
-    /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
-    /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
-    /// <param name="exceptionRenderer">A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</param>
+    /// <summary>Creates host settings with the original constructor signature.</summary>
     public CliHostOptions(
         TextWriter? standardOutput = null,
         TextWriter? standardError = null,
@@ -81,28 +48,7 @@ public sealed class CliHostOptions
     {
     }
 
-    /// <summary>Creates host settings with an invocation-local service provider.</summary>
-    /// <param name="services">The optional caller-owned invocation-local service provider.</param>
-    /// <param name="includeArgumentTextInDiagnostics">Whether host diagnostics include escaped, bounded unexpected positional text.</param>
-    /// <param name="standardOutput">The sink for rendered help.</param>
-    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
-    /// <param name="helpWidth">The preferred width passed to the help renderer.</param>
-    /// <param name="helpRenderer">An optional custom renderer for sanitized help documents.</param>
-    /// <param name="invalidInputExitCode">The returned code for malformed command input.</param>
-    /// <param name="noHandlerExitCode">The returned code when the selected command has no handler.</param>
-    /// <param name="cancelledExitCode">The returned code for caller cancellation.</param>
-    /// <param name="executableName">The executable name used for help and multicall route selection, defaulting to process argv zero.</param>
-    /// <param name="helpTreeRenderer">An optional custom renderer for sanitized help trees.</param>
-    /// <param name="converters">Additional host converters; exact model/host conflicts are rejected.</param>
-    /// <param name="numericCulture">The optional explicit numeric decimal-separator culture.</param>
-    /// <param name="syntax">The option prefixes.</param>
-    /// <param name="enableEnvironmentVariables">Whether environment-variable option binding is enabled.</param>
-    /// <param name="environmentVariablePrefix">The environment-variable prefix, defaulting to the normalized root command name.</param>
-    /// <param name="environmentVariableLookup">An optional environment-variable lookup; defaults to the process environment.</param>
-    /// <param name="environmentVariableDelimiter">The delimiter used by CSV-encoded collection values.</param>
-    /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
-    /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
-    /// <param name="exceptionRenderer">A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</param>
+    /// <summary>Creates host settings with an invocation-local service provider and the original factory signature.</summary>
     public static CliHostOptions CreateWithServices(
         IServiceProvider? services,
         bool includeArgumentTextInDiagnostics = true,
@@ -134,44 +80,7 @@ public sealed class CliHostOptions
             exceptionMappings, exceptionRenderer);
     }
 
-    /// <summary>Creates host settings with configured text input and an invocation-local service provider.</summary>
-    /// <param name="services">The optional caller-owned invocation-local service provider.</param>
-    /// <param name="standardInput">The source for command input.</param>
-    /// <param name="standardOutput">The sink for rendered help.</param>
-    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
-    public static CliHostOptions CreateWithServices(
-        IServiceProvider? services,
-        TextReader standardInput,
-        TextWriter? standardOutput = null,
-        TextWriter? standardError = null)
-    {
-        ArgumentNullException.ThrowIfNull(standardInput);
-        return new CliHostOptions(
-            true, services, standardInput, standardOutput, standardError, 80, null, 2, 1, 130,
-            null, null, null, null, null, false, null, null, ',', true, null, null);
-    }
-
-    /// <summary>Creates host settings with an explicit policy for unexpected positional text in diagnostics.</summary>
-    /// <param name="includeArgumentTextInDiagnostics">Whether host diagnostics include escaped, bounded unexpected positional text. Set to false when output may contain secrets or be logged.</param>
-    /// <param name="standardOutput">The sink for rendered help.</param>
-    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
-    /// <param name="helpWidth">The preferred width passed to the help renderer.</param>
-    /// <param name="helpRenderer">An optional custom renderer for sanitized help documents.</param>
-    /// <param name="invalidInputExitCode">The returned code for malformed command input.</param>
-    /// <param name="noHandlerExitCode">The returned code when the selected command has no handler.</param>
-    /// <param name="cancelledExitCode">The returned code for caller cancellation.</param>
-    /// <param name="executableName">The executable name used for help and multicall route selection, defaulting to process argv zero.</param>
-    /// <param name="helpTreeRenderer">An optional custom renderer for sanitized help trees.</param>
-    /// <param name="converters">Additional host converters; exact model/host conflicts are rejected.</param>
-    /// <param name="numericCulture">The optional explicit numeric decimal-separator culture.</param>
-    /// <param name="syntax">The option prefixes.</param>
-    /// <param name="enableEnvironmentVariables">Whether environment-variable option binding is enabled.</param>
-    /// <param name="environmentVariablePrefix">The environment-variable prefix, defaulting to the normalized root command name.</param>
-    /// <param name="environmentVariableLookup">An optional environment-variable lookup; defaults to the process environment.</param>
-    /// <param name="environmentVariableDelimiter">The delimiter used by CSV-encoded collection values.</param>
-    /// <param name="environmentVariablesEnabledByDefault">Whether options inheriting host policy are eligible for environment binding.</param>
-    /// <param name="exceptionMappings">High-level host exception mappings; unmatched faults propagate unchanged.</param>
-    /// <param name="exceptionRenderer">A custom mapped-exception renderer that owns redaction; defaults to the safe mapped message.</param>
+    /// <summary>Creates host settings with an explicit policy for unexpected positional text.</summary>
     public CliHostOptions(
         bool includeArgumentTextInDiagnostics,
         TextWriter? standardOutput = null,
@@ -274,6 +183,37 @@ public sealed class CliHostOptions
     /// <summary>Gets the text reader configured for this invocation, defaulting to <see cref="Console.In"/>.</summary>
     /// <remarks>The reader is caller-owned and is not disposed by the invocation host.</remarks>
     public TextReader StandardInput { get; }
+
+    /// <summary>Creates a host-options snapshot that uses the specified caller-owned text input.</summary>
+    /// <param name="reader">The input reader.</param>
+    /// <returns>A new options instance with all existing settings preserved and the specified input reader.</returns>
+    public CliHostOptions WithStandardInput(TextReader reader)
+    {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new CliHostOptions(
+            IncludeArgumentTextInDiagnostics,
+            Services,
+            reader,
+            StandardOutput,
+            StandardError,
+            HelpWidth,
+            HelpRenderer,
+            InvalidInputExitCode,
+            NoHandlerExitCode,
+            CancelledExitCode,
+            ExecutableName,
+            HelpTreeRenderer,
+            Converters,
+            NumericCulture,
+            Syntax,
+            EnableEnvironmentVariables,
+            EnvironmentVariablePrefix,
+            EnvironmentVariableLookup,
+            EnvironmentVariableDelimiter,
+            EnvironmentVariablesEnabledByDefault,
+            ExceptionMappings,
+            ExceptionRenderer);
+    }
 
     /// <summary>Gets the sink for rendered help.</summary>
     public TextWriter StandardOutput { get; }

@@ -37,7 +37,10 @@ internal static class Program
         {
             _ = context.TryGetPositionalValue(name, out string? value);
             value ??= await context.StandardInput.ReadLineAsync(cancellationToken).ConfigureAwait(false);
-            ArgumentException.ThrowIfNullOrWhiteSpace(value);
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new CliExitCodeException(64, "A name must be provided as an argument or on standard input.");
+            }
 
             _ = context.GetRequiredService<GreetingService>();
             await context.StandardOutput.WriteLineAsync(
@@ -50,10 +53,10 @@ internal static class Program
         using StringWriter output = new();
         using StringWriter error = new();
         CliHostOptions options = CliHostOptions.CreateWithServices(
-            new ExampleServiceProvider(),
-            Console.In,
-            output,
-            error);
+            services: new ExampleServiceProvider(),
+            standardOutput: output,
+            standardError: error)
+            .WithStandardInput(Console.In);
 
         int exitCode = await CliInvoker.RunAsync(
             model,

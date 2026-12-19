@@ -29,6 +29,11 @@ registration.
 The examples use caller-owned `StringWriter` instances and service providers.
 The host explicitly supplies `Console.In` as this example's input reader and
 relays captured text output through process `Console.Out` and `Console.Error`.
+For an embedded host, use
+`new CliHostOptions(output, error).WithStandardInput(input)` or
+`CliHostOptions.CreateWithServices(services, standardOutput: output, standardError: error).WithStandardInput(input)`;
+the method returns a new settings snapshot and preserves the other configured
+policies.
 The library does not confuse those process streams with injected invocation
 channels, create or dispose caller-owned objects, or synchronize them across
 concurrent invocations.

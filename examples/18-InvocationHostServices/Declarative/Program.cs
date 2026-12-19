@@ -26,7 +26,10 @@ internal sealed partial class GreetCommand([FromKeyedServices("formal")] Greetin
         ArgumentNullException.ThrowIfNull(handlerGreeting);
         string? name = Name
             ?? await input.ReadLineAsync(context.CancellationToken).ConfigureAwait(false);
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new CliExitCodeException(64, "A name must be provided as an argument or on standard input.");
+        }
         await output.WriteLineAsync(
             greeting.Create(name).AsMemory(),
             context.CancellationToken).ConfigureAwait(false);
@@ -50,10 +53,10 @@ internal static class Program
             .AddKeyedSingleton("formal", new GreetingService())
             .BuildServiceProvider();
         CliHostOptions options = CliHostOptions.CreateWithServices(
-            services,
-            Console.In,
-            output,
-            error);
+            services: services,
+            standardOutput: output,
+            standardError: error)
+            .WithStandardInput(Console.In);
 
         int exitCode = await CliInvoker.RunAsync<GreetCommand>(
             args,
