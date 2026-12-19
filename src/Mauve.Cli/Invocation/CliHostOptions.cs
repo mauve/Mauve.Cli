@@ -7,13 +7,28 @@ using Mauve.Cli.Help;
 
 namespace Mauve.Cli.Invocation;
 
-/// <summary>Configures host output, parsing and high-level exception/exit-code policy.</summary>
+/// <summary>Configures invocation text I/O, parsing and high-level exception/exit-code policy.</summary>
+/// <remarks>Configured text readers and writers remain caller-owned; the host does not expose binary streams or native handles for them.</remarks>
 public sealed class CliHostOptions
 {
     /// <summary>Creates host settings with an explicit standard-output writer.</summary>
     /// <param name="standardOutput">The sink for rendered help.</param>
     public CliHostOptions(TextWriter? standardOutput)
-        : this(standardOutput, null)
+        : this(standardOutput, null, null)
+    {
+    }
+
+    /// <summary>Creates host settings with configured text input, output and error channels.</summary>
+    /// <param name="standardOutput">The sink for rendered help.</param>
+    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
+    /// <param name="standardInput">The source for command input.</param>
+    public CliHostOptions(
+        TextWriter? standardOutput,
+        TextWriter? standardError,
+        TextReader? standardInput)
+        : this(
+            true, null, standardInput, standardOutput, standardError, 80, null, 2, 1, 130, null, null,
+            null, null, null, false, null, null, ',', true, null, null)
     {
     }
 
@@ -58,7 +73,7 @@ public sealed class CliHostOptions
         ExceptionMappingRegistry? exceptionMappings = null,
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
         : this(
-            true, null, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
+            true, null, null, standardOutput, standardError, helpWidth, helpRenderer, invalidInputExitCode,
             noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer, converters,
             numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
             environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
@@ -112,11 +127,28 @@ public sealed class CliHostOptions
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
     {
         return new CliHostOptions(
-            includeArgumentTextInDiagnostics, services, standardOutput, standardError, helpWidth, helpRenderer,
+            includeArgumentTextInDiagnostics, services, null, standardOutput, standardError, helpWidth, helpRenderer,
             invalidInputExitCode, noHandlerExitCode, cancelledExitCode, executableName, helpTreeRenderer,
             converters, numericCulture, syntax, enableEnvironmentVariables, environmentVariablePrefix,
             environmentVariableLookup, environmentVariableDelimiter, environmentVariablesEnabledByDefault,
             exceptionMappings, exceptionRenderer);
+    }
+
+    /// <summary>Creates host settings with configured text input and an invocation-local service provider.</summary>
+    /// <param name="services">The optional caller-owned invocation-local service provider.</param>
+    /// <param name="standardInput">The source for command input.</param>
+    /// <param name="standardOutput">The sink for rendered help.</param>
+    /// <param name="standardError">The sink for input and invocation diagnostics.</param>
+    public static CliHostOptions CreateWithServices(
+        IServiceProvider? services,
+        TextReader standardInput,
+        TextWriter? standardOutput = null,
+        TextWriter? standardError = null)
+    {
+        ArgumentNullException.ThrowIfNull(standardInput);
+        return new CliHostOptions(
+            true, services, standardInput, standardOutput, standardError, 80, null, 2, 1, 130,
+            null, null, null, null, null, false, null, null, ',', true, null, null);
     }
 
     /// <summary>Creates host settings with an explicit policy for unexpected positional text in diagnostics.</summary>
@@ -162,7 +194,7 @@ public sealed class CliHostOptions
         ExceptionMappingRegistry? exceptionMappings = null,
         Func<CliExceptionRenderingContext, string>? exceptionRenderer = null)
         : this(
-            includeArgumentTextInDiagnostics, null, standardOutput, standardError, helpWidth,
+            includeArgumentTextInDiagnostics, null, null, standardOutput, standardError, helpWidth,
             helpRenderer, invalidInputExitCode, noHandlerExitCode, cancelledExitCode, executableName,
             helpTreeRenderer, converters, numericCulture, syntax, enableEnvironmentVariables,
             environmentVariablePrefix, environmentVariableLookup, environmentVariableDelimiter,
@@ -173,6 +205,7 @@ public sealed class CliHostOptions
     internal CliHostOptions(
         bool includeArgumentTextInDiagnostics,
         IServiceProvider? services,
+        TextReader? standardInput,
         TextWriter? standardOutput,
         TextWriter? standardError,
         int helpWidth,
@@ -200,6 +233,7 @@ public sealed class CliHostOptions
         }
 
         ExecutableName = executableName ?? Environment.GetCommandLineArgs()[0];
+        StandardInput = standardInput ?? Console.In;
         StandardOutput = standardOutput ?? Console.Out;
         StandardError = standardError ?? Console.Error;
         IncludeArgumentTextInDiagnostics = includeArgumentTextInDiagnostics;
@@ -236,6 +270,10 @@ public sealed class CliHostOptions
         ExceptionRenderer = exceptionRenderer ?? (static context => context.Result.SafeMessage);
         Services = services;
     }
+
+    /// <summary>Gets the text reader configured for this invocation, defaulting to <see cref="Console.In"/>.</summary>
+    /// <remarks>The reader is caller-owned and is not disposed by the invocation host.</remarks>
+    public TextReader StandardInput { get; }
 
     /// <summary>Gets the sink for rendered help.</summary>
     public TextWriter StandardOutput { get; }

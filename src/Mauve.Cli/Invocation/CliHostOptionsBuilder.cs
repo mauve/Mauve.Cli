@@ -13,6 +13,7 @@ public sealed class CliHostOptionsBuilder
 {
     private TextWriter? _standardOutput;
     private TextWriter? _standardError;
+    private TextReader? _standardInput;
     private bool _includeArgumentTextInDiagnostics = true;
     private int _helpWidth = 80;
     private Func<HelpDocument, int, string>? _helpRenderer;
@@ -50,6 +51,16 @@ public sealed class CliHostOptionsBuilder
     {
         ArgumentNullException.ThrowIfNull(writer);
         _standardError = writer;
+        return this;
+    }
+
+    /// <summary>Sets the caller-owned text source for command input.</summary>
+    /// <param name="reader">The input reader.</param>
+    /// <returns>This builder.</returns>
+    public CliHostOptionsBuilder WithStandardInput(TextReader reader)
+    {
+        ArgumentNullException.ThrowIfNull(reader);
+        _standardInput = reader;
         return this;
     }
 
@@ -222,6 +233,7 @@ public sealed class CliHostOptionsBuilder
     /// <returns>The host options; subsequent builder changes do not modify these settings.</returns>
     public CliHostOptions Build() => new(
         includeArgumentTextInDiagnostics: _includeArgumentTextInDiagnostics,
+        standardInput: _standardInput,
         standardOutput: _standardOutput,
         standardError: _standardError,
         helpWidth: _helpWidth,

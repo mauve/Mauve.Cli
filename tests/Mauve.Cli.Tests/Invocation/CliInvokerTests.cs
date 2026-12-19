@@ -58,6 +58,26 @@ public sealed class CliInvokerTests
     }
 
     [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
+    public void CliHostOptions_DefaultsInputToConsoleAndSupportsEachConfigurationPath()
+    {
+        Assert.AreSame(Console.In, new CliHostOptions().StandardInput);
+        Assert.AreSame(Console.In, new CliHostOptionsBuilder().Build().StandardInput);
+
+        using StringReader constructorInput = new("constructor");
+        Assert.AreSame(constructorInput, new CliHostOptions(null, null, constructorInput).StandardInput);
+
+        using StringReader builderInput = new("builder");
+        Assert.AreSame(builderInput, new CliHostOptionsBuilder()
+            .WithStandardInput(builderInput)
+            .Build()
+            .StandardInput);
+
+        using StringReader serviceInput = new("factory");
+        Assert.AreSame(serviceInput, CliHostOptions.CreateWithServices(null, serviceInput).StandardInput);
+    }
+
+    [TestMethod]
     [TestProperty(Metadata.Requirement, "FEAT-06/FEAT-06-006 Structured validation rejections")]
     public async Task InvokeAsync_ValidationRejectionsDoNotInventEnvironmentOrDefaultCoordinates()
     {
@@ -472,10 +492,13 @@ public sealed class CliInvokerTests
             .SetTaskHandler(async (context, cancellationToken) =>
             {
                 InvocationService service = context.GetRequiredService<InvocationService>();
+                string input = await context.StandardInput.ReadLineAsync(cancellationToken).ConfigureAwait(false)
+                    ?? throw new InvalidOperationException("The invocation input was empty.");
                 await (service.Name == "first"
                     ? firstGate.Task
                     : secondGate.Task).WaitAsync(cancellationToken).ConfigureAwait(false);
-                await context.StandardOutput.WriteLineAsync(service.Name.AsMemory(), TestContext.CancellationToken).ConfigureAwait(false);
+                await context.StandardOutput.WriteLineAsync(
+                    $"{service.Name}:{input}".AsMemory(), TestContext.CancellationToken).ConfigureAwait(false);
                 await context.StandardError.WriteLineAsync(
                     (context.CancellationToken.CanBeCanceled ? "cancelable" : "uncancelable").AsMemory(),
                     TestContext.CancellationToken).ConfigureAwait(false);
@@ -487,16 +510,21 @@ public sealed class CliInvokerTests
         using StringWriter firstError = new();
         using StringWriter secondOutput = new();
         using StringWriter secondError = new();
+        using StringReader firstInput = new("first input");
+        using StringReader secondInput = new("second input");
         CliHostOptions first = new CliHostOptionsBuilder()
             .WithStandardOutput(firstOutput)
             .WithStandardError(firstError)
+            .WithStandardInput(firstInput)
             .WithServices(new MapServiceProvider(
                 typeof(InvocationService),
                 new InvocationService("first")))
             .Build();
-        CliHostOptions second = CliHostOptions.CreateWithServices(services: new MapServiceProvider(
-            typeof(InvocationService),
-            new InvocationService("second")), standardOutput: secondOutput, standardError: secondError);
+        CliHostOptions second = CliHostOptions.CreateWithServices(
+            new MapServiceProvider(typeof(InvocationService), new InvocationService("second")),
+            secondInput,
+            secondOutput,
+            secondError);
         using CancellationTokenSource firstCancellation = new();
 
         Task<InvocationResult> firstInvocation = new CliInvoker()
@@ -513,8 +541,8 @@ public sealed class CliInvokerTests
         InvocationResult[] results = await Task.WhenAll(firstInvocation, secondInvocation).ConfigureAwait(false);
 
         Assert.IsTrue(results.All(static result => result.Outcome == InvocationOutcome.Completed));
-        Assert.AreEqual("first" + Environment.NewLine, firstOutput.ToString());
-        Assert.AreEqual("second" + Environment.NewLine, secondOutput.ToString());
+        Assert.AreEqual("first:first input" + Environment.NewLine, firstOutput.ToString());
+        Assert.AreEqual("second:second input" + Environment.NewLine, secondOutput.ToString());
         Assert.AreEqual("cancelable" + Environment.NewLine, firstError.ToString());
         Assert.AreEqual("cancelable" + Environment.NewLine, secondError.ToString());
         Assert.AreEqual("first", calls["first"]);
@@ -546,6 +574,26 @@ public sealed class CliInvokerTests
 
     [TestMethod]
     [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
+    public async Task RunAsync_GeneratedHandlerReceivesConfiguredKeyedStandardInput()
+    {
+        using StringWriter output = new();
+        using StringReader input = new("generated input");
+        CliHostOptions options = new CliHostOptionsBuilder()
+            .WithStandardInput(input)
+            .WithStandardOutput(output)
+            .Build();
+
+        int exitCode = await CliInvoker.RunAsync<GeneratedStandardInputCommand>(
+            [],
+            options,
+            TestContext.CancellationToken).ConfigureAwait(false);
+
+        Assert.AreEqual(0, exitCode);
+        Assert.AreEqual("generated input" + Environment.NewLine, output.ToString());
+    }
+
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-09/FEAT-09-009 Invocation-local host services")]
     public async Task InvokeAsync_ResolvesKeyedServicesFromMicrosoftDiAndPreservesHostWriters()
     {
         InvocationService first = new("first");
@@ -553,10 +601,15 @@ public sealed class CliInvokerTests
         using StringWriter output = new();
         using StringWriter error = new();
         using StringWriter registeredOutput = new();
+        using StringReader input = new("configured input");
+        using StringReader registeredInput = new("registered input");
+        using MemoryStream registeredStream = new();
         using ServiceProvider provider = new ServiceCollection()
             .AddKeyedSingleton("first", first)
             .AddKeyedSingleton("second", second)
             .AddKeyedSingleton<TextWriter>("stdout", registeredOutput)
+            .AddKeyedSingleton<TextReader>("stdin", registeredInput)
+            .AddKeyedSingleton<Stream>("stdin", registeredStream)
             .BuildServiceProvider();
         CommandModel model = CommandModel.Create(new CommandBuilder("tool")
             .SetHandler((context, _) =>
@@ -571,13 +624,19 @@ public sealed class CliInvokerTests
                     () => context.GetRequiredService<int>("missing"));
                 Assert.AreSame(output, context.GetRequiredService<TextWriter>("stdout"));
                 Assert.AreSame(output, context.GetRequiredService<StringWriter>("stdout"));
+                Assert.AreSame(input, context.GetRequiredService<TextReader>("stdin"));
+                Assert.AreSame(input, context.GetRequiredService<StringReader>("stdin"));
+                Assert.AreSame(registeredStream, context.GetRequiredService<Stream>("stdin"));
                 Assert.AreSame(error, context.GetRequiredService<TextWriter>("stderr"));
                 return 0;
             }));
 
         InvocationResult result = await new CliInvoker()
             .InvokeAsync(model, [], CliHostOptions.CreateWithServices(
-                services: provider, standardOutput: output, standardError: error), TestContext.CancellationToken)
+                services: provider,
+                standardInput: input,
+                standardOutput: output,
+                standardError: error), TestContext.CancellationToken)
             .ConfigureAwait(false);
 
         Assert.AreEqual(InvocationOutcome.Completed, result.Outcome);
@@ -1660,6 +1719,31 @@ public sealed partial class GeneratedInvocationHostServiceCommand
         _ = Marker;
         InvocationService service = context.GetRequiredService<InvocationService>();
         context.StandardOutput.WriteLine(service.Name);
+        return 0;
+    }
+}
+
+[CliCommand("generated-stdin", IsRoot = true)]
+public sealed partial class GeneratedStandardInputCommand
+{
+    [CliArgument(MinimumValues = 0)]
+    public string? Name { get; init; }
+
+    [CliHandler]
+    public async Task<int> Run(
+        CommandInvocationContext context,
+        [FromKeyedServices("stdin")] TextReader input)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(input);
+        if (!ReferenceEquals(context.StandardInput, input))
+        {
+            throw new InvalidOperationException("The generated input does not match the invocation input.");
+        }
+
+        string? name = Name
+            ?? await input.ReadLineAsync(context.CancellationToken).ConfigureAwait(false);
+        await context.StandardOutput.WriteLineAsync(name.AsMemory(), context.CancellationToken).ConfigureAwait(false);
         return 0;
     }
 }
