@@ -52,11 +52,12 @@ internal static class Program
 
         using StringWriter output = new();
         using StringWriter error = new();
-        CliHostOptions options = CliHostOptions.CreateWithServices(
-            services: new ExampleServiceProvider(),
-            standardOutput: output,
-            standardError: error)
-            .WithStandardInput(Console.In);
+        CliHostOptions options = new CliHostOptionsBuilder()
+            .WithServices(new ExampleServiceProvider())
+            .WithStandardOutput(output)
+            .WithStandardError(error)
+            .WithStandardInput(Console.In)
+            .Build();
 
         int exitCode = await CliInvoker.RunAsync(
             model,

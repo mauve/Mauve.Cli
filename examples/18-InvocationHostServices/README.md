@@ -29,13 +29,13 @@ receives the configured reader. `[FromService]` receives the unkeyed
 registration.
 
 The examples use caller-owned `StringWriter` instances and service providers.
-The host explicitly supplies `Console.In` as this example's input reader and
-relays captured text output through process `Console.Out` and `Console.Error`.
-For an embedded host, use
-`new CliHostOptions(output, error).WithStandardInput(input)` or
-`CliHostOptions.CreateWithServices(services, standardOutput: output, standardError: error).WithStandardInput(input)`;
-the method returns a new settings snapshot and preserves the other configured
-policies.
+New hosts should use `CliHostOptionsBuilder` to configure the invocation's
+reader, writers, and services in one place. The host explicitly supplies
+`Console.In` as this example's input reader and relays captured text output
+through process `Console.Out` and `Console.Error`. Existing
+`CliHostOptions` constructors and `CreateWithServices` factory remain
+supported for source compatibility; call `WithStandardInput` on the resulting
+options snapshot if using those APIs.
 The library does not confuse those process streams with injected invocation
 channels, create or dispose caller-owned objects, or synchronize them across
 concurrent invocations.

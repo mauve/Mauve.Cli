@@ -52,11 +52,12 @@ internal static class Program
             .AddSingleton(new GreetingService())
             .AddKeyedSingleton("formal", new GreetingService())
             .BuildServiceProvider();
-        CliHostOptions options = CliHostOptions.CreateWithServices(
-            services: services,
-            standardOutput: output,
-            standardError: error)
-            .WithStandardInput(Console.In);
+        CliHostOptions options = new CliHostOptionsBuilder()
+            .WithServices(services)
+            .WithStandardOutput(output)
+            .WithStandardError(error)
+            .WithStandardInput(Console.In)
+            .Build();
 
         int exitCode = await CliInvoker.RunAsync<GreetCommand>(
             args,
