@@ -48,9 +48,10 @@ the library.
   executable display name, but owns redaction. Mapping, renderer and writer
   faults propagate without recursive remapping. Do not catch setup faults or
   convert handled exceptions into successful public invocation outcomes.
-- Provide a separate reusable `CliHostOptionsBuilder` with immutable Build
-  snapshots and constructor-equivalent defaults and validation. Keep the
-  constructor supported; preserve caller ownership of writers and callbacks.
+- Prefer the reusable `CliHostOptionsBuilder` for new host configuration,
+  producing immutable snapshots with validated defaults. Retain the existing
+  constructors and service factory for source compatibility; preserve caller
+  ownership of readers, writers and callbacks.
 - Permit opt-in environment option binding through `CliHostOptions` and the
   shared parser pipeline under
   [ADR-016](ADR-016-Environment-Option-Binding.md); do not introduce
@@ -59,10 +60,26 @@ the library.
   `CommandInvocationContext`. `CliHostOptions` may carry an optional
   caller-owned `IServiceProvider`; context service lookup supports required
   lookup and standard `IKeyedServiceProvider` for named services. The reserved
-  writer names `stdout` and `stderr` use the invocation's configured writers.
-  No library-owned provider or ambient state is created; writers and providers
-  remain caller-owned and are not disposed. The runtime depends on the
-  Microsoft DI abstractions package, not the DI container.
+  names `stdin`, `stdout` and `stderr` use the matching configured text reader
+  or writer when its runtime type matches the requested service type; otherwise
+  named lookup continues to the caller's keyed provider. A keyed service found
+  after a type mismatch is an independent caller registration, not a stream
+  inferred from the configured text channel. Unkeyed lookup is unchanged.
+  Standard input defaults to `Console.In`; output and error default
+  to `Console.Out` and `Console.Error`. No library-owned provider or ambient
+  state is created, and configured readers, writers and providers remain
+  caller-owned and are not disposed. The runtime depends on the Microsoft DI
+  abstractions package, not the DI container.
+- Keep invocation I/O text-only. Do not expose binary streams or native
+  handles, infer them from arbitrary `TextReader`/`TextWriter` instances, or
+  substitute `Console.OpenStandard*` for configured channels. A text-only
+  reader or writer therefore has no stream or handle access through this API.
+  The library does not wrap, dispose, flush, rewind or change the encoding or
+  buffering of caller-provided objects; those objects retain their own
+  behavior. Synchronous reads are not interrupted by the invocation
+  cancellation token. An asynchronous handler may pass that token to the
+  reader's cancellation-aware asynchronous read when supported. Callers must
+  coordinate concurrent use of a shared reader or writer.
 - Require the synchronous generated-root capability for `Run<TCommand>` and
   the general generated-root capability for `RunAsync<TCommand>`. FEAT-11
   owns deterministic whole-tree capability generation.

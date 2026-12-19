@@ -10,19 +10,29 @@ namespace InvocationHostServices.Declarative;
 [CliCommand("greet", IsRoot = true, Description = "Greet a name using invocation-local services.")]
 internal sealed partial class GreetCommand([FromKeyedServices("formal")] GreetingService greeting)
 {
-    [CliArgument(Description = "The name to greet.")]
-    public required string Name { get; init; }
+    [CliArgument(MinimumValues = 0, Description = "The name to greet, or read from standard input.")]
+    public string? Name { get; init; }
 
     [CliHandler]
-    internal int Run(
+    internal async Task<int> Run(
         CommandInvocationContext context,
         [FromKeyedServices("stdout")] TextWriter output,
+        [FromKeyedServices("stdin")] TextReader input,
         [FromService] GreetingService handlerGreeting)
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(handlerGreeting);
-        output.WriteLine(greeting.Create(Name));
+        string? name = Name
+            ?? await input.ReadLineAsync(context.CancellationToken).ConfigureAwait(false);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new CliExitCodeException(64, "A name must be provided as an argument or on standard input.");
+        }
+        await output.WriteLineAsync(
+            greeting.Create(name).AsMemory(),
+            context.CancellationToken).ConfigureAwait(false);
         return 0;
     }
 }
@@ -42,10 +52,12 @@ internal static class Program
             .AddSingleton(new GreetingService())
             .AddKeyedSingleton("formal", new GreetingService())
             .BuildServiceProvider();
-        CliHostOptions options = CliHostOptions.CreateWithServices(
-            standardOutput: output,
-            standardError: error,
-            services: services);
+        CliHostOptions options = new CliHostOptionsBuilder()
+            .WithServices(services)
+            .WithStandardOutput(output)
+            .WithStandardError(error)
+            .WithStandardInput(Console.In)
+            .Build();
 
         int exitCode = await CliInvoker.RunAsync<GreetCommand>(
             args,

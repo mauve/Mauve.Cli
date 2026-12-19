@@ -38,6 +38,9 @@ public sealed class CommandInvocationContext
     /// <summary>Gets the output writer configured for this invocation.</summary>
     public TextWriter StandardOutput => HostOptions.StandardOutput;
 
+    /// <summary>Gets the input reader configured for this invocation.</summary>
+    public TextReader StandardInput => HostOptions.StandardInput;
+
     /// <summary>Gets the error writer configured for this invocation.</summary>
     public TextWriter StandardError => HostOptions.StandardError;
 
@@ -65,6 +68,12 @@ public sealed class CommandInvocationContext
         if (string.Equals(name, "stdout", StringComparison.Ordinal) && StandardOutput is T standardOutput)
         {
             service = standardOutput;
+            return true;
+        }
+
+        if (string.Equals(name, "stdin", StringComparison.Ordinal) && StandardInput is T standardInput)
+        {
+            service = standardInput;
             return true;
         }
 

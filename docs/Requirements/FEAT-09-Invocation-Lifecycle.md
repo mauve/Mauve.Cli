@@ -56,14 +56,14 @@ Render mapped exceptions using a host-configured callback receiving the original
 **Security:** Raw exception messages, stacks and inner exceptions are not displayed by default. Custom renderers and message factories own redaction and thread safety; rendering contexts contain no command arguments or parsed values.
 
 ### FEAT-09-008 - Fluent host configuration
-Provide a reusable CliHostOptionsBuilder covering all constructor settings, typed mapping composition and exception rendering; retain the constructor as an equally supported API.
-**Acceptance:** Equivalent constructor and builder settings produce equivalent help, diagnostics, conversion, environment binding and exception handling. Each Build creates a fresh snapshot isolated from later builder registrations and settings changes; validation uses the constructor's rules.
+Provide a reusable host-options builder for composing immutable settings; retain existing constructors and service factories for source compatibility.
+**Acceptance:** Equivalent builder and compatibility-constructor settings produce equivalent help, diagnostics, conversion, environment binding and exception handling. Each Build creates one fresh snapshot isolated from later builder registrations and settings changes, using the same validation rules.
 **Security:** Immutable snapshots do not own or dispose caller writers or callback state. Duplicate mapping composition fails atomically. Builder configuration is not process-global or thread-safe.
 
 ### FEAT-09-009 - Invocation-local host services
-Declarative and explicit handlers may access the host-provided output and error writers, caller cancellation and an invocation-local service provider through the same validated invocation context.
-**Acceptance:** An asynchronous handler reads distinct per-invocation writers and required services, and observes the caller cancellation token; parallel invocations do not observe another invocation's service or writer state. Generated constructors and handlers receive typed services automatically or through `FromService`/`FromServices`, and standard `FromKeyedServices` parameters receive exact named services through `IKeyedServiceProvider`. The reserved `stdout` and `stderr` writer names resolve to the configured host writer whenever its concrete type matches the requested service type; missing required named services fail even for value types. Ref-like, pointer, and function-pointer service parameters and empty keyed-service names are rejected with `MCLI002` rather than emitted as uncompilable or unusable lookups.
-**Security:** The library adds no static, ambient or process-global service bridge. Host providers and writers remain caller-owned and are not disposed or shared by the library.
+Declarative and explicit handlers may access the host-provided text input, output and error channels, caller cancellation and an invocation-local service provider through the same validated invocation context.
+**Acceptance:** An asynchronous handler reads distinct per-invocation I/O channels and required services, and observes the caller cancellation token; parallel invocations do not observe another invocation's service or I/O state. Generated constructors and handlers receive typed services automatically or through `FromService`/`FromServices`, and standard `FromKeyedServices` parameters receive exact named services through `IKeyedServiceProvider`. The reserved `stdin`, `stdout` and `stderr` names resolve to the configured text reader or writer when its runtime type matches the requested type; otherwise named lookup continues to the caller's keyed provider. Missing required named services fail even for value types. Ref-like, pointer, and function-pointer service parameters and empty keyed-service names are rejected with `MCLI002` rather than emitted as uncompilable or unusable lookups. The standard input default is compatible with console use. The API does not expose binary streams or native handles.
+**Security:** The library adds no static, ambient or process-global service bridge. Host providers and text channels remain caller-owned and are not disposed or synchronized by the library.
 
 ## Design
 #### Dispatch contract
@@ -85,6 +85,22 @@ exit code zero; synchronous integer, `Task`, `Task<int>`, `ValueTask` and
 Null asynchronous tasks and duplicate handler registration fail explicitly.
 Async void and fire-and-forget handlers are unsupported. FEAT-11 owns
 declarative method discovery and lowering.
+
+The invocation context exposes the configured `TextReader` for standard input
+and `TextWriter` instances for standard output and error. The input defaults
+to `Console.In`; the output and error defaults remain unchanged. Named `stdin`,
+`stdout` and `stderr` lookup prefers the configured channel only when that
+instance matches the requested service type, then falls through to keyed DI.
+A keyed service returned after a type mismatch is an independent caller
+registration, not a stream inferred from the configured text channel. This API
+intentionally has no binary-stream or native-handle contract and never
+substitutes process-global standard handles for injected text channels.
+The host retains ownership of readers and writers, their encoding and
+buffering, and any required flushing. Synchronous reads are not cancellable
+through the invocation token; an asynchronous handler may pass that token to a
+cancellation-aware reader method. Callers must coordinate access when sharing
+a reader or writer across concurrent invocations. These boundaries are recorded
+in [ADR-008](../Architecture/ADR-008-Invocation-Lifecycle.md).
 
 | Outcome | Meaning and host responsibility |
 | --- | --- |
@@ -139,15 +155,17 @@ inheritance chain, so most-specific assignable class matching is unambiguous.
 Mapping and rendering callback faults propagate without recursive handling.
 Handled exceptions never become public `Completed` invocation results.
 
-`CliHostOptionsBuilder` exposes output/help settings, outcome exit codes,
-executable naming, conversion and syntax, grouped environment binding,
-registry composition and typed mappings, and exception rendering. Build
-reuses constructor validation; null required references and duplicate/invalid
-mapping registrations fail at configuration time. Factory-produced safe
-messages are validated when invoked. Mutable numeric culture is copied;
-writers and callback closure state remain caller-owned references. The
-standard exception constructors use nonzero exit code one, never an implicit
-success.
+`CliHostOptionsBuilder` is the preferred entry point for new host configuration.
+It exposes output/help settings, outcome exit codes, executable naming,
+conversion and syntax, grouped environment binding, registry composition and
+typed mappings, and exception rendering. Existing constructors and service
+factories remain supported for source compatibility. Build applies the same
+validation rules and creates one immutable snapshot; null required references
+and duplicate/invalid mapping registrations fail at configuration time.
+Factory-produced safe messages are validated when invoked. Mutable numeric
+culture is copied; writers and callback closure state remain caller-owned
+references. The standard exception constructors use nonzero exit code one,
+never an implicit success.
 
 ## Metrics Impact
 **Instruments:** none - invocation introduces no runtime metrics.
@@ -171,6 +189,13 @@ and
 cover cancellation boundaries and completion precedence.
 `CliInvokerTests.InvokeAsync_PropagatesHandlerFaultsAndIsolatesInvocations`
 covers exception identity and invocation isolation.
+`CliInvokerTests.CliHostOptions_DefaultsInputToConsoleAndSupportsEachConfigurationPath`,
+`CliInvokerTests.InvokeAsync_IsolatesInvocationHostServicesWritersAndCancellation`,
+`CliInvokerTests.RunAsync_GeneratedHandlerReceivesConfiguredKeyedStandardInput`
+and
+`CliInvokerTests.InvokeAsync_ResolvesKeyedServicesFromMicrosoftDiAndPreservesHostWriters`
+cover input defaults, configured explicit and generated input, independent
+concurrent channels, and keyed-service precedence and type matching.
 `CliInvokerTests.Run_UsesConfiguredHostOutputAndExitCodes` and
 `CliInvokerTests.RunAsync_MapsPreCancellationToConfiguredExitCode` cover host
 output and exit policy. Earlier published example checks forwarded process

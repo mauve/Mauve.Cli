@@ -26,32 +26,38 @@ internal static class Program
         PositionalDefinition name = new(
             "name",
             typeof(string),
-            minimumValues: 1,
+            minimumValues: 0,
             maximumValues: 1,
-            description: "The name to greet.");
+            allowsNull: true,
+            description: "The name to greet, or read from standard input.");
         CommandBuilder root = new CommandBuilder("greet")
         {
             Description = "Greet a name using invocation-local services."
-        }.AddPositional(name).SetHandler((context, cancellationToken) =>
+        }.AddPositional(name).SetTaskHandlerWithExitCode(async (context, cancellationToken) =>
         {
-            _ = cancellationToken;
-            if (!context.TryGetPositionalValue(name, out string? value))
+            _ = context.TryGetPositionalValue(name, out string? value);
+            value ??= await context.StandardInput.ReadLineAsync(cancellationToken).ConfigureAwait(false);
+            if (string.IsNullOrWhiteSpace(value))
             {
-                throw new InvalidOperationException("The validated name is unavailable.");
+                throw new CliExitCodeException(64, "A name must be provided as an argument or on standard input.");
             }
 
             _ = context.GetRequiredService<GreetingService>();
-            context.StandardOutput.WriteLine(GreetingService.Create(value ?? throw new InvalidOperationException("The validated name is unavailable.")));
+            await context.StandardOutput.WriteLineAsync(
+                GreetingService.Create(value).AsMemory(),
+                cancellationToken).ConfigureAwait(false);
             return 0;
         });
         CommandModel model = CommandModel.Create(root, includeStandardHelp: true);
 
         using StringWriter output = new();
         using StringWriter error = new();
-        CliHostOptions options = CliHostOptions.CreateWithServices(
-            standardOutput: output,
-            standardError: error,
-            services: new ExampleServiceProvider());
+        CliHostOptions options = new CliHostOptionsBuilder()
+            .WithServices(new ExampleServiceProvider())
+            .WithStandardOutput(output)
+            .WithStandardError(error)
+            .WithStandardInput(Console.In)
+            .Build();
 
         int exitCode = await CliInvoker.RunAsync(
             model,

@@ -7,12 +7,13 @@ using Mauve.Cli.Help;
 
 namespace Mauve.Cli.Invocation;
 
-/// <summary>Builds reusable immutable host-option snapshots with constructor-equivalent defaults.</summary>
-/// <remarks>Builders are not thread-safe. Writers and callback state remain caller-owned across snapshots.</remarks>
+/// <summary>Builds reusable immutable host-option snapshots; prefer this builder for new host configuration.</summary>
+/// <remarks>Builders are not thread-safe. Writers and callback state remain caller-owned across snapshots. Use this builder for new host configuration; the options constructors remain available for compatibility.</remarks>
 public sealed class CliHostOptionsBuilder
 {
     private TextWriter? _standardOutput;
     private TextWriter? _standardError;
+    private TextReader? _standardInput;
     private bool _includeArgumentTextInDiagnostics = true;
     private int _helpWidth = 80;
     private Func<HelpDocument, int, string>? _helpRenderer;
@@ -50,6 +51,16 @@ public sealed class CliHostOptionsBuilder
     {
         ArgumentNullException.ThrowIfNull(writer);
         _standardError = writer;
+        return this;
+    }
+
+    /// <summary>Sets the caller-owned text source for command input.</summary>
+    /// <param name="reader">The input reader.</param>
+    /// <returns>This builder.</returns>
+    public CliHostOptionsBuilder WithStandardInput(TextReader reader)
+    {
+        ArgumentNullException.ThrowIfNull(reader);
+        _standardInput = reader;
         return this;
     }
 
@@ -221,25 +232,26 @@ public sealed class CliHostOptionsBuilder
     /// <summary>Validates configuration and creates a fresh immutable snapshot without consuming the builder.</summary>
     /// <returns>The host options; subsequent builder changes do not modify these settings.</returns>
     public CliHostOptions Build() => new(
-        includeArgumentTextInDiagnostics: _includeArgumentTextInDiagnostics,
-        standardOutput: _standardOutput,
-        standardError: _standardError,
-        helpWidth: _helpWidth,
-        helpRenderer: _helpRenderer,
-        invalidInputExitCode: _invalidInputExitCode,
-        noHandlerExitCode: _noHandlerExitCode,
-        cancelledExitCode: _cancelledExitCode,
-        executableName: _executableName,
-        helpTreeRenderer: _helpTreeRenderer,
-        converters: _converters,
-        numericCulture: _numericCulture,
-        syntax: _syntax,
-        enableEnvironmentVariables: _enableEnvironmentVariables,
-        environmentVariablePrefix: _environmentVariablePrefix,
-        environmentVariableLookup: _environmentVariableLookup,
-        environmentVariableDelimiter: _environmentVariableDelimiter,
-        environmentVariablesEnabledByDefault: _environmentVariablesEnabledByDefault,
-        exceptionMappings: _exceptionMappings.Build(),
-        exceptionRenderer: _exceptionRenderer,
-        services: _services);
+            includeArgumentTextInDiagnostics: _includeArgumentTextInDiagnostics,
+            services: _services,
+            standardInput: _standardInput,
+            standardOutput: _standardOutput,
+            standardError: _standardError,
+            helpWidth: _helpWidth,
+            helpRenderer: _helpRenderer,
+            invalidInputExitCode: _invalidInputExitCode,
+            noHandlerExitCode: _noHandlerExitCode,
+            cancelledExitCode: _cancelledExitCode,
+            executableName: _executableName,
+            helpTreeRenderer: _helpTreeRenderer,
+            converters: _converters,
+            numericCulture: _numericCulture,
+            syntax: _syntax,
+            enableEnvironmentVariables: _enableEnvironmentVariables,
+            environmentVariablePrefix: _environmentVariablePrefix,
+            environmentVariableLookup: _environmentVariableLookup,
+            environmentVariableDelimiter: _environmentVariableDelimiter,
+            environmentVariablesEnabledByDefault: _environmentVariablesEnabledByDefault,
+            exceptionMappings: _exceptionMappings.Build(),
+            exceptionRenderer: _exceptionRenderer);
 }
